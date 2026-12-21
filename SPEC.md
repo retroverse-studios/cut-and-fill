@@ -26,6 +26,8 @@ This is how the manual could put it. Much of it is not built yet; the tables fur
 
 One turn of the game, then: **find a place, dig, build, feed, divide, move on.**
 
+And the materials in one line: **hay makes grass, leaves make trees, wood fences and floats, stone climbs and sinks.**
+
 ## Digging and building
 
 Michael's way of putting it: what you dig goes into your stock, and what you build comes out of it. Agreed on 2026-12-21, and not built: in the look test everything is still free.
@@ -39,11 +41,11 @@ Michael's way of putting it: what you dig goes into your stock, and what you bui
 | Grass | Not carried. It spreads by itself, or grows from hay | Food | Food and spreading built |
 | Hay | Cutting grass. The cube stays, as dirt | Food you can carry. With water within two columns it turns to grass | Agreed |
 | Dirt | Digging | What grass grows on | Built |
-| Stone | Digging. There is always more | Stairs, walls two high, the lining of a ditch | Agreed |
-| Wood | Trees | A fence one cube high, and bridges | Agreed |
-| Leaves | Trees | Food that needs no water. It does not grow back | Agreed |
+| Stone | Digging. There is always more | Stairs, walls two high, the lining of a ditch, and a peak for goats to climb. It sinks in water | Agreed |
+| Wood | Trees, which you can grow | A fence one cube high, and bridges, as it floats | Agreed |
+| Leaves | Trees | Food that needs no water. Put down on grass, with water within two columns, it grows into a tree | Agreed |
 | Sand | Digging, mostly in the desert | Nothing, and it is in your way: nothing grows on it, and water in a ditch sinks into it. Dig it out, or line the ditch with stone | Agreed |
-| Water | Not carried. It runs into a ditch | A goat needs it to settle, and will not cross it. Put a cube in it and the cube takes its place | Taking its place, and not crossing, built |
+| Water | Not carried. It runs into a ditch | A goat needs it to settle, and will not cross it. All of it is fresh. Put wood in it and the wood takes the place of the top cube; anything else sinks | Not crossing: built. Sinking: agreed. In the look test every cube floats |
 
 **Hay takes the place of brick**, which is found nowhere in the land and does nothing stone does not. The look test has brick until the stock counts are built.
 
@@ -54,7 +56,27 @@ It has one rule: **a goat never steps up on to wood.** It walks on to it from th
 - standing on the ground it is one step up, and so it is a fence;
 - in a hole or in the water, level with the ground beside it, it is a floor, and so it is a bridge.
 
-Stone is one step up too, and a goat takes that step. So stone is a stair, and a wall of it has to be two high.
+Stone is one step up too, and a goat takes that step. So stone is a stair, and a wall of it has to be two high. Goats walk on stone and on bridges as on any ground.
+
+### Wood floats, and the rest sinks
+
+Agreed on 2026-12-21. A cube of wood put down on water stays at the top, whatever is under it. Stone, dirt and sand go to the bottom, and hay and leaves float away and cannot be put there (that last is proposed). Water in the land as it is made is one or two cubes deep, so a crossing takes one wood a column, or up to two stone. Without this a bridge of stone would be as good as one of wood, and there is no end of stone.
+
+### Trees can be grown
+
+Michael asked for a way to get more wood, as hay gives more grass, and that a tree should come up where there is grass, since grass shows good soil. Agreed on 2026-12-21; the numbers are proposals.
+
+1. Put leaves on grass, with water within two columns. That is a young tree, one cube high.
+2. After a while it is a small tree: one wood, with the leaves on top.
+3. After a while longer it is a large one: two wood and two leaves. That is enough to plant two more.
+
+A goat eats a young tree, as leaves are food and it can climb one step. So a young tree needs a fence. Once it has a trunk the leaves are two up, and safe.
+
+### A peak for goats
+
+Real goats like to be high up, so this gives stone a use of its own. A peak is a cube of stone higher than the ground on all four sides of it, with a stair up to it. A herd that has stood on one has kids faster. How much faster, and for how long, is to be found by playing. Agreed on 2026-12-21.
+
+Set aside the same day: a stone building for making cheese, as there is nobody to sell it to, and a hired hand who lives in it. A settled herd looks after itself. The hand may come back with the hunter.
 
 ### What runs out
 
@@ -66,7 +88,7 @@ Nothing is free, but there is always something to dig. These are the counts for 
 | Sand, dirt | About 2,400 and 2,000 | Plenty |
 | Hay | No limit | Grass that is cut grows back |
 | Wood | **64**, in 42 trees | You keep it, as a fence can be dug up and used again |
-| Leaves | 42 | Gone once eaten |
+| Leaves | 42 | Gone once eaten, but each can become a tree |
 
 - **There is too little wood.** That is one cube a screen, 14 of the 32 green screens have no tree, and the desert has none. The smallest pen needs two: one column of grass in a corner of the screen. Proposed: more trees, a few screens of real forest, and about 200 wood in all. It should still be worth saving.
 - You can never be stuck for something to build with, as there is always stone.
@@ -123,7 +145,9 @@ Nothing is free, but there is always something to dig. These are the counts for 
 | Standing on grass, it starts to eat one time in four. A meal is about a second and a half, with its head going down and up | Built |
 | A meal turns the grass it stands on to dirt | Built |
 | It eats only grass. A house is safe, a lawn is not | Built |
-| It eats hay and leaves too, and then the cube is gone | Agreed |
+| It eats what it stands on, and only that. Put hay beside it: it steps up, eats, and is back on the ground, and the hay is gone. Leaves the same | Agreed |
+| About 30 seconds with no meal loses the herd one goat, so a herd of 8 lasts some four minutes. It bleats before each loss | Agreed, the numbers to be tried |
+| A settled herd does not go hungry | Agreed |
 | It never steps up on to wood | Agreed |
 
 ### When you are not looking
@@ -155,6 +179,10 @@ This is Michael's list of 2026-12-21 worked into rules. He agreed to the main on
 - **The map shows where you have been and which screens have a goat.**
 - **A settled goat opens the way to its screen.** From the map you can go only to screens with a goat. The rest you walk to. This takes the place of a key or a portal, and gives each goat a use. At present the map takes you anywhere, for testing.
 
+## Islands
+
+Agreed on 2026-12-21, not built. As the land is made now, each side has one big piece, which touches 29 of its 32 screens, and one small piece. Nobody needs a bridge. The land is to be made again as about a dozen islands with narrow water between them, two to four columns across, so that wood is worth having and the next island is something to reach. How large they are, and whether they still join up over the rim, is to be tried on the map first.
+
 ## The strip above the picture
 
 ![Under the world: the strip shows green land on top, gold desert hanging beneath it, and a figure hanging head down](look-test/shots/under.png)
@@ -184,7 +212,8 @@ Michael asked for a side view above the cubes, so that you can tell which world 
 - **It grows** by one for so many meals. The number is on the line of text.
 - **At 8, on a screen it can live on, it divides.** Four stay and are settled there. Four come with you when you go over the edge, as a small goat again. That another small goat turns up when one is full grown is Michael's idea too.
 - **There is still only one goat on a screen.** If you come back to a settled screen, your four join the four there while you stay, and part again when you leave.
-- **It shrinks when it goes hungry**, by one for each stretch of time with no meal.
+- **It shrinks when it goes hungry**, by one for each 30 seconds or so with no meal.
+- **Only the herd you called follows you.** Settled ones stay where they are.
 - **If you lose them all**, go back to a settled screen for more. If there is none, the game is over.
 - Set aside: drawing two or three goats in the one cube. The outline is 12 dots by 11, and one goat takes nearly all of it.
 
@@ -209,6 +238,7 @@ A screen that has grass, water and a safe place can keep a goat for good. When t
 - The goal is plain, and the map shows how far you have come.
 - It suits the machine: there is never more than one goat on a screen, and a goat left behind needs only a few bytes.
 - What you built stays in use. A bad pen loses its goat later, and the map says so.
+- With a herd of four on every screen that is 256 goats.
 - Open: whether all 64 screens is too many. A small game could ask for 16.
 - Set aside: a game of five years, scored by the size of the herd at the end.
 
@@ -219,10 +249,11 @@ A screen that has grass, water and a safe place can keep a goat for good. When t
 3. The side view of both worlds above the picture. **Done 2026-12-21.**
 4. Stock counts, and the menu on fire held. Hay in place of brick, wood as a fence, leaves and hay as food, and more trees.
 5. The herd's number and its three sizes. Half of it settles on a screen that is fit, and the map shows it. This is the first time there is a goal.
-6. Hay that turns to grass, water that runs, and sand that drinks it.
-7. Seasons on two sides, and going through together.
-8. The hunter.
-9. A title, levels and an end.
+6. Hay that turns to grass, leaves that turn to trees, water that runs, and sand that drinks it.
+7. Islands, wood that floats and stone that sinks, and peaks to climb.
+8. Seasons on two sides, and going through together.
+9. The hunter.
+10. A title, levels and an end.
 
 After each step, play it and decide again. If leading a goat about is no fun, the later steps will not save it.
 

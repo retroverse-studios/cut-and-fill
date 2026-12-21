@@ -217,3 +217,13 @@ From Michael's goats the model worked out a whole game, in `BRIEF.md`: a herd th
 - A fence round a patch of grass stops the grass spreading, as grass spreads one column and the fence is in it. The main rule of the game would not have worked with a real fence. It has to spread two columns.
 
 **Open.** Whether grass and water should be the two things you cannot carry. How a herd of 8 plays; the number is a guess.
+
+## 2026-12-21, session 1 continued: trees, islands and a use for stone
+
+**Said.** Michael asked what stone could be for: a building for cheese, though there is no market, or something goats like to climb, so that happy goats breed faster. How long until unfed goats die, and does hay go on the goat's cube or the one beside it? It need not be realistic, but it must be consistent and make some sense. Are there islands to bridge? Do the goats always follow, or is there a hired hand? Could trees be grown, perhaps from wood, or where there is grass, in two sizes?
+
+**Came back.** One line to hold it together, which he liked: hay makes grass, leaves make trees, wood fences and floats, stone climbs and sinks. A goat eats what it stands on. Trees grow from leaves on grass near water. A stone peak makes a herd grow faster. No cheese and no hired hand for now. He said yes to all of it, and that it is coming together well.
+
+**Found.** The map was counted: each side is one big land and one small piece, so nobody would need a bridge. It is to be made again as islands. And a stone bridge would have been as good as a wooden one, so stone has to sink.
+
+**Next.** Stock counts and the menu, and nothing more until they have been played.
