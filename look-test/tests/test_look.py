@@ -3,7 +3,7 @@ tools/blocks.py.
 
     python3 tests/test_look.py [part...]      (from look-test/, after make)
 
-Parts: build, turn, walk, sheet, world, mono, long1, long2. `make test` runs them side by side. A screen's
+Parts: build, turn, walk, sheet, world, through, mono, long1, long2. `make test` runs them side by side. A screen's
 picture must be the model's dot for dot, and every frame 262 lines.
 """
 import os, random, sys
@@ -33,7 +33,8 @@ class Cubes:
     def __init__(self):
         self.lab = Lab2(os.path.join(ROOT, "build", "lookcubes.bin"), os.path.join(ROOT, "build", "lookcubes.sym"))
         self.r = []
-        self.world = {}
+        self.world = {}                 # the columns of the screens that have been made
+        self.made = set()
         self.lab.frames(12)
         self.settle()
 
@@ -44,12 +45,33 @@ class Cubes:
         for n in range(300):
             self.lab.frame()
             if self.z("room") == 1 and self.z("LN") == 64 and self.z("FS") >= (16, 96, 64)[self.z("VMODE")] and not self.z("HN") and not self.z("SN") and not self.z("ACT") and not self.z("TD"):
+                if self.z("VMODE") != 2: self.make(self.z("SX"), self.z("SY"))
                 return n
         self.r.append((False, "a screen was not finished in 300 frames"))
 
+    def make(self, sx, sy):
+        """A screen seen for the first time. Its lowest cubes are those of the screen beneath, if that has been
+        seen; and where one is gone, the hole goes right through."""
+        if (sx, sy) in self.made: return
+        self.made.add((sx, sy))
+        for x in range(sx * 8, sx * 8 + 8):
+            for y in range(sy * 8, sy * 8 + 8):
+                c = B.column(x, y)
+                if (x, 63 - y) in self.world:
+                    c[0] = self.world[x, 63 - y][0]
+                    if not c[0]: c = [0] * 8
+                self.world[x, y] = c
+
     def cube(self, x, y):
         """The model's column at x, y of the world."""
-        return self.world.setdefault((x, y), B.column(x, y))
+        return self.world.get((x, y)) or B.column(x, y)
+
+    def put(self, x, y, z, m):
+        """Change a cube of the model."""
+        self.world[x, y][z] = m
+        if z == 0 and (x, 63 - y) in self.world:
+            if m: self.world[x, 63 - y][0] = m
+            else: self.world[x, 63 - y] = [0] * 8
 
     def at(self, i, j):
         """The column of the world seen at i, j."""
@@ -59,7 +81,7 @@ class Cubes:
     def want(self):
         mode = B.MONO if self.lab.bw else B.COLOUR
         if self.z("VMODE") == 2:
-            return B.world_map(lambda x, y: self.cube(x, y)[B.height(self.cube(x, y)) - 1], mode)
+            return B.world_map(lambda x, y: B.top_of(self.cube(x, y)), mode)
         col = [[self.cube(*self.at(i, j)) for j in range(8)] for i in range(8)]
         return B.sheet(col, self.z("CX"), self.z("CY"), mode) if self.z("VMODE") else B.render(col, mode)
 
@@ -92,12 +114,10 @@ class Cubes:
 
     def change(self, m):
         """Fire, on the cartridge and in the model."""
-        z = self.z("CZ"); x = self.cube(*self.at(self.z("CX"), self.z("CY")))
+        z = self.z("CZ"); at = self.at(self.z("CX"), self.z("CY")); x = self.cube(*at)
         t = self.z("TOOL")
         assert t == m
-        if t == 0:
-            if z: x[z] = 0
-        elif x[z] in (0, B.WATER): x[z] = t
+        if t == 0 or x[z] in (0, B.WATER): self.put(*at, z, t)
         self.tap()
 
     def tap(self):
@@ -118,7 +138,7 @@ class Cubes:
 def build():
     c = Cubes()
     c.same("at the start")
-    c.check(c.text() == "GRASS       E4 LEVEL 3 N", f"the line of text: {c.text()!r}")
+    c.check(c.text() == "GRASS       E4 OVER  3 N", f"the line of text: {c.text()!r}")
     c.go(2, 5); c.tool(B.BRICK)
     col = c.cube(*c.at(2, 5))
     top = max(z for z in range(8) if col[z])
@@ -132,8 +152,8 @@ def build():
     col = c.cube(*c.at(6, 5))
     for z in range(7, 0, -1):
         if col[z]: col[z] = B.AIR; c.tap()
-    c.check(c.z("CZ") == 0, f"the pick digs to the floor: level {c.z('CZ')}")
-    c.tap(); c.same("a shaft, and the floor holds")
+    c.check(c.z("CZ") == 0, f"the pick digs to the lowest cube: level {c.z('CZ')}")
+    c.same("a shaft")
     # a bridge: a cube with nothing under it
     c.tool(B.WOOD); c.go(4, 5)
     c.lab.frames(2)
@@ -178,16 +198,15 @@ def walk():
             x0, y0 = c.at(c.z("CX"), c.z("CY")); x1, y1 = c.at(c.z("CX") - dx, c.z("CY") - dy)
             c.lab.press(d); c.lab.frames(3); c.settle()
             now = c.at(c.z("CX"), c.z("CY"))
-            c.check(now == (2 * x0 - x1, 2 * y0 - y1), f"off the {d} edge from corner {'NESW'[t]}: the next column of the world, {now}")
+            c.check(now == ((2 * x0 - x1) % 64, (2 * y0 - y1) % 64), f"off the {d} edge from corner {'NESW'[t]}: the next column of the world, {now}")
             c.same("there")
         c.lab.press(select=True); c.lab.frames(3); c.settle()
     for _ in range(9 * 8):
         c.lab.press("R")
         if c.z("LN") < 64 or c.z("FS") < 16: c.settle()
-    c.check(c.z("SX") == 7 and c.z("CX") == 7, f"the world ends at screen {c.z('SX')}, column {c.z('CX')}")
-    c.same("the last screen")
+    c.same("after 72 columns east, more than once round the world")
     c.lab.press(reset=True); c.lab.frames(20); c.settle()
-    c.world = {}; c.same("after RESET")
+    c.world = {}; c.made = set(); c.make(c.z("SX"), c.z("SY")); c.same("after RESET")
     return c.done()
 
 
@@ -211,12 +230,36 @@ def world():
     for i in (2, 3, 4): c.go(i, 2); c.change(B.BRICK)
     c.look(); f = c.look(); c.check(c.z("VMODE") == 2, f"held twice: the world map, drawn in {f} frames")
     c.same("the map, with what was built")
-    c.check(c.text() == "THE WORLD   E4          ", f"its text: {c.text()!r}")
+    c.check(c.text() == "THE WORLD   E4 OVER     ", f"its text: {c.text()!r}")
     for d in "RRDDL": c.lab.press(d)
     c.settle(); c.same("the frame moved about")
-    c.check((c.z("SX"), c.z("SY")) == (5, 5), "to screen F6")
+    c.check((c.z("SX"), c.z("SY")) == (5, 5), "to screen F3 of the under side"); c.check(c.text()[12:].strip() == "F3 UNDER", c.text())
     c.lab.press(fire=True); c.lab.frames(3); c.settle()
     c.check(c.z("VMODE") == 0, "fire goes there"); c.same("the cubes there")
+    return c.done()
+
+
+def through():
+    """Digging right through the world, from every corner, and what the two sides share."""
+    c = Cubes()
+    for t in range(4):
+        i, j = 5 - t % 2, 6 - t
+        c.go(i, j); c.tool(0)
+        here = c.at(i, j)
+        while c.cube(*here)[0]: c.change(0)
+        c.same("a hole right through")
+        c.lab.press(fire=True); c.lab.frames(3); f = c.settle()
+        now = c.at(c.z("CX"), c.z("CY"))
+        c.check(now == (here[0], 63 - here[1]), f"the pick again: through to {now} on the under side, in {f} frames")
+        c.check(not any(c.cube(*now)), "and the hole is there too"); c.same("the under side")
+        c.tool(B.WOOD); c.change(B.WOOD); c.same("the hole stopped up from beneath")
+        c.lab.press(select=True); c.lab.frames(3); c.settle()
+        c.tool(0); c.change(0); c.change(0) if any(c.cube(*now)) else None
+        c.same("and opened again, seen from the next corner")
+        c.tool(B.STONE)
+        c.hold("D"); c.lab.frames(3); c.settle()
+        c.check(c.at(c.z("CX"), c.z("CY")) == here, "a push down goes back up, whatever is in hand"); c.same("the upper side")
+    c.look(); c.same("the sheet, with a hole in the plan"); c.look(); c.same("the map, with holes")
     return c.done()
 
 
@@ -250,17 +293,14 @@ def long(seed):
             if c.z("VMODE") == 2: c.same("the map on the way"); c.look()
         else:
             c.settle()
-            z, t = c.z("CZ"), c.z("TOOL"); x = c.cube(*c.at(c.z("CX"), c.z("CY")))
-            if t == 0:
-                if z: x[z] = 0
-            elif x[z] in (0, B.WATER): x[z] = t
-            c.tap()
+            if c.z("TOOL") == 0 and not c.cube(*c.at(c.z("CX"), c.z("CY")))[0]: c.tap(); continue      # through
+            c.change(c.z("TOOL"))
         if n % 24 == 23: c.settle(); c.same(f"after {n + 1} random moves, screen {c.z('SX')},{c.z('SY')}")
     return c.done()
 
 
 if __name__ == "__main__":
-    parts = sys.argv[1:] or ["build", "turn", "walk", "sheet", "world", "mono", "long1", "long2"]
+    parts = sys.argv[1:] or ["build", "turn", "walk", "sheet", "world", "through", "mono", "long1", "long2"]
     r = []
     for p in parts: r += [(ok, f"{p}: {t}") for ok, t in globals()[p]()]
     report(r)

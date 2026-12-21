@@ -28,13 +28,17 @@ T.Lab2.frame = frame
 c = T.Cubes()
 c.lab.frames(80)
 marks = [c.lab.n]
-if os.environ.get("SCENE") == "tower":          # a tower and a pit, for the shadow and the cuts
-    c.go(4, 1); c.tool(B.STONE)
-    for _ in range(4): c.change(B.STONE)
+if os.environ.get("SCENE") in ("hole", "under"):   # a tower, a pit two deep, and a hole right through
+    c.go(6, 3); c.tool(B.STONE)
+    for _ in range(3): c.change(B.STONE)
     c.tool(0)
-    for i, j in ((5, 5), (6, 5), (5, 6), (6, 6)):
-        c.go(i, j); c.change(0); c.change(0)
-    c.go(4, 5); c.lab.frames(40)
+    for i, j, n in ((6, 6, 2), (4, 6, 3), (4, 5, 3)):
+        c.go(i, j)
+        for _ in range(n): c.change(0)
+    if os.environ["SCENE"] == "under":
+        c.lab.press(fire=True); c.lab.frames(3); c.settle(); c.go(7, 7)
+    else: c.go(0, 7)
+    c.lab.frames(40)
     print(" ".join(f"--tap {n}@{a}-{b}" for n, a, b in log)); sys.exit()
 flat = {(i, j): max(z for z in range(8) if c.cube(*c.at(i, j))[z]) for i in range(8) for j in range(8)}
 print("ground", [[flat[i, j] for i in range(8)] for j in range(8)], file=sys.stderr)
@@ -48,7 +52,7 @@ def put(i, j, upto, m):
         if c.z("CZ") == z: break
 
 
-A, D = [int(v) for v in os.environ.get("AT", "3,3").split(",")]
+A, D = [int(v) for v in os.environ.get("AT", "5,4").split(",")]
 g = flat[A, D]
 walls = [(0, 0), (1, 0), (2, 0), (2, 1), (2, 2), (0, 2), (0, 1)]        # a gap at 1, 2: the door
 for i, j in walls: put(A + i, D + j, g + 2, B.BRICK)

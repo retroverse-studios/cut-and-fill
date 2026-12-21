@@ -9,9 +9,10 @@ SLICES          = 16            ; 32K. Each slice is 2K; the last is the kit's f
 SL_MENU         = 0             ; room 0, where the kit starts: here, the room that clears the world
 SL_VIEW         = 1             ; the room that shows a screen of cubes
 SL_LAND         = 2             ; the land as it is made
-SL_TILES        = 3             ; the pictures of the cubes' faces, six sets, 3 to 8
-SL_FLAT         = 9             ; the flat views and the text
-SL_MAP          = 10            ; the world map
+SL_TILES        = 3             ; the pictures of the cubes' faces, four sets, 3 to 6
+SL_FLAT         = 7             ; the flat views and the text
+SL_MAP          = 8             ; the world map
+SL_INPUT        = 9             ; the controls
 
 KIT_NO_MULTIPLY     = 1         ; parts of the kit this cartridge does not use
 KIT_NO_CELLS        = 1
@@ -31,11 +32,12 @@ TYP             = $F200         ; and a byte a cube: its material
 WOFFS           = $400          ; add to write
 
 AIR             = 0             ; the materials, as tools/blocks.py numbers them
+STONE           = 3
 WATER           = 7
 SKY             = 240           ; the first of the five empty rows in the tables of faces
 TEXT_ROW        = 74
-BLUE            = $80           ; the sky, the sea and the shadows
-ONE_INK         = $EC           ; laid over both inks, it makes them one
+FLOOR           = STONE         ; what the lowest cube is until it is changed
+ONE_INK         = $EC           ; laid over the three inks, it makes them one
 PLAN_ROW        = 4             ; where the plan and the map start in the picture
 
         org ROOMZP
@@ -58,7 +60,7 @@ HF      ds 1                    ; which half of which face
 TMP     ds 1
 TSL     ds 1                    ; the slice with the set of faces to use
 TSHD    ds 1                    ; and the one for a top in shadow
-INKOR   ds 1                    ; 0: two inks. Else one: this is laid over both colours
+INKOR   ds 1                    ; 0: three inks. Else one: this is laid over them all
 SHAREDZP_END
         include "rooms/view_zp.inc"
 VIEWZP_END
@@ -101,28 +103,25 @@ ZPEND   = VIEWZP_END
         rorg $F000
         include "tiles3.inc"
 
-        org [SL_TILES + 4] * $800
-        rorg $F000
-        include "tiles4.inc"
-
-        org [SL_TILES + 5] * $800
-        rorg $F000
-        include "tiles5.inc"
-
         org SL_FLAT * $800
         rorg $F000
         include "rooms/flat.inc"
         include "flat.inc"
-        ECHO "slice 9, the flat views:", [$F800 - *]d, "bytes free"
+        ECHO "slice 7, the flat views:", [$F800 - *]d, "bytes free"
 
         org SL_MAP * $800
         rorg $F000
         include "rooms/map.inc"
         include "kindtop.inc"
-        ECHO "slice 10, the map:", [$F800 - *]d, "bytes free"
+        ECHO "slice 8, the map:", [$F800 - *]d, "bytes free"
 
-        org 11 * $800
+        org SL_INPUT * $800
         rorg $F000
-        ds (SLICES - 12) * $800, $FF
+        include "rooms/input.inc"
+        ECHO "slice 9, the controls:", [$F800 - *]d, "bytes free"
+
+        org 10 * $800
+        rorg $F000
+        ds (SLICES - 11) * $800, $FF
 
         include "kit_fixed.inc"

@@ -63,9 +63,21 @@ MapRow8 lda FK
         sta GS
 .on     lda #0
         sta CT                  ; the dot of the row
-        lda FK
+        lda FS                  ; the patterns' row: the ink of this row of the picture,
+        lsr
+        lsr
+        lsr
+        tax
+        lda MapInk,x
+        clc
+        adc FK
+        tax
+        lda MapMod,x
+        ldx INKOR
+        beq .inks
+        lda FK                  ; or with one ink, one of four
         and #3
-        sta HF                  ; the patterns' row
+.inks   sta HF
         lda GS
         bne .kept
         lda FS                  ; the land: 32 bytes a row, 4 of them this screen's
@@ -146,7 +158,7 @@ MapRow8 lda FK
         lsr
         lsr
         and #$FC
-        bcc .go
+        jmp .go
 .low    asl
         asl
 .go     clc
@@ -201,6 +213,8 @@ MapBit  sta TMP
         cmp #1                  ; carry: lit
         rol g1
         rts
+MapMod  .byte 0, 1, 2, 0, 1, 2, 0, 1, 2, 0
+MapInk  .byte 1, 0, 2, 1, 0, 2, 1, 0    ; 4 + 8n, less its threes
 MapMask .byte $80, $40, $20, $10, $08, $04, $02, $01
 
         SUBROUTINE

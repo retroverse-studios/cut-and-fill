@@ -6,14 +6,15 @@
 ; to the next way of looking: the cubes, the sheet, the world map. RESET
 ; makes the land new again.
 
-V_TRI_TICKS     = 17            ; one triangle: 14.6 at most, on a screen with something at the top level, and the calls round it
-V_LAST_TICKS    = 40            ; the last column, and the cursor put on the ground
+V_TRI_TICKS     = 17            ; one triangle: 15.3 at most, on a screen with something at the top level, and the calls round it
+V_LAST_TICKS    = 46            ; the last column, and the cursor put on the ground
 V_LAND_TICKS    = 21            ; and of one that is still as it was made: 19.0
 V_NEXT_TICKS    = 6             ; deciding what the cursor's cube does next
-V_ACT_TICKS     = 44            ; a cube put or taken
+V_ACT_TICKS     = 44            ; a cube put or taken: 38.8
 V_WIPE_TICKS    = 22            ; a quarter of the picture wiped: 20.4
 V_COL_TICKS     = 14            ; one column opened out: 12.2
-V_FLAT_TICKS    = 46            ; one unit of the sheet, its column opened out first: 44 at most
+V_ASK_TICKS     = 19            ; and one that must ask the side beneath: 16.7
+V_FLAT_TICKS    = 49            ; one unit of the sheet, its column opened out first: 47 at most
 V_MAP_TICKS     = 37            ; one row of one screen of the map: 35.1
 SEL_HOLD        = 20            ; frames that make a hold
 FLAT_UNITS      = 96
@@ -22,7 +23,7 @@ LAST_K          = 30
 
         SUBROUTINE
 ViewInit                        ; Seed has set the cursor's place and the rest
-        lda #BLUE
+        lda #0
         sta COLUBK
 ; ViewFlip: show the screen SX, SY from the corner TURN.
 ViewFlip
@@ -36,6 +37,23 @@ ViewFlip
         jsr Rd4
         lda PK
         sta KEPT
+        jsr Beneath             ; and the one beneath it?
+        jsr KeptPtr
+        ldx #RAM_KEPT
+        jsr Rd4
+        lsr PK
+        bcc Beneath
+        lda KEPT
+        ora #$80
+        sta KEPT
+; Beneath: from this column to the one beneath it, and back again. The world
+; is a sheet folded in half: under row y of the 64 is row 63 - y.
+Beneath lda SY
+        eor #7
+        sta SY
+        lda g2
+        eor #7
+        sta g2
         rts
 
 ; Redraw: the whole picture again, in whichever way of looking.
@@ -89,7 +107,27 @@ ViewWork
         lda LN
         cmp #64
         bcc .units              ; no moving until the ground is known
-        jsr ViewInput
+        lda ACT
+        cmp #4
+        beq .units              ; nor until the under side is
+        ldx #SL_INPUT
+        jsr Far
+        ldx TMP                 ; what it asks for
+        beq .units
+        dex
+        beq .settle
+        dex
+        beq .redraw
+        dex
+        beq .flip
+        jsr Ride                ; the cursor was lifted: back on the ground, it rides again
+        eor CZ
+        sta LIFT
+.settle jsr Settle
+        jmp .units
+.redraw jsr Redraw
+        jmp .units
+.flip   jsr ViewFlip
 .units  lda LN
         cmp #64
         bcs .open
@@ -97,7 +135,12 @@ ViewWork
         bne .col
         TIME_LEFT V_LAST_TICKS
         bcc .out2
-.col    TIME_LEFT V_COL_TICKS
+.col    lda KEPT
+        cmp #$80
+        bne .short
+        TIME_LEFT V_ASK_TICKS   ; new here, but not to the side beneath: that is asked too
+        bcc .out2
+.short  TIME_LEFT V_COL_TICKS
         bcc .out2
         jsr LoadCol
         inc LN
@@ -106,6 +149,7 @@ ViewWork
         bne .units
         lda #1                  ; all there: say so, and put the cursor on the ground
         sta PK
+        ora KEPT
         sta KEPT
         jsr KeptPtr
         ldx #RAM_KEPT
@@ -152,7 +196,10 @@ ViewWork
         bcc .out
         jsr HexTri
         jmp .units
-.idle   lda SN                  ; the shadows under a cube just put or taken
+.idle   lda ACT
+        cmp #4
+        beq .next1
+        lda SN                  ; the shadows under a cube just put or taken
         beq .next1
         lda SHOWN
         bne .next1
@@ -317,14 +364,18 @@ SheetUnit
         ldx #SL_FLAT
         jmp Far
 
-; ShadTri: the next triangle of the tops that a change may put in the sun or
-; in the shade: a level down and a column along from it, two levels and two
-; columns, and so on.
+; ShadTri: the next triangle that a change may have put in the light or in
+; the dark. First the tops its shadow falls on: a level down and a column
+; along from it, two levels and two columns, and so on. Then the walls two
+; and three columns behind it, which it may shut in a pit.
         SUBROUTINE
 ShadTri lda #0
         sta HM
         dec SN
         lda SN
+        cmp #8
+        bcc .wall
+        sbc #8
         lsr
         tay
         iny                     ; how many levels down
@@ -338,6 +389,17 @@ ShadTri lda #0
         adc SK
         tay
         jmp DrawTri
+.wall   tay
+        lda SS
+        adc WallS,y
+        tax
+        lda SK
+        clc
+        adc WallK,y
+        tay
+        jmp DrawTri
+WallS   .byte 2, 2, 3, 3, -1, -1, -2, -2
+WallK   .byte -1, 0, -2, -1, -1, 0, -2, -1
 
 ; SetTop: the highest level with anything on it, from COLS. Every line of
 ; sight starts there and not in the empty air above.
@@ -381,14 +443,17 @@ FirstK  lda #37                 ; LastK is 30 less the strip's distance from the
 ; in if it should show. Leaves HN at 6 if there is a cube to draw.
         SUBROUTINE
 ViewNext
+        lda ACT
+        cmp #4
+        beq .under
         lda SN
         bne .cursor             ; not until the last change's shadows are done
         lda ACT
         beq .cursor
+        cmp #2
+        bne .hand
         ldx #0
         stx ACT
-        cmp #2
-        bne .build
         lda CY                  ; a quarter turn: the same column, seen from the next corner
         eor #7
         ldx CX
@@ -399,10 +464,41 @@ ViewNext
         and #3
         sta TURN
         jmp ViewFlip
+.hand   ldx #0
+        stx ACT
+        cmp #3
+        bne .build
+        lda CZ                  ; down, from the bottom of a hole right through?
+        bne .cursor
+        jsr CtCursor
+        lda CT
+        beq .fall
+        bne .cursor
+.under  jsr Under
+        lda #0
+        sta ACT
+        beq .cursor
 .build  jsr ViewBuild
         lda VMODE
         beq .cursor
         rts                     ; the sheet lights its own places
+.fall   sta LIFT
+        jsr Beneath
+        lda TURN                ; the same place in the mirror
+        and #1
+        eor #1
+        tax
+        lda CX,x
+        eor #7
+        sta CX,x
+        lda #14                 ; a long low note
+        sta AUDC0
+        lda #30
+        sta AUDF0
+        sta SND
+        lda #6
+        sta AUDV0
+        jmp ViewFlip
 .cursor lda CX                  ; where the cursor's cube is in the picture
         clc
         adc #7
@@ -481,19 +577,15 @@ DrawTri cpy #FIRST_K
         eor #$FF
         adc #102
         sta PY
-        lda INKOR               ; which set of faces: one ink, or two by whether the
-        bne .one                ; triangle's top row is a green one or an orange one
-        tya
-        and #1
+        lda #SL_TILES+2         ; which set of faces: three inks, or one
+        ldx INKOR
+        beq .inks
+        lda #SL_TILES
+.inks   sta TSL
         clc
-        adc #SL_TILES+2
-        sta TSL
-        adc #2
-        bne .sets
-.one    lda #SL_TILES
-        sta TSL
-        lda #SL_TILES+1
-.sets   sta TSHD
+        adc #1
+        sta TSHD
+        ldx STRIP
         tya                     ; the column at the top level: X = (k + s - 7) / 2
         clc
         adc STRIP
@@ -617,8 +709,19 @@ LoadCol lda LN
 .xy     sta g1
         sty g2
         lda KEPT
-        bne .kept
-        lda g2                  ; the land: a nibble a column
+        lsr
+        bcc .new
+        jmp .kept
+.new    lda KEPT
+        beq .land
+        jsr Beneath             ; the lowest cube is the one beneath's too, as that has been seen
+        jsr WorldPtr
+        jsr Rd4
+        jsr Beneath
+        lda PK
+        and #$0F
+        sta TB0
+.land   lda g2                  ; the land: a nibble a column
         asl
         asl
         asl
@@ -655,7 +758,10 @@ LoadCol lda LN
         iny
         cpy #4
         bne .k
-        jsr WorldPtr
+        lda KEPT
+        beq .whole
+        jsr Floor
+.whole  jsr WorldPtr
         jmp .write
 .kept   jsr WorldPtr
         jsr Rd4
@@ -716,6 +822,21 @@ LoadCol lda LN
         lda TMP
         jmp ColPut
 
+; Floor: the lowest cube of the column in PK is TB0. With none there, the
+; whole column is gone: the hole goes right through.
+Floor   lda TB0
+        beq .hole
+        lda PK
+        and #$F0
+        ora TB0
+        sta PK
+        rts
+.hole   ldx #3
+.z      sta PK,x
+        dex
+        bpl .z
+        rts
+
 ; WorldPtr: lp on column g1, g2 of this screen in the world's RAM, X its bank.
 WorldPtr
         lda g2
@@ -760,6 +881,7 @@ Ride    jsr CtCursor
 .found  lda TOOL
         beq .is
         lda CT,x
+        beq .is                 ; a hole right through: at the very bottom
         cmp #WATER              ; the sea is filled from its bed up
         bne .above
 .bed    dex
@@ -786,6 +908,24 @@ Settle  lda LIFT
         sta TD
         rts
 
+; Under: the lowest cube of the cursor's column has changed. Tell the column
+; beneath, unless that has never been seen: then LoadCol will ask.
+Under   bit KEPT
+        bpl .out2
+        jsr CtCursor
+        lda CT
+        pha
+        jsr Beneath
+        jsr WorldPtr
+        jsr Rd4
+        pla
+        sta TB0
+        jsr Floor
+        jsr WorldBank
+        jsr Wr4
+        jmp Beneath
+.out2   rts
+
 ; ViewBuild: fire was tapped.
         SUBROUTINE
 ViewBuild
@@ -798,18 +938,26 @@ ViewBuild
         beq .ok
         cmp #WATER
         beq .ok
-        bne .no
-.pick   cpx #0                  ; the lowest cube stays: the world has a floor
-        beq .no
-        tya
-        beq .no
+        jmp .no
+.pick   tya
+        bne .ok
+        cpx #0
+        bne .no2
+        lda #3                  ; nothing there at the very bottom: through it
+        sta ACT
+        rts
+.no2    jmp .no
 .ok     ldx TOOL
         inx
         stx EDIT
         jsr CtCursor
         lda #0
         sta EDIT
-        jsr SetTop
+        lda CZ
+        bne .own
+        lda #4                  ; the lowest cube belongs to the under side too: next
+        sta ACT
+.own    jsr SetTop
         ldx #1                  ; draw it again as it is now
         lda VMODE
         bne .flat
@@ -828,8 +976,9 @@ ViewBuild
         adc CY
         sta GK
         sta SK
-        lda CZ                  ; and then the tops its shadow falls on
+        lda CZ                  ; and then what its shadow falls on, and the walls behind
         asl
+        adc #8
         sta SN
         bpl .was
 .flat   jsr Cell
@@ -859,194 +1008,3 @@ ViewBuild
         lda #6
         sta AUDV0
         rts
-
-; The controls.
-        SUBROUTINE
-ViewInput
-        lda btnNew
-        lsr
-        bcc .noreset
-        lda #ROOM_SEED
-        sta nextroom
-        rts
-.noreset
-        lda btn                 ; SELECT: a tap turns, a hold is the next way of looking
-        and #2
-        beq .let
-        lda SELN
-        cmp #SEL_HOLD+1
-        bcs .nosel
-        inc SELN
-        cmp #SEL_HOLD
-        bne .nosel
-        inc VMODE
-        lda VMODE
-        cmp #3
-        bcc .mode
-        lda #0
-        sta VMODE
-        jmp ViewFlip            ; from the map: the screen may be another one
-.mode   jmp Redraw
-.let    lda SELN
-        beq .nosel
-        ldx #0
-        stx SELN
-        cmp #SEL_HOLD+1
-        bcs .nosel
-        lda VMODE
-        cmp #2
-        beq .nosel
-        lda #2
-        sta ACT
-.nosel  lda btnNew
-        bpl .nofire
-        lda VMODE
-        cmp #2
-        bne .hand
-        lda #0                  ; the map: go there
-        sta VMODE
-        jmp ViewFlip
-.hand   lda #1
-        sta FDOWN
-        lda #0
-        sta FUSED
-.nofire lda FDOWN
-        beq .stick
-        lda btn
-        bmi .held
-        lda #0
-        sta FDOWN
-        lda FUSED
-        bne .done
-        lda #1
-        sta ACT
-.done   rts
-.held   lda joyNew              ; fire held
-        beq .done
-        sta FUSED
-        asl
-        bcc .hl
-        inc TOOL                ; right: the next tool
-        lda TOOL
-        cmp #9
-        bcc .tool
-        lda #0
-        sta TOOL
-        beq .tool
-.hl     bpl .hv
-        dec TOOL                ; left: the one before
-        bpl .tool
-        lda #8
-        sta TOOL
-.tool   lda #3
-        sta TD
-        jmp Settle
-.hv     asl
-        bpl .up
-        lda CZ                  ; down
-        beq .done
-        dec CZ
-        jmp .lift
-.up     lda CZ
-        cmp #7
-        bcs .done
-        inc CZ
-.lift   jsr Ride                ; back on the ground, it rides again
-        eor CZ
-        sta LIFT
-        jmp Settle
-
-.stick  lda joy
-        bne .push
-        lda #1
-        sta RPT
-        rts
-.push   lda joyNew
-        bne .first
-        dec RPT
-        bne .done
-        lda #6
-        bne .go
-.first  lda #14
-.go     sta RPT
-        ldx #0                  ; right is down the right-hand edge
-        lda joy
-        bmi .move
-        inx                     ; left is back up it
-        asl
-        bmi .move
-        inx                     ; down is down the left-hand edge
-        asl
-        bmi .move
-        inx
-.move   lda VMODE
-        cmp #2
-        bne .step
-        txa                     ; the map: a screen at a time, north at the top
-        asl
-        asl
-        tax
-        bpl .screen
-.step   txa                     ; one step at a time: 0 +x, 1 -x, 2 +y, 3 -y
-        lsr
-        tay                     ; which of CX and CY
-        lda CX,y
-        bcs .less
-        cmp #7
-        beq .edge
-        adc #1
-        bne .set
-.less   beq .edge
-        sbc #1
-.set    sta CX,y
-        ldx FS                  ; on the sheet the cuts are through another place now
-        cpx #65
-        bcc .rest
-        ldx #64
-        stx FS
-.rest
-        jmp Settle
-.edge   txa                     ; off the screen: which way that is depends on the corner
-        asl
-        asl
-        ora TURN
-        tax
-.screen lda SX
-        clc
-        adc StepX,x
-        cmp #8
-        bcs .wall
-        sta TMP
-        lda SY
-        adc StepY,x
-        cmp #8
-        bcs .wall
-        sta SY
-        lda TMP
-        sta SX
-        lda VMODE
-        cmp #2
-        bne .walk
-        lda #2
-        sta TD
-        lda #0
-        sta BLINK
-        rts
-.walk   lda CX,y
-        eor #7
-        sta CX,y
-        lda #0
-        sta LIFT
-        jmp ViewFlip
-.wall   rts
-
-;             turn 0  1  2  3
-StepX   .byte      1, 0,-1, 0           ; +x
-        .byte     -1, 0, 1, 0           ; -x
-        .byte      0, 1, 0,-1           ; +y
-        .byte      0,-1, 0, 1           ; -y
-StepY   .byte      0,-1, 0, 1
-        .byte      0, 1, 0,-1
-        .byte      1, 0,-1, 0
-        .byte     -1, 0, 1, 0
-

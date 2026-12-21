@@ -47,3 +47,25 @@ On flat or round, the model proposed a world with two sides instead of a globe; 
 - One time in a comment was a guess written as a measurement. It was then measured, and corrected.
 
 **Open.** Two inks or one; whether height now reads well enough; flat, two-sided or round; the name.
+
+## 2026-12-21, session 1 continued: a world with two sides
+
+**Asked.** Michael: "Two sided world works, kinda 3-D version of Flatland." A globe, he pointed out, would need a void in the middle to fall into, or a strange set of tunnels, and by the physics each block further down would have to change size. And with more detail in the blocks, a hole, "absence of any colour", should be more obvious.
+
+**Came back.** A third build.
+
+- **The fold.** The model had said a second side needs no memory because both sides share the same cubes. That was wrong: there would be no air underneath to build in. What does work is Michael's earlier remark about a grid mirrored in halves. The 64 screens are folded, 32 over and 32 under, joined at the lowest cube. All the edges now join up as well.
+- **The hole.** A black sky was not enough, because the walls of a pit still filled it with dots. Now the walls of a narrow pit are left black.
+- **A third ink, blue**, so that water is water. Three inks also need fewer tables than two did, since a triangle comes every three rows.
+- **The under side is a desert**, with stone pillars where trees would be. That was the model's idea, so that you can tell the sides apart.
+
+**Mistakes.**
+
+- The claim about memory, above.
+- The new flat view wrote its eight rows over two bytes it was still using. The tests caught it.
+- Breaking through the floor did too much in one frame, and the picture would have jumped. It is now done over two.
+- An old fault came to light with the new land: grass four cubes high was drawn as wood on the map.
+
+**Found.** The Harmony's manual gives 3E files 4K of RAM. This cartridge uses 19K, so it may not run from one.
+
+**Open.** What the under side is for; whether to fit a Harmony; three inks or one; the name.

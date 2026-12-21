@@ -2,7 +2,7 @@
 
 A block-building game for the Atari 2600: a world of cubes you dig up and put down. It stands beside [Lot & Block](https://github.com/retroverse-studios/lot-and-block), the city builder. That one is a map seen from straight above. This one has height.
 
-**Status, 2026-12-21:** the look test plays, in its second build. What Michael has asked for and said is in the first two sections. Everything else here is a proposal.
+**Status, 2026-12-21:** the look test plays, in its third build. What Michael has asked for and said is in the first two sections. Everything else here is a proposal.
 
 ## What Michael asked for
 
@@ -11,7 +11,7 @@ A block-building game for the Atari 2600: a world of cubes you dig up and put do
 - Many screens. See if it can be done in one, then four, then 64 or more: a full world.
 - A name related to Lot & Block. His list: Stack & Block, Block & Stack, Brick & Mortar.
 
-## What Michael said after playing it, 2026-12-21
+## What Michael has said since, 2026-12-21
 
 | He said | What was done |
 | --- | --- |
@@ -19,19 +19,24 @@ A block-building game for the Atari 2600: a world of cubes you dig up and put do
 | Depth reads well, but height does not: a tower or a hole is hard to see | Tall things now cast a shadow. The sheet shows the same place flat |
 | Offer a view from the top and one from the side, beside the 3D one, his favourite | The sheet: a plan with each column's height as a number, and two side cuts through the cursor. You can build on it |
 | Do we need a map of the whole world? | Yes. All 64 screens at a dot a column, with what you have built. Fire goes to a screen |
-| Every second line might give a kind of colour | It does. Rows are green and orange in turn, and a material lights only one kind, or both. The TV type switch goes back to one colour |
+| Every second line might give a kind of colour | It does. Rows are green, orange and blue in turn, and a material has its colour by the rows it lights. The TV type switch goes back to one colour |
 | A limit on depth and height is fine | 8 levels, as before: see Known limits |
-| Is the world flat or round? | Open: see below |
+| Is the world flat or round? The one with two sides works: a 3D *Flatland* | It has two sides, and you can dig through: see below |
+| A globe would imply a void in the middle, or strange tunnels, or blocks that change size with depth | Agreed: no globe |
+| With more detail in the blocks, a hole should show better, as the absence of any colour | The sky is black, and so is the inside of a narrow pit |
 
-## Flat or round?
+## A world with two sides
 
-Three ways to answer it, from easy to hard:
+Take the 64 screens as a sheet of paper and fold it in half. Rows 1 to 4 are the upper side and the other four lie face down beneath them, each screen under its partner. The line of text says which you are on: `E4 OVER` has `E4 UNDER` below it.
 
-1. **Walk round it.** Going off the east edge brings you in at the west. This costs almost nothing.
-2. **A world with two sides**, like a coin. Dig through the floor and you come out underneath, at the same place, looking at the same cubes from below. A hole on one side is a hole on the other. It needs no more memory, because there is only one set of cubes, and a player can work it out by falling through once. The underside would start as bare stone.
-3. **A globe**, where digging down at one place comes out at its opposite, far across the map. Every screen needs a partner and a player has to keep the pairs in mind. The 64 screens can be paired easily enough; it is the player who has the hard job.
+- **The two sides share their lowest cube.** Dig it out and the hole goes right through, taking with it whatever stood over it on the other side. Tap the pick again, or push down, and you come out there. Any cube stops the hole up again.
+- **The edges join.** East meets west. Walk off the south or the north edge and you go over the rim to the other side.
+- **The under side is a desert**, with pillars of stone where the upper side has trees, so you can tell at once where you are.
+- **It costs no memory.** The world is still 64 screens, 32 a side.
 
-Proposed: the second, with the first added if walking round feels right. With only two levels to dig from grass, the floor is close, so going through it would be an event early in the game.
+Turned down: a globe, where digging comes out far across the map. As Michael says, it needs a void or odd tunnels in the middle, and a player would have to remember which places are opposite.
+
+Not decided: whether the under side should play differently, and whether water should pour through a hole.
 
 ## Can it be done?
 
@@ -43,7 +48,7 @@ Yes, at 64 screens. The three steps turned out to be one. The cartridge opens ou
 | The world | 8 by 8 screens: 64 by 64 columns, 32,768 cubes |
 | A cube | 12 dots wide and 12 tall, one of 8 materials |
 | Memory for the world | 16K, half a byte a cube |
-| Cartridge | 3E: 32K of ROM, about 24K of it used, and 19K of its RAM |
+| Cartridge | 3E: 32K of ROM, about 22K of it used, and 19K of its RAM |
 | Opening a new screen | about 48 frames, four fifths of a second |
 | Opening the sheet, and the map | two thirds of a second, and about two seconds |
 | Changing one cube | a frame or two |
@@ -75,19 +80,22 @@ Proposed first: 1, then 2. They make digging matter, and they are this game's ow
 
 ## Known limits
 
-- **One colour a row.** The two inks are green and orange rows in turn, so a coloured material is striped close up.
-- **Height.** 8 levels. Grass is three cubes thick, so from there you can dig 2 and build 5. On the highest cliffs you can dig 5 and build 2. The bottom cube cannot be dug.
+- **One colour a row.** The three inks are rows of green, orange and blue in turn, so a coloured material is striped close up.
+- **Height.** 8 levels. Grass is three cubes thick, so from there you can dig 2 and build 5. On the highest cliffs you can dig 5 and build 2. Below the lowest cube is the under side.
 - **Tall things at the back are cut off** by the top of the picture. In the back corner only one cube above the grass is seen whole; in the front half, all five. Turning the view brings the back to the front, and the sheet shows everything.
-- **A pit is still the hardest thing to read** in the 3D view with two inks. The side cuts show it at once.
+- **A pit one cube wide is a small black patch** in the 3D view. A wider one is plainer, and the side cuts show either at once.
+- **It may not run from a Harmony.** That cartridge's manual gives 3E files 4K of RAM, and this one uses 19K. Whether an UnoCart or a PlusCart gives more is not known yet; the kit's `tests/3e/HARDWARE.md` has a file that shows it. The world in RAM would have to shrink to fit 4K, by keeping only the changes.
+- **The map draws an unvisited screen as it was made**, so a hole dug through from the other side shows there only after a visit.
 - **A world is lost when the power goes off**, as in Lot & Block.
 
 ## Questions
 
-1. Two inks or one? And do the sheet and the shadows settle the trouble with height? (`look-test/README.md` lists what to look at.)
+1. Three inks or one? And do the sheet and the shadows settle the trouble with height? (`look-test/README.md` lists what to look at.)
 2. The name.
 3. A place to make things in peace, or a place with dangers and a goal?
 4. Is there a figure who walks, or only a cursor? A figure would be a sprite, and it would make the place feel bigger.
-5. Flat, two-sided or round?
+5. What is the under side for?
+6. Should it run from a Harmony, at the cost of remembering fewer changes?
 
 ## It is not someone else's game
 

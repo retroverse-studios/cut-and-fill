@@ -29,10 +29,11 @@ SeedWork
         bpl .z
         sta tpL
         sta tpR
-        lda #4                  ; a shore with trees, near the middle of the world
+        lda #4                  ; a pond and a tree, near the middle of the upper side
         sta SX
         lda #3
         sta SY
+        lda #5
         sta CX
         sta CY
         lda #1

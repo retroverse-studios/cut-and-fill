@@ -2,14 +2,14 @@
 
 The first ROM. It is here to be looked at: does it read as land made of cubes, and is it good to build with? Nothing runs out and there is no goal.
 
-![A brick house by the shore](shots/house.png)
+![A brick house by the pond](shots/house.png)
 
 ## Play it
 
 ```
 make            build build/lookcubes.bin
 make run        play it in Stella
-make -j8 test   check it against the model (about a minute)
+make -j9 test   check it against the model (about a minute)
 sh tools/scene_shots.sh     make the pictures in shots/
 ```
 
@@ -17,13 +17,14 @@ Needs `dasm`, Python 3 and, to play, Stella. In Stella the arrow keys are the st
 
 | Control | What it does |
 | --- | --- |
-| Stick | Moves the cursor a cube at a time. Right is down the right-hand edge, down is down the left-hand edge. Off an edge is the next screen |
+| Stick | Moves the cursor a cube at a time. Right is down the right-hand edge, down is down the left-hand edge. Off an edge is the next screen, and the world goes on round every edge |
 | Fire | Puts down the material shown at the bottom left, or digs if it says PICK. Keep tapping to go up, or down |
+| The pick, at the bottom of a hole right through | Goes on to the under side. So does fire held and a push down, whatever is in hand |
 | Fire held, with left or right | Chooses the material, or the pick |
 | Fire held, with up or down | Lifts the cursor off the ground, to build in the air. It stays at that level until you bring it back to the ground or change screen |
 | SELECT, a tap | Turns the view a quarter, to see behind things |
 | SELECT, held | The next way of looking: the cubes, the sheet, the world map, and round again |
-| TV type switch | Colour: two inks. Black and white: one |
+| TV type switch | Colour: three inks. Black and white: one |
 | RESET | Makes the whole land new again |
 | Left difficulty switch | B: solid, with a flicker. A: steady, with a dark line under each row and a comb at the left edge |
 
@@ -31,22 +32,27 @@ Needs `dasm`, Python 3 and, to play, Stella. In Stella the arrow keys are the st
 
 ![A plan with heights, and two side cuts](shots/sheet.png)
 
-**The world map.** All 64 screens, a dot a column, north at the top. The stick moves the frame and fire goes there.
+**The world map.** All 64 screens, a dot a column. The upper half is the upper side and the lower half the under side, as if the map had been unfolded: the partner of a place is as far below the middle as the place is above it. The stick moves the frame and fire goes there.
 
 ![The world map](shots/map.png)
 
-The cursor is a blinking cube of what you are about to put down, or a blinking hole for the pick. The bottom line shows the material, the screen (A1 to H8), the cursor's level and the corner you are looking from.
+**The under side.** Dig three cubes down from the grass and you see black: the hole goes right through. Tap once more and you are underneath, in a desert.
+
+![The under side](shots/under.png)
+
+The cursor is a blinking cube of what you are about to put down, or a blinking hole for the pick. The bottom line shows the material, the screen (A1 to H4, OVER or UNDER), the cursor's level and the corner you are looking from.
 
 ## What to look at
 
-1. **Two inks or one.** Flip the TV type switch. Two inks tell materials apart; one ink has the more solid cubes.
-2. **Height.** Build a tower and look at its shadow. Dig a pit two deep. Is that enough, with the sheet to check?
-3. **The sheet.** Are the numbers any use, or do the side cuts do the whole job?
-4. **SELECT, tapped and held.** Is it easy to get the one you want?
-5. **The cursor.** Grass blinking on grass is still faint. It may need a frame round it.
-6. **The wait at an edge.** Four fifths of a second, drawn left to right. The next screen could be made ready while you stand still.
+1. **Three inks or one.** Flip the TV type switch. Three inks tell materials apart and make the water blue; one ink has the more solid cubes.
+2. **Holes.** Dig a pit, then one right through. Do they read as holes?
+3. **Going through.** Do you know where you are when you come out? Is the desert enough of a sign?
+4. **The sheet.** Are the numbers any use, or do the side cuts do the whole job?
+5. **SELECT, tapped and held.** Is it easy to get the one you want?
+6. **The cursor.** Grass blinking on grass is still faint. It may need a frame round it.
+7. **The wait at an edge.** Four fifths of a second, drawn left to right. The next screen could be made ready while you stand still.
 
-![A stone tower and its shadow, and a pit in front](shots/tower.png)
+![A stone tower, a hole right through by the pond, and a pit in front](shots/hole.png)
 
 ## How it is drawn
 
@@ -56,12 +62,17 @@ This also makes building quick. A cube covers six triangles, so when one changes
 
 **Shadows.** When the triangle is the top of a cube, the program looks towards the sun, up a level and along a column at a time, and if it meets a cube the top is drawn from a darker set. After a change it also draws again the tops the shadow may fall on, a stair of pairs of triangles running down to the right.
 
-**Two inks.** The rows of the picture are green and orange in turn, set as each row is drawn. Every face is kept twice, for a first row that is green and for one that is orange, so a material can choose its rows wherever its cube stands.
+**Pits.** When the triangle is part of a wall and there is ground again two or three columns in front of it, the wall is inside a narrow pit, and it is left black. After a change the walls behind it are looked at again too.
+
+**Three inks.** The rows of the picture are green, orange and blue in turn, set as each row is drawn. A triangle comes every three rows, so the inks always fall the same way on a cube.
+
+**Two sides.** Column x, y of the 64 has x, 63 - y beneath it. Each keeps its own eight cubes, and when the lowest changes the cartridge changes it in the other as well. If the other side has never been seen there is nothing to change yet; it asks when it is made.
 
 | File | What |
 | --- | --- |
 | `tools/blocks.py` | The model: the land, the lines of sight, the materials and colours. Makes the cartridge's tables |
-| `src/rooms/view.inc` | The cursor, building, turning, opening out a screen |
+| `src/rooms/view.inc` | Building, turning, going through, opening out a screen |
+| `src/rooms/input.inc` | The controls |
 | `src/rooms/flat.inc` | The sheet, the line of text, and the console's switches |
 | `src/rooms/map.inc` | The world map |
 | `src/ramcode.inc` | The line of sight and the shadows, which run inside the cartridge's RAM |

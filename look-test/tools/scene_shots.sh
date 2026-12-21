@@ -14,7 +14,9 @@ shoot start build/lookcubes.bin 110 "" &
 shoot map build/open2.bin 296 "" &
 (python3 tools/build_scene.py > build/house.txt 2>/dev/null
  shoot house build/lookcubes.bin $(($(last build/house.txt) + 40)) "$(cat build/house.txt)") &
-(SCENE=tower python3 tools/build_scene.py > build/tower.txt 2>/dev/null
- F=$(($(last build/tower.txt) + 40))
- shoot tower build/lookcubes.bin $F "$(cat build/tower.txt)") &
+for n in hole under; do
+    (SCENE=$n python3 tools/build_scene.py > build/$n.txt 2>/dev/null
+     shoot $n build/lookcubes.bin $(($(last build/$n.txt) + 90)) "$(cat build/$n.txt)") &
+done
+shoot sheet build/open1.bin 126 "" &
 wait

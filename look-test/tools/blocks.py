@@ -78,41 +78,58 @@ def dot(m, half, x, r):
             SAND:  u % 2 == 0 and v % 2 == 0}[m]
 
 
-# Two inks. Every other row of the picture is green and the rows between are
-# orange, so a material has a colour by lighting only one kind of row.
-def dot2(m, half, x, r, warm):
-    """Is this dot lit, on a green row (warm 0) or an orange one (warm 1)?"""
+# Three inks. The rows of the picture are green, orange and blue in turn, so a
+# material has a colour by the rows it lights.
+G_, O_, B_ = range(3)
+
+
+def dot3(m, half, x, r, c):
+    """Is this dot lit, on a row of ink c?"""
     u, v = face_xy(half, x, r)
-    on = {GRASS: not warm, DIRT: warm, STONE: 1, WOOD: warm, LEAF: not warm, BRICK: warm, WATER: 0, SAND: 1}[m]
     if half in (TL, TR):
-        return {GRASS: on, DIRT: on and u % 4 != 3, SAND: 1, STONE: (u + warm) % 2 == 0,
-                WOOD: on and u not in (2, 9), LEAF: on and u % 3 != 2, BRICK: on and u % 6 != 0,
-                WATER: not warm and 3 < u < 8 and v in (1, 2)}[m]
+        return {GRASS: c == G_ or c == O_ and (u + v) % 4 == 0 or c == B_ and (u * 5 + v) % 4 == 1,
+                DIRT:  c == O_ and u % 4 != 3 or c == G_ and u % 4 == 1,
+                STONE: c == B_ or (u + c) % 2 == 0,
+                WOOD:  c == O_ and u not in (2, 9) or c == G_ and u in (4, 7),
+                LEAF:  c == G_ and u % 3 != 2 or c == B_ and u % 3 == 2,
+                BRICK: c == O_ or c == B_ and u % 6 == 2,
+                WATER: c == B_ or c == G_ and u in (3, 4),
+                SAND:  c != B_ or u % 4 == 0}[m]
     if half in (LU, LD):
-        return {GRASS: v < 2 and not warm or v >= 2 and warm and u % 2 == 0, DIRT: on and u % 2 == 0,
-                STONE: (u + warm) % 2 == 0, WOOD: on and u % 2 == 1, LEAF: on and u % 2 == 0,
-                BRICK: on and u != 5, WATER: 0, SAND: warm or u % 2 == 0}[m]
-    return {GRASS: v < 2 and not warm and u % 2 == 0 or v >= 2 and warm and u == 3, DIRT: on and u == 3,
-            STONE: u % 4 == 1 + 2 * warm, WOOD: on and u % 3 == 1, LEAF: on and u % 3 == 1,
-            BRICK: on and u % 3 != 2, WATER: 0, SAND: u % 3 == warm}[m]
+        return {GRASS: c == G_ if v < 2 else c == O_ and u % 2 == 0,
+                DIRT:  c == O_ and u % 2 == 0,
+                STONE: (u + c) % 2 == 0,
+                WOOD:  c == O_ and u % 2 == 1 or c == G_ and u == 1,
+                LEAF:  c == G_ and u % 2 == 0 or c == B_ and u % 4 == 1,
+                BRICK: c == O_ and u != 5 or c == B_ and u == 2,
+                WATER: c == B_ and u % 2 == 0,
+                SAND:  c == O_ or c == G_ and u % 2 == 0}[m]
+    return {GRASS: c == G_ and u % 2 == 0 if v < 2 else c == O_ and u == 3,
+            DIRT:  c == O_ and u == 3,
+            STONE: u % 6 == c * 2 + 1,
+            WOOD:  c == O_ and u % 3 == 1,
+            LEAF:  c == G_ and u % 3 == 1,
+            BRICK: c == O_ and u % 3 != 2,
+            WATER: c == B_ and u % 4 == 1,
+            SAND:  c != B_ and u % 3 == c}[m]
 
 
-# Six sets of the 48 half faces: one ink lit and shaded; two inks, for a top
-# row that is green or orange, lit; and the same shaded. Only tops are shaded.
+# Four sets of the 48 half faces: one ink, lit and shaded, and three inks, lit
+# and shaded. Only tops are shaded. A triangle comes every 3 rows, so its top
+# row is always a blue one.
 MONO, COLOUR = 0, 1
 
 
 def lit_dot(st, m, h, x, r):
-    shade = st in (1, 4, 5)
-    b = dot(m, h, x, r) if st < 2 else dot2(m, h, x, r, (st + r) % 2)
-    if b and shade and h in (TL, TR):
+    b = dot(m, h, x, r) if st < 2 else dot3(m, h, x, r, (r + 2) % 3)
+    if b and st % 2 and h in (TL, TR):
         u = face_xy(h, x, r)[0]
         b = (u + r) % 2 == 0 if st < 2 else u % 3 == 0
     return b
 
 
 SETS = [{(m, h): [sum((0x80 >> x) for x in range(6) if (x, r) in set(rows_of(h)) and lit_dot(st, m, h, x, r))
-                  for r in range(5)] for m in range(1, 9) for h in range(6)} for st in range(6)]
+                  for r in range(5)] for m in range(1, 9) for h in range(6)} for st in range(4)]
 
 
 # ---------------------------------------------------------------- the view
@@ -148,6 +165,12 @@ def shaded(solid, i, j, z):
     return any(solid(i - n, j, z + n) for n in range(1, NZ - z))
 
 
+def in_pit(solid, i, j, z, half):
+    """Is this wall inside a narrow pit, with ground two or three columns in front of it? Then it is black."""
+    if half in (LU, LD): return solid(i, j + 2, z) or solid(i, j + 3, z)
+    return half in (RU, RD) and (solid(i + 2, j, z) or solid(i + 3, j, z))
+
+
 def render(col, mode=COLOUR):
     """The set of lit dots of a screen. col[i][j] is 8 cubes, lowest first."""
     solid = lambda i, j, z: 0 <= i < N and 0 <= j < N and col[i][j][z] != AIR
@@ -157,9 +180,10 @@ def render(col, mode=COLOUR):
             hit = look(solid, s, k)
             if hit is None: continue
             i, j, z, h = hit
+            if in_pit(solid, i, j, z, h): continue
             top = triangle(s, k)[1] - 2
             sh = h in (TL, TR) and shaded(solid, i, j, z)
-            st = (2 + k % 2 + 2 * sh) if mode else int(sh)
+            st = 2 * mode + sh
             for r, bits in enumerate(SETS[st][col[i][j][z], h]):
                 if 0 <= top + r < ROWS:
                     out |= {(s * 6 + x, top + r) for x in range(6) if bits & (0x80 >> x)}
@@ -169,14 +193,14 @@ def render(col, mode=COLOUR):
 # ---------------------------------------------------------------- the flat views
 # The sheet: on the left the plan, from straight above, each column with its
 # height; on the right two cuts through the cursor, one along each way.
-def flat(m, x, y, mode):
-    """A material seen flat: a pattern of 4 by 4 dots."""
+def flat(m, x, y, mode, row=None):
+    """A material seen flat. One ink: a pattern of 4 by 4 dots. Three: 4 dots for each ink, by the row of the picture."""
     x, y = x % 4, y % 4
     if m == AIR: return 0
     if mode:
-        w = y % 2
-        return {GRASS: not w, DIRT: w and x % 2 == 0, STONE: (x + w) % 2 == 0, WOOD: w and x != 1, LEAF: not w and (x + y // 2) % 2 == 0,
-                BRICK: w, WATER: not w and (x == 1 if y else x == 3), SAND: 1}[m]
+        c = row % 3
+        return {GRASS: c == G_ or c == O_ and x == 1, DIRT: c == O_ and x % 2 == 0, STONE: (x + c) % 2 == 0, WOOD: c == O_ and x != 1 or c == G_ and x == 1,
+                LEAF: c == G_ and x % 2 == 0 or c == B_ and x == 1, BRICK: c == O_ or c == B_ and x == 1, WATER: c == B_, SAND: c != B_}[m]
     return {GRASS: (x, y) != (1, 1), DIRT: (x + y) % 2 == 0 and y % 2 == 0, STONE: (x + y) % 2 == 0, WOOD: x % 2 == 0,
             LEAF: (x * 3 + y * 2) % 4 < 2, BRICK: y % 2 == 0 or x == (y // 2) * 2, WATER: y == 1 and x < 2, SAND: x % 2 == 0 or y % 2 == 0}[m]
 
@@ -186,16 +210,17 @@ DIGITS = {1: (2, 6, 2, 2, 7), 2: (7, 1, 7, 4, 7), 3: (7, 1, 3, 1, 7), 4: (5, 5, 
           7: (7, 1, 1, 2, 2), 8: (7, 5, 7, 5, 7)}
 
 
-def height(c): return max(z for z in range(NZ) if c[z]) + 1
+def height(c): return max([z + 1 for z in range(NZ) if c[z]], default=0)
+def top_of(c): return c[height(c) - 1] if height(c) else AIR
 
 
-def plan_cell(c, mode):
+def plan_cell(c, mode, row):
     """8 rows of 8 dots: the top cube's material, and the height in a dark box."""
-    h = height(c); m = c[h - 1]
-    rows = [sum(0x80 >> x for x in range(8) if flat(m, x, y, mode)) for y in range(8)]
+    h = height(c); m = top_of(c)
+    rows = [sum(0x80 >> x for x in range(8) if flat(m, x, y, mode, row + y)) for y in range(8)]
     for y in range(1, 8):
         rows[y] &= ~0x1F & 0xFF
-        if 2 <= y < 7: rows[y] |= DIGITS[h][y - 2] << 1
+        if h and 2 <= y < 7: rows[y] |= DIGITS[h][y - 2] << 1
     return rows
 
 
@@ -203,13 +228,13 @@ def sheet(col, cx, cy, mode=COLOUR):
     out = set()
     for i in range(N):
         for j in range(N):
-            for y, b in enumerate(plan_cell(col[i][j], mode)):
+            for y, b in enumerate(plan_cell(col[i][j], mode, PLAN_Y + j * 8)):
                 out |= {(i * 8 + x, PLAN_Y + j * 8 + y) for x in range(8) if b & (0x80 >> x)}
     for cut in (0, 1):
         for n in range(N):
             c = col[n][cy] if cut == 0 else col[cx][n]
             for z in range(NZ):
-                out |= {(CUT_X + n * 4 + x, CUT_Y[cut] + (7 - z) * 4 + y) for x in range(4) for y in range(4) if flat(c[z], x, y, mode)}
+                out |= {(CUT_X + n * 4 + x, CUT_Y[cut] + (7 - z) * 4 + y) for x in range(4) for y in range(4) if flat(c[z], x, y, mode, CUT_Y[cut] + (7 - z) * 4 + y)}
     return out
 
 
@@ -218,11 +243,20 @@ import math
 SEA = 2                         # water fills up to and including this level
 
 
+# The world is a sheet folded in half: rows 0 to 31 of the 64 are the upper side
+# and 32 to 63 the under side, so that column x, y has x, 63 - y beneath it. The
+# two share their lowest cube. Off any edge the world goes on at the other one.
 def ground(x, y):
     """The land's height, 1 to 6, at column x, y of the 64 by 64 world."""
-    x += 16                                     # so that the first screen has grass, trees and a shore
-    a = math.sin(x / 5.1 + 1.3) + math.sin(y / 6.3 + .4) + math.sin((x + y) / 9.7) + .7 * math.sin((x - y) / 4.3 + 2)
+    t = math.tau / 64
+    a = math.sin(2 * x * t + PH[0]) + math.sin(2 * y * t + PH[1]) + math.sin((x + y) * t + PH[2]) + .7 * math.sin(3 * (x - y) * t + PH[3])
     return max(1, min(6, int(round(2.9 + a * .95))))
+
+
+PH = (5.8, 5.9, 2.2, 2.2)       # chosen so that the first screen has grass, a tree and a pond
+
+
+def under(y): return y >= 32
 
 
 def column(x, y):
@@ -235,13 +269,15 @@ def column(x, y):
     if h <= SEA:
         c[h - 1] = SAND
         for z in range(h, SEA + 1): c[z] = WATER
+        c[0] = STONE
     elif h == SEA + 1 and any(ground(x + a, y + b) <= SEA for a, b in ((1, 0), (-1, 0), (0, 1), (0, -1))):
         c[h - 1] = SAND
     elif h < 5:
-        c[h - 1] = GRASS
+        c[h - 1] = SAND if under(y) else GRASS          # underneath it is a desert, with pillars for trees
         if tree(x, y):
-            c[h] = WOOD; c[h + 1] = LEAF
-            if h < 5 and (x * 3 + y) % 2: c[h + 1] = WOOD; c[h + 2] = LEAF
+            trunk, crown = (STONE, STONE) if under(y) else (WOOD, LEAF)
+            c[h] = trunk; c[h + 1] = crown
+            if (x * 3 + y) % 2: c[h + 1] = trunk; c[h + 2] = crown
     return c
 
 
@@ -268,6 +304,9 @@ def ntsc(c):
     return tuple(max(0, min(255, int(v * 255))) for v in (r, g, b))
 
 
+RGB = ((112, 214, 100), (236, 140, 70), (84, 130, 250))
+
+
 def draw(dots, bg, fg, rows=ROWS):
     from PIL import Image
     im = Image.new("RGB", (96, rows))
@@ -287,13 +326,13 @@ def table(f, name, vals):
         f.write("        .byte " + ",".join(f"${v:02X}" for v in vals[i:i + 16]) + "\n")
 
 
-GREEN, ORANGE, WHITE = 0xCA, 0x2A, 0x0E          # the two inks, and the line of text
-INK = [WHITE if y > 73 else ORANGE if y % 2 else GREEN for y in range(80)]
+GREEN, ORANGE, BLUE, WHITE = 0xCA, 0x2A, 0x8A, 0x0E      # the three inks, and the line of text
+INK = [WHITE if y > 73 else (GREEN, ORANGE, BLUE)[y % 3] for y in range(80)]
 
 
 def world_map(top, mode=COLOUR):
     """All 64 screens, a dot a column. top(x, y) is the material on top."""
-    return {(16 + x, PLAN_Y + y) for x in range(64) for y in range(64) if flat(top(x, y), x, y, mode)}
+    return {(16 + x, PLAN_Y + y) for x in range(64) for y in range(64) if flat(top(x, y), x, y, mode, PLAN_Y + y)}
 
 
 def tables(folder):
@@ -308,10 +347,10 @@ def tables(folder):
                 table(f, f"Tile{st}L{n}", [b >> sh for b in flat_])
                 table(f, f"Tile{st}R{n}", [(b << (8 - sh)) & 0xFF for b in flat_])
     with open(os.path.join(folder, "flat.inc"), "w") as f:
-        f.write("; made by tools/blocks.py. The materials seen flat: 4 rows each, the 4 dots twice over.\n")
+        f.write("; made by tools/blocks.py. The materials seen flat: 4 rows each, the 4 dots twice over. The three inks use 3.\n")
         for name, mode in (("FlatInks", COLOUR), ("FlatMono", MONO)):
-            table(f, name, [17 * sum(8 >> x for x in range(4) if flat(m, x, y, mode)) for m in range(9) for y in range(4)])
-        table(f, "Digits", [b << 1 for h in range(1, 9) for b in DIGITS[h]])
+            table(f, name, [17 * sum(8 >> x for x in range(4) if flat(m, x, y, mode, y)) for m in range(9) for y in range(4)])
+        table(f, "Digits", [b << 1 for h in range(1, 9) for b in DIGITS[h]] + [0] * 5)          # and nothing, for a hole right through
     with open(os.path.join(folder, "masks.inc"), "w") as f:
         f.write("; made by tools/blocks.py. Which dots of a byte a triangle leaves alone.\n")
         ml, mr = [], []
@@ -332,8 +371,8 @@ def tables(folder):
     with open(os.path.join(folder, "kindtop.inc"), "w") as f:
         f.write("; made by tools/blocks.py. The flat patterns again, and the material on top of each kind of column, times 4.\n")
         for name, mode in (("MapInks", COLOUR), ("MapMono", MONO)):
-            table(f, name, [17 * sum(8 >> x for x in range(4) if flat(m, x, y, mode)) for m in range(9) for y in range(4)])
-        table(f, "KindTop", [4 * k[height(k) - 1] for k in KINDS])
+            table(f, name, [17 * sum(8 >> x for x in range(4) if flat(m, x, y, mode, y)) for m in range(9) for y in range(4)])
+        table(f, "KindTop", [4 * top_of(k) for k in KINDS])
     with open(os.path.join(folder, "kinds.inc"), "w") as f:
         f.write("; made by tools/blocks.py. The kinds of column: 8 cubes, lowest first, two to a byte, lower one low.\n")
         table(f, "KindTab", [k[z] | k[z + 1] << 4 for k in KINDS for z in range(0, 8, 2)])
@@ -354,7 +393,7 @@ if __name__ == "__main__":
         for m in range(1, 9):
             for z in range(3, 5): flat[(m - 1) % 4 * 2][1 + (m - 1) // 4 * 4][z] = m
         for c in (flat, edit(screen(2, 2)), screen(1, 4), screen(3, 1), screen(5, 5), screen(6, 3)):
-            ims.append(draw(render(c), lambda y: (0, 0, 130), lambda y: (240, 150, 80) if y % 2 else (120, 230, 110)))
+            ims.append(draw(render(c), lambda y: (0, 0, 0), lambda y: RGB[y % 3]))
         W, H = ims[0].size
         o = Image.new("RGB", (W * 3 + 20, H * 2 + 10), (90, 90, 90))
         for n, im in enumerate(ims): o.paste(im, ((n % 3) * (W + 10), (n // 3) * (H + 10)))

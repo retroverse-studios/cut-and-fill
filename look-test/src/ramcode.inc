@@ -87,8 +87,20 @@ LookR   ldy TOPL
         ldy g1
         jmp .is
 .hit    sta HF
+        txa
+.hit2   tax                     ; a wall. In a narrow pit, with ground again two or three
+        lda HF                  ; columns in front of it, it is black: so a hole shows
+        cmp #20
+        bcs .right
+        lda SOL+32,x
+        ora SOL+48,x
+        bcc .front
+.right  lda SOL+2,x
+        ora SOL+3,x
+.front  and ZBit,y
+        bne .sky
 .is     txa
-.hit2   sta TMP                 ; row x 16 + column, to row x 8 + column
+        sta TMP                 ; row x 16 + column, to row x 8 + column
         and #$70
         lsr
         sta g1
@@ -108,8 +120,6 @@ LookR   ldy TOPL
         adc HF
         jmp TilePut
 
-ZBit    .byte 1, 2, 4, 8, 16, 32, 64, 128
-ZLo     .byte 0, 64, 128, 192, 0, 64, 128, 192
 RAMCODE_N = * - $F000
         IF RAMCODE_N > 235
             ECHO "the code for the work bank is over 235 bytes:", [RAMCODE_N]d

@@ -289,6 +289,8 @@ Far     stx curslice
         stx $3F
         rts
 
+ZBit    .byte 1, 2, 4, 8, 16, 32, 64, 128
+ZLo     .byte 0, 64, 128, 192, 0, 64, 128, 192
 Mul30   .byte 0, 30, 60, 90, 120, 150, 180, 210
         include "masks.inc"
         IF (RowInk / 256) != ((RowInk + 79) / 256)

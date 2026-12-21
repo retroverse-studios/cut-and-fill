@@ -33,12 +33,19 @@ FlatUnit
 .found  asl
         asl
         sta g1                  ; its pattern
-        stx g2                  ; its level: the height less one
-        ldy #0
-.row    tya
-        and #3
-        ora g1
+        cmp #0
+        bne .is
+        ldx #8                  ; a hole right through: no height
+.is     stx g2                  ; its level: the height less one
+        lda GK                  ; the ink of its first row
+        lsr
+        lsr
+        lsr
         tax
+        lda PlanInk,x
+        sta TB1+3
+        ldy #0
+.row    lda g1
         jsr FlatPat
         cpy #1
         bcc .put
@@ -105,7 +112,15 @@ FlatUnit
         jsr .two
         dec g2
         dec g2
-.two    ldy #0                  ; two levels, 8 rows
+.two    lda g2                  ; two levels, 8 rows. The ink of the first
+        lsr
+        tax
+        lda g1
+        cmp #8
+        lda CutInk,x
+        adc #0
+        sta TB1+3
+        ldy #0
 .lev    tya
         lsr
         lsr
@@ -117,11 +132,6 @@ FlatUnit
         lda CT,x
         asl
         asl
-        sta tptr
-        tya
-        and #3
-        ora tptr
-        tax
         jsr FlatPat
         ldx HM
         beq .plain
@@ -152,13 +162,29 @@ FlatUnit
         tay
         jmp Put8
 
-; FlatPat: A = row X of the table of patterns, for one ink or two.
-FlatPat lda INKOR
+; FlatPat: A = row Y of the pattern at A, for one ink or for three. TB1+3
+; is the ink of row 0. Keeps Y.
+FlatPat sta TB1+4
+        lda INKOR
         bne .mono
+        tya
+        clc
+        adc TB1+3
+        tax
+        lda Mod3,x
+        ora TB1+4
+        tax
         lda FlatInks,x
         rts
-.mono   lda FlatMono,x
+.mono   tya
+        and #3
+        ora TB1+4
+        tax
+        lda FlatMono,x
         rts
+Mod3    .byte 0, 1, 2, 0, 1, 2, 0, 1, 2, 0, 1
+PlanInk .byte 1, 0, 2, 1, 0, 2, 1, 0    ; the picture's row, 4 + 8n, less its threes
+CutInk  .byte 0, 1, 2, 0                ; 8 x (3 - n); the second cut is 40 rows down, one ink on
 
 ; FlatCol: ca and cawr on byte column Y of the picture.
 FlatCol lda ColWLo,y
@@ -206,7 +232,7 @@ FlatLit
 FlatFrame
         lda #0
         sta TMP
-        lda SWCHB               ; TV type: colour is two inks, black and white one
+        lda SWCHB               ; TV type: colour is three inks, black and white one
         ldx #0
         and #$08
         bne .inks
@@ -269,27 +295,35 @@ FlatText
         jmp DrawStr
 .where  lda #0
         sta TD
-        ldx #11                 ; "E4 LEVEL 3 N"
-.c      lda WhereTxt,x
-        ldy VMODE
-        cpy #2
-        bne .l
+        ldx #11                 ; "E4 OVER  3 N", or UNDER
         lda #32
-.l      sta TB0,x
+.c      sta TB0,x
         dex
         bpl .c
+        ldx #4
+        ldy #4
+        lda SY                  ; rows 4 to 7 of the world are the under side of 3 to 0
+        cmp #4
+        bcc .side
+        eor #7
+        ldy #9
+.side   clc
+        adc #"1"
+        sta TB0+1
+.s      lda Sides,y
+        sta TB0+3,x
+        dey
+        dex
+        bpl .s
         clc
         lda SX
         adc #"A"
         sta TB0
-        lda SY
-        adc #"1"
-        sta TB0+1
         lda VMODE
         cmp #2
         beq .map
-        clc
         lda CZ
+        clc
         adc #"0"
         sta TB0+9
         ldx TURN
@@ -304,7 +338,7 @@ FlatText
         sta tptr+1
         jmp DrawStr
 
-WhereTxt .byte "   LEVEL    "
+Sides   .byte "OVER UNDER"
 Compass .byte "NESW"
 Times12 .byte 0, 12, 24, 36, 48, 60, 72, 84, 96, 108
 ToolName
