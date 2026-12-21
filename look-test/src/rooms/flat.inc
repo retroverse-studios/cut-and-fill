@@ -6,7 +6,7 @@
 ; Units 0 to 63 are the plan's columns; then two a column of each cut, its
 ; upper four levels and its lower four. HM not 0 lights the cursor's place,
 ; column SS and level SK.
-;   2  what is done once a frame. TMP not 0: draw the picture again
+;   2  what is done once a frame
 ;   3  GK = the unit for place HN of the cursor's three
         tax
         beq .text
@@ -37,13 +37,6 @@ FlatUnit
         bne .is
         ldx #8                  ; a hole right through: no height
 .is     stx g2                  ; its level: the height less one
-        lda GK                  ; the ink of its first row
-        lsr
-        lsr
-        lsr
-        tax
-        lda PlanInk,x
-        sta TB1+3
         ldy #0
 .row    lda g1
         jsr FlatPat
@@ -112,15 +105,7 @@ FlatUnit
         jsr .two
         dec g2
         dec g2
-.two    lda g2                  ; two levels, 8 rows. The ink of the first
-        lsr
-        tax
-        lda g1
-        cmp #8
-        lda CutInk,x
-        adc #0
-        sta TB1+3
-        ldy #0
+.two    ldy #0                  ; two levels, 8 rows
 .lev    tya
         lsr
         lsr
@@ -162,29 +147,14 @@ FlatUnit
         tay
         jmp Put8
 
-; FlatPat: A = row Y of the pattern at A, for one ink or for three. TB1+3
-; is the ink of row 0. Keeps Y.
+; FlatPat: A = row Y of the pattern at A. Keeps Y.
 FlatPat sta TB1+4
-        lda INKOR
-        bne .mono
         tya
-        clc
-        adc TB1+3
-        tax
-        lda Mod3,x
-        ora TB1+4
-        tax
-        lda FlatInks,x
-        rts
-.mono   tya
         and #3
         ora TB1+4
         tax
-        lda FlatMono,x
+        lda FlatTab,x
         rts
-Mod3    .byte 0, 1, 2, 0, 1, 2, 0, 1, 2, 0, 1
-PlanInk .byte 1, 0, 2, 1, 0, 2, 1, 0    ; the picture's row, 4 + 8n, less its threes
-CutInk  .byte 0, 1, 2, 0                ; 8 x (3 - n); the second cut is 40 rows down, one ink on
 
 ; FlatCol: ca and cawr on byte column Y of the picture.
 FlatCol lda ColWLo,y
@@ -230,18 +200,17 @@ FlatLit
 ; odd frames the kit has put them 8 dots right of it.
         SUBROUTINE
 FlatFrame
-        lda #0
-        sta TMP
-        lda SWCHB               ; TV type: colour is three inks, black and white one
-        ldx #0
+        ldx #INK_BW             ; the colour: TV type, and which side of the world this is
+        lda SWCHB
         and #$08
-        bne .inks
-        ldx #ONE_INK
-.inks   cpx INKOR
-        beq .same
-        stx INKOR
-        inc TMP                 ; the picture must be drawn again
-.same   lda SWCHB
+        beq .ink
+        ldx #INK_OVER
+        lda SY
+        cmp #4
+        bcc .ink
+        ldx #INK_UNDER
+.ink    stx INK
+        lda SWCHB
         and #$40
         beq .tick
         lda frame

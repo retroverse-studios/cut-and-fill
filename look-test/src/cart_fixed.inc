@@ -6,11 +6,11 @@
 ; dots. The kit's HLINE without the cursor.
         MAC HROW
         IF {8}
-        lda RowInk,y            ; 4
-        ora INKOR               ; 7
-        sta COLUP0              ; 10
-        sta COLUP1              ; 13
-        nop                     ; 15
+        lda INK                 ; 3
+        sta COLUP0              ; 6
+        sta COLUP1              ; 9
+        bit frame               ; 12
+        bit frame               ; 15
         ELSE
         jsr Return              ; 12
         bit frame               ; 15
@@ -32,7 +32,7 @@
         sta GRP1                ; 57 / 60
         ENDM
 
-; CubeKern: all 80 rows, with a colour for each. The kit comes here early in
+; CubeKern: all 80 rows, in the colour INK. The kit comes here early in
 ; the blank line before the picture.
         SUBROUTINE
 CubeKern
@@ -62,7 +62,7 @@ CubeKern
         bpl .b
         jmp HiEnd
 
-        include "colours.inc"
+        include "masks.inc"
 
         SUBROUTINE
 ; TilePut: the five rows at A in the faces' tables to the triangle set up in
@@ -292,8 +292,3 @@ Far     stx curslice
 ZBit    .byte 1, 2, 4, 8, 16, 32, 64, 128
 ZLo     .byte 0, 64, 128, 192, 0, 64, 128, 192
 Mul30   .byte 0, 30, 60, 90, 120, 150, 180, 210
-        include "masks.inc"
-        IF (RowInk / 256) != ((RowInk + 79) / 256)
-            ECHO "the inks cross a page", RowInk
-            ERR
-        ENDIF

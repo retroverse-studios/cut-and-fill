@@ -3,7 +3,7 @@ tools/blocks.py.
 
     python3 tests/test_look.py [part...]      (from look-test/, after make)
 
-Parts: build, turn, walk, sheet, world, through, mono, long1, long2. `make test` runs them side by side. A screen's
+Parts: build, turn, walk, sheet, world, through, ink, long1, long2. `make test` runs them side by side. A screen's
 picture must be the model's dot for dot, and every frame 262 lines.
 """
 import os, random, sys
@@ -79,11 +79,10 @@ class Cubes:
         return self.z("SX") * 8 + x, self.z("SY") * 8 + y
 
     def want(self):
-        mode = B.MONO if self.lab.bw else B.COLOUR
         if self.z("VMODE") == 2:
-            return B.world_map(lambda x, y: B.top_of(self.cube(x, y)), mode)
+            return B.world_map(lambda x, y: B.top_of(self.cube(x, y)))
         col = [[self.cube(*self.at(i, j)) for j in range(8)] for i in range(8)]
-        return B.sheet(col, self.z("CX"), self.z("CY"), mode) if self.z("VMODE") else B.render(col, mode)
+        return B.sheet(col, self.z("CX"), self.z("CY")) if self.z("VMODE") else B.render(col)
 
     def got(self):
         """The picture with the cursor's cube blinked off."""
@@ -263,15 +262,19 @@ def through():
     return c.done()
 
 
-def mono():
+def ink():
+    """The one colour of the picture."""
     c = Cubes()
-    c.lab.bw = True; c.lab.frames(3); c.settle(); c.same("TV type at black and white: one ink")
-    c.go(3, 3); c.tool(B.STONE)
+    c.check(c.z("INK") == 0xCC, f"the upper side is green: ${c.z('INK'):02X}")
+    c.look(); c.look()
+    for _ in range(2): c.lab.press("D")
+    c.lab.press(fire=True); c.lab.frames(3); c.settle()
+    c.check(c.z("INK") == 0x2C and c.z("SY") == 5, f"the under side is gold: ${c.z('INK'):02X}"); c.same("the under side")
+    c.lab.bw = True; c.lab.frames(3); c.check(c.z("INK") == 0x0E, "TV type at black and white: white"); c.same("and the same picture")
+    c.go(5, 5); c.tool(B.STONE)
     for _ in range(3): c.change(B.STONE)
     c.same("a tower and its shadow")
     c.tool(0); c.change(0); c.change(0); c.same("and with less of it, less shadow")
-    c.look(); c.same("the sheet"); c.look(); c.same("the map")
-    c.lab.bw = False; c.lab.frames(3); c.settle(); c.same("two inks again")
     return c.done()
 
 
@@ -300,7 +303,7 @@ def long(seed):
 
 
 if __name__ == "__main__":
-    parts = sys.argv[1:] or ["build", "turn", "walk", "sheet", "world", "through", "mono", "long1", "long2"]
+    parts = sys.argv[1:] or ["build", "turn", "walk", "sheet", "world", "through", "ink", "long1", "long2"]
     r = []
     for p in parts: r += [(ok, f"{p}: {t}") for ok, t in globals()[p]()]
     report(r)

@@ -81,7 +81,7 @@ LookR   ldy TOPL
         lda SOL,x
         and ZBit,y
         beq .sun
-        lda TSHD
+        lda #SL_TILES+1
         sta TSL
 .lit    ldx TMP
         ldy g1

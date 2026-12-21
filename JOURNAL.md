@@ -69,3 +69,13 @@ On flat or round, the model proposed a world with two sides instead of a globe; 
 **Found.** The Harmony's manual gives 3E files 4K of RAM. This cartridge uses 19K, so it may not run from one.
 
 **Open.** What the under side is for; whether to fit a Harmony; three inks or one; the name.
+
+## 2026-12-21, session 1 continued: back to one colour
+
+**Asked.** Michael had seen the three inks: "Sadly the multicolour seem to make it harder." He suggested one colour and different textures, such as dots, dashes, x's and vertical lines. He also asked how many block types there are, and whether the world has animals or fire, "just curious of the direction the game is going".
+
+**Came back.** A fourth build. The three inks are gone. Each of the eight materials has a texture, and the three faces of a cube keep their three levels of brightness. With one colour to spend, each side of the world has its own: green over, gold under. Mock-ups were compared first; textures alone, without the levels of brightness, looked flat.
+
+**Learned.** The colour rows cost more than they gave. They drew lines across every cube, at the same spacing on all of them, and the eye followed the lines and not the cubes. The black hole, which was hard to find in three inks, is plain in one.
+
+**Open.** The direction. Proposed: blocks you must dig before you can place, then water that flows, fire that spreads, and animals.

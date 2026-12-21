@@ -100,10 +100,6 @@ ViewWork
         lda #2
         ldx #SL_FLAT
         jsr Far
-        lda TMP
-        beq .same
-        jsr Redraw
-.same
         lda LN
         cmp #64
         bcc .units              ; no moving until the ground is known
@@ -577,14 +573,8 @@ DrawTri cpy #FIRST_K
         eor #$FF
         adc #102
         sta PY
-        lda #SL_TILES+2         ; which set of faces: three inks, or one
-        ldx INKOR
-        beq .inks
-        lda #SL_TILES
-.inks   sta TSL
-        clc
-        adc #1
-        sta TSHD
+        lda #SL_TILES           ; lit, unless Look finds a top in shadow
+        sta TSL
         ldx STRIP
         tya                     ; the column at the top level: X = (k + s - 7) / 2
         clc

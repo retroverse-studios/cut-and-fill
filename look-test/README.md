@@ -24,9 +24,22 @@ Needs `dasm`, Python 3 and, to play, Stella. In Stella the arrow keys are the st
 | Fire held, with up or down | Lifts the cursor off the ground, to build in the air. It stays at that level until you bring it back to the ground or change screen |
 | SELECT, a tap | Turns the view a quarter, to see behind things |
 | SELECT, held | The next way of looking: the cubes, the sheet, the world map, and round again |
-| TV type switch | Colour: three inks. Black and white: one |
+| TV type switch | Colour: green on the upper side, gold underneath. Black and white: white |
 | RESET | Makes the whole land new again |
 | Left difficulty switch | B: solid, with a flicker. A: steady, with a dark line under each row and a comb at the left edge |
+
+The eight materials, each with a texture of its own:
+
+| Material | Texture on top |
+| --- | --- |
+| Grass | Solid, with dark specks |
+| Dirt | Dots |
+| Stone | Plain slabs with a dark edge |
+| Wood | Upright lines |
+| Leaves | Small x's |
+| Brick | Rows of dashes |
+| Water | Dark, with a wave here and there |
+| Sand | A fine chequer |
 
 **The sheet.** On the left, the place from straight above, each column with its height as a number. On the right, two side cuts through the cursor: the upper one along the way right and left move it, the lower one along the way up and down do. Everything works here as it does on the cubes.
 
@@ -44,7 +57,7 @@ The cursor is a blinking cube of what you are about to put down, or a blinking h
 
 ## What to look at
 
-1. **Three inks or one.** Flip the TV type switch. Three inks tell materials apart and make the water blue; one ink has the more solid cubes.
+1. **The textures.** Can you tell the eight apart without reading the name?
 2. **Holes.** Dig a pit, then one right through. Do they read as holes?
 3. **Going through.** Do you know where you are when you come out? Is the desert enough of a sign?
 4. **The sheet.** Are the numbers any use, or do the side cuts do the whole job?
@@ -64,7 +77,7 @@ This also makes building quick. A cube covers six triangles, so when one changes
 
 **Pits.** When the triangle is part of a wall and there is ground again two or three columns in front of it, the wall is inside a narrow pit, and it is left black. After a change the walls behind it are looked at again too.
 
-**Three inks.** The rows of the picture are green, orange and blue in turn, set as each row is drawn. A triangle comes every three rows, so the inks always fall the same way on a cube.
+**One colour.** Tops are the brightest, left walls about half as bright and right walls nearly dark, whatever the material. Rows of different colours were tried and taken out: they broke up the shapes.
 
 **Two sides.** Column x, y of the 64 has x, 63 - y beneath it. Each keeps its own eight cubes, and when the lowest changes the cartridge changes it in the other as well. If the other side has never been seen there is nothing to change yet; it asks when it is made.
 
@@ -76,7 +89,7 @@ This also makes building quick. A cube covers six triangles, so when one changes
 | `src/rooms/flat.inc` | The sheet, the line of text, and the console's switches |
 | `src/rooms/map.inc` | The world map |
 | `src/ramcode.inc` | The line of sight and the shadows, which run inside the cartridge's RAM |
-| `src/cart_fixed.inc` | Putting a triangle in the picture, and the routine that draws the picture, with a colour for each row |
+| `src/cart_fixed.inc` | Putting a triangle in the picture, and the routine that draws the picture |
 | `src/rooms/seed.inc` | Clears the world at the start and on RESET |
 | `tests/test_look.py` | Plays the cartridge beside the model |
 

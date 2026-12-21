@@ -2,7 +2,7 @@
 
 A block-building game for the Atari 2600: a world of cubes you dig up and put down. It stands beside [Lot & Block](https://github.com/retroverse-studios/lot-and-block), the city builder. That one is a map seen from straight above. This one has height.
 
-**Status, 2026-12-21:** the look test plays, in its third build. What Michael has asked for and said is in the first two sections. Everything else here is a proposal.
+**Status, 2026-12-21:** the look test plays, in its fourth build. What Michael has asked for and said is in the first two sections. Everything else here is a proposal.
 
 ## What Michael asked for
 
@@ -19,11 +19,13 @@ A block-building game for the Atari 2600: a world of cubes you dig up and put do
 | Depth reads well, but height does not: a tower or a hole is hard to see | Tall things now cast a shadow. The sheet shows the same place flat |
 | Offer a view from the top and one from the side, beside the 3D one, his favourite | The sheet: a plan with each column's height as a number, and two side cuts through the cursor. You can build on it |
 | Do we need a map of the whole world? | Yes. All 64 screens at a dot a column, with what you have built. Fire goes to a screen |
-| Every second line might give a kind of colour | It does. Rows are green, orange and blue in turn, and a material has its colour by the rows it lights. The TV type switch goes back to one colour |
+| Every second line might give a kind of colour | It was built twice, with two inks and with three. He found it made things harder to see, so it is gone: git has it, at 0cc530e |
 | A limit on depth and height is fine | 8 levels, as before: see Known limits |
 | Is the world flat or round? The one with two sides works: a 3D *Flatland* | It has two sides, and you can dig through: see below |
 | A globe would imply a void in the middle, or strange tunnels, or blocks that change size with depth | Agreed: no globe |
 | With more detail in the blocks, a hole should show better, as the absence of any colour | The sky is black, and so is the inside of a narrow pit |
+| One colour, and a different texture for each material: dots, dashes, x's, upright lines | Done. Green on the upper side, gold underneath |
+| Are there animals, or fire? | Not yet: see What could make it a game |
 
 ## A world with two sides
 
@@ -45,10 +47,11 @@ Yes, at 64 screens. The three steps turned out to be one. The cartridge opens ou
 | | |
 | --- | --- |
 | A screen | 8 by 8 columns, 8 cubes high: 512 cubes |
+| Materials | 8: grass, dirt, stone, wood, leaves, brick, water, sand. Room in the world's memory for 15 |
 | The world | 8 by 8 screens: 64 by 64 columns, 32,768 cubes |
 | A cube | 12 dots wide and 12 tall, one of 8 materials |
 | Memory for the world | 16K, half a byte a cube |
-| Cartridge | 3E: 32K of ROM, about 22K of it used, and 19K of its RAM |
+| Cartridge | 3E: 32K of ROM, about 18K of it used, and 19K of its RAM |
 | Opening a new screen | about 48 frames, four fifths of a second |
 | Opening the sheet, and the map | two thirds of a second, and about two seconds |
 | Changing one cube | a frame or two |
@@ -73,14 +76,18 @@ A quick web search on 2026-12-21 found no game called Cut & Fill. It was not a f
 
 1. **What you dig is what you have.** Each material has a count. Bricks and planks are made: sand and stone become brick, wood becomes planks.
 2. **Water that moves.** Dig a channel from the sea and it fills. Then a dam, a moat or a canal is something you build because it does something.
-3. **Day and night.** The colours are three numbers, so dusk costs nothing to draw. What comes at night is open.
+3. **Day and night.** The picture's colour is one number, so dusk costs nothing to draw. What comes at night is open.
 4. **Things to find.** Ore low in the ground, something buried on a far screen.
+5. **Fire.** A material that flickers, spreads through wood and leaves and stops at water, stone or a gap you dig. The rule is a small cellular automaton, as in Firebreak in the [Hands-on CA Lab](https://github.com/retroverse-studios/hands-on-ca-lab).
+6. **Animals.** A creature one cube in size that moves a cube at a time. The cursor already does this, so a few on a screen look possible. Not tried.
 
-Proposed first: 1, then 2. They make digging matter, and they are this game's own.
+2, 5 and 6 are one idea: cubes that do things by themselves, by looking at their neighbours. A world that carries on around you, and that you shape by digging and building, would be this game's own.
+
+Proposed order: 1, then 2, then 5, then 6. Only the screen you are on would be alive.
 
 ## Known limits
 
-- **One colour a row.** The three inks are rows of green, orange and blue in turn, so a coloured material is striped close up.
+- **One colour.** Materials are told apart by texture alone.
 - **Height.** 8 levels. Grass is three cubes thick, so from there you can dig 2 and build 5. On the highest cliffs you can dig 5 and build 2. Below the lowest cube is the under side.
 - **Tall things at the back are cut off** by the top of the picture. In the back corner only one cube above the grass is seen whole; in the front half, all five. Turning the view brings the back to the front, and the sheet shows everything.
 - **A pit one cube wide is a small black patch** in the 3D view. A wider one is plainer, and the side cuts show either at once.
@@ -90,7 +97,7 @@ Proposed first: 1, then 2. They make digging matter, and they are this game's ow
 
 ## Questions
 
-1. Three inks or one? And do the sheet and the shadows settle the trouble with height? (`look-test/README.md` lists what to look at.)
+1. Do the textures tell the materials apart? And do the sheet and the shadows settle the trouble with height? (`look-test/README.md` lists what to look at.)
 2. The name.
 3. A place to make things in peace, or a place with dangers and a goal?
 4. Is there a figure who walks, or only a cursor? A figure would be a sprite, and it would make the place feel bigger.

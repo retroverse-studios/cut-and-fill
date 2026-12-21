@@ -18,7 +18,7 @@ More than one model may be used as the work goes on.
 
 ## What I did
 
-I brought the idea: a block-building game for the 2600, seen in three dimensions as some of the old games were, on many screens that grow into a full world, and a sister to Lot & Block. After playing the first build I asked for a map of the world and for flat views, from the top and from the side, because heights and holes were hard to read. I also suggested using every second TV line to get more colour, which is how the three inks work. I asked whether the world is flat or round, and chose the one with two sides. I also said that a hole should show as the absence of any colour.
+I brought the idea: a block-building game for the 2600, seen in three dimensions as some of the old games were, on many screens that grow into a full world, and a sister to Lot & Block. After playing the first build I asked for a map of the world and for flat views, from the top and from the side, because heights and holes were hard to read. I also suggested using every second TV line to get more colour, which was tried with two and with three; I found it made the cubes harder to read, and asked for one colour with a different texture for each material. I asked whether the world is flat or round, and chose the one with two sides. I also said that a hole should show as the absence of any colour.
 
 I am a long-time watcher of the 2600 scene who makes things with AI. I am not an expert on this machine. The people credited in [`PRIOR-ART.md`](PRIOR-ART.md) are.
 
