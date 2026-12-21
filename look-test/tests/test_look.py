@@ -3,7 +3,7 @@ tools/blocks.py.
 
     python3 tests/test_look.py [part...]      (from look-test/, after make)
 
-Parts: build, turn, walk, long. `make test` runs them side by side. A screen's
+Parts: build, turn, walk, sheet, world, mono, long1, long2. `make test` runs them side by side. A screen's
 picture must be the model's dot for dot, and every frame 262 lines.
 """
 import os, random, sys
@@ -17,11 +17,21 @@ from make_font import G             # noqa: E402
 import blocks as B                  # noqa: E402
 
 
+class Lab2(Lab):
+    """The kit's Lab, with the console's TV type switch."""
+    bw = False
+
+    def frame(self, stick="", fire=False, reset=False, select=False):
+        lines = self.run.frame(stick=stick, fire=fire, reset=reset, select=select, bw=self.bw)
+        if lines != 262: self.bad_frames.append((self.n, lines))
+        self.n += 1
+
+
 class Cubes:
     """The cartridge and the model, driven together."""
 
     def __init__(self):
-        self.lab = Lab(os.path.join(ROOT, "build", "lookcubes.bin"), os.path.join(ROOT, "build", "lookcubes.sym"))
+        self.lab = Lab2(os.path.join(ROOT, "build", "lookcubes.bin"), os.path.join(ROOT, "build", "lookcubes.sym"))
         self.r = []
         self.world = {}
         self.lab.frames(12)
@@ -33,7 +43,7 @@ class Cubes:
         """Wait until the screen is drawn. Returns the frames it took."""
         for n in range(300):
             self.lab.frame()
-            if self.z("room") == 1 and self.z("LN") == 64 and self.z("FS") == 16 and not self.z("HN") and not self.z("ACT") and not self.z("TD"):
+            if self.z("room") == 1 and self.z("LN") == 64 and self.z("FS") >= (16, 96, 64)[self.z("VMODE")] and not self.z("HN") and not self.z("SN") and not self.z("ACT") and not self.z("TD"):
                 return n
         self.r.append((False, "a screen was not finished in 300 frames"))
 
@@ -47,12 +57,16 @@ class Cubes:
         return self.z("SX") * 8 + x, self.z("SY") * 8 + y
 
     def want(self):
-        return B.render([[self.cube(*self.at(i, j)) for j in range(8)] for i in range(8)])
+        mode = B.MONO if self.lab.bw else B.COLOUR
+        if self.z("VMODE") == 2:
+            return B.world_map(lambda x, y: self.cube(x, y)[B.height(self.cube(x, y)) - 1], mode)
+        col = [[self.cube(*self.at(i, j)) for j in range(8)] for i in range(8)]
+        return B.sheet(col, self.z("CX"), self.z("CY"), mode) if self.z("VMODE") else B.render(col, mode)
 
     def got(self):
         """The picture with the cursor's cube blinked off."""
         for _ in range(60):
-            if not self.z("SHOWN") and not self.z("HN"): break
+            if not self.z("SHOWN") and not self.z("HN") and not self.z("SN") and self.z("FS") >= (16, 96, 64)[self.z("VMODE")]: break
             self.lab.frame()
         return {p for p in self.lab.picture() if p[1] < B.ROWS}
 
@@ -69,6 +83,22 @@ class Cubes:
 
     def tool(self, m):
         while self.z("TOOL") != m: self.hold("R")
+
+    def look(self):
+        """SELECT held: the next way of looking."""
+        for _ in range(26): self.lab.frame(select=True)
+        self.lab.frames(3)
+        return self.settle()
+
+    def change(self, m):
+        """Fire, on the cartridge and in the model."""
+        z = self.z("CZ"); x = self.cube(*self.at(self.z("CX"), self.z("CY")))
+        t = self.z("TOOL")
+        assert t == m
+        if t == 0:
+            if z: x[z] = 0
+        elif x[z] in (0, B.WATER): x[z] = t
+        self.tap()
 
     def tap(self):
         self.lab.press(fire=True)
@@ -161,15 +191,63 @@ def walk():
     return c.done()
 
 
-def long():
+def sheet():
+    c = Cubes()
+    f = c.look(); c.check(c.z("VMODE") == 1, f"SELECT held opens the sheet, in {f} frames"); c.same("the sheet")
+    c.go(5, 2); c.same("with the cursor moved")
+    c.tool(B.BRICK)
+    for _ in range(3): c.change(B.BRICK)
+    c.same("a tower built on the sheet")
+    c.go(3, 6); c.tool(0); c.change(0); c.change(0); c.same("a pit dug on it")
+    c.lab.press(select=True); c.lab.frames(3); c.settle(); c.same("turned")
+    c.go(7, 4); c.lab.press("R"); c.lab.frames(3); c.settle(); c.same("the next screen")
+    c.look(); c.look(); c.check(c.z("VMODE") == 0, "held twice more: the cubes again"); c.same("the cubes")
+    return c.done()
+
+
+def world():
+    c = Cubes()
+    c.go(2, 2); c.tool(B.BRICK)
+    for i in (2, 3, 4): c.go(i, 2); c.change(B.BRICK)
+    c.look(); f = c.look(); c.check(c.z("VMODE") == 2, f"held twice: the world map, drawn in {f} frames")
+    c.same("the map, with what was built")
+    c.check(c.text() == "THE WORLD   E4          ", f"its text: {c.text()!r}")
+    for d in "RRDDL": c.lab.press(d)
+    c.settle(); c.same("the frame moved about")
+    c.check((c.z("SX"), c.z("SY")) == (5, 5), "to screen F6")
+    c.lab.press(fire=True); c.lab.frames(3); c.settle()
+    c.check(c.z("VMODE") == 0, "fire goes there"); c.same("the cubes there")
+    return c.done()
+
+
+def mono():
+    c = Cubes()
+    c.lab.bw = True; c.lab.frames(3); c.settle(); c.same("TV type at black and white: one ink")
+    c.go(3, 3); c.tool(B.STONE)
+    for _ in range(3): c.change(B.STONE)
+    c.same("a tower and its shadow")
+    c.tool(0); c.change(0); c.change(0); c.same("and with less of it, less shadow")
+    c.look(); c.same("the sheet"); c.look(); c.same("the map")
+    c.lab.bw = False; c.lab.frames(3); c.settle(); c.same("two inks again")
+    return c.done()
+
+
+def long1(): return long(2600)
+def long2(): return long(1977)
+
+
+def long(seed):
     """A long random play: every so often the picture must still be right."""
-    c = Cubes(); rnd = random.Random(2600)
-    for n in range(240):
+    c = Cubes(); rnd = random.Random(seed)
+    for n in range(120):
         a = rnd.random()
         if a < .45: c.lab.press(rnd.choice("RDLU")); c.settle()
         elif a < .6: c.hold(rnd.choice("RL"))
         elif a < .66: c.hold(rnd.choice("UD"))
         elif a < .69: c.lab.press(select=True); c.lab.frames(3); c.settle()
+        elif a < .72:
+            c.look()
+            if c.z("VMODE") == 2: c.same("the map on the way"); c.look()
         else:
             c.settle()
             z, t = c.z("CZ"), c.z("TOOL"); x = c.cube(*c.at(c.z("CX"), c.z("CY")))
@@ -182,7 +260,7 @@ def long():
 
 
 if __name__ == "__main__":
-    parts = sys.argv[1:] or ["build", "turn", "walk", "long"]
+    parts = sys.argv[1:] or ["build", "turn", "walk", "sheet", "world", "mono", "long1", "long2"]
     r = []
     for p in parts: r += [(ok, f"{p}: {t}") for ok, t in globals()[p]()]
     report(r)

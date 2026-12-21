@@ -25,3 +25,25 @@ What was asked, what came back, what was turned down and why, in the order it ha
 **Decided.** Nothing yet: the name, the look and what kind of game it is are for Michael.
 
 **Open.** The questions in `BRIEF.md`.
+
+## 2026-12-21, session 1 continued: height, colour and a map
+
+**Asked.** Michael had played it. "Moving the cursor works, I like the flip option so I can see the screen from the other side." Then: is a map of the world needed? It is "hard to see height perception", so offer a view from the top and one from the side as well, "combined with the 3-D projection (my favourite)", or other ways to show a hole or a tower. Is 2 or 3 deep and 2 or 3 high right? Is the world flat or round, so that digging deep takes you to the other side, or is that too hard to build or to understand? And an idea: the beam goes left to right, so using every second line "may be able to have pseudo colour or something". He also asked whether the project is in git with a journal and an AI-use page. It is.
+
+**Came back.** A second build, with four things added.
+
+- **Shadows.** The sun is low on the left, so a tower darkens the ground beside it.
+- **Two inks**, from his idea. Rows are green and orange in turn. A material that lights only the green rows is green, only the orange ones orange, and both is sand or stone. It costs the console no time while it draws, because the faces were already kept as tables: there are now more tables.
+- **The sheet**, opened by holding SELECT: a plan with heights as numbers, and two side cuts through the cursor. Building works there too.
+- **The world map**, by holding SELECT again: a dot a column, with what has been built on it. Fire goes to a screen.
+
+On flat or round, the model proposed a world with two sides instead of a globe; the reasons are in `BRIEF.md`.
+
+**Mistakes.**
+
+- The new variables grew into the space the processor's stack uses, and the game broke in odd ways. The tests caught it. Four bytes were saved by unpacking a column on top of itself.
+- The picture's first line started late, so every frame was a line too long, until a few instructions were moved out of the way.
+- On the sheet, moving the cursor while it was blinked off left the side cuts showing the old place.
+- One time in a comment was a guess written as a measurement. It was then measured, and corrected.
+
+**Open.** Two inks or one; whether height now reads well enough; flat, two-sided or round; the name.

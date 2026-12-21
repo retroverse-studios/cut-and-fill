@@ -1,7 +1,7 @@
-; The code that runs inside cartridge RAM. These two routines need the work
-; bank in the window, and there was no room for them in the fixed slice; so
-; they live in the bank itself, in the part of its first page nothing else
-; uses. Seed copies them there out of slice 0. The last 17 bytes of that page
+; The code that runs inside cartridge RAM. This routine needs the work
+; bank in the window, and there was no room for it in the fixed slice; so
+; it lives in the bank itself, in the part of its first page nothing else
+; uses. Seed copies it there out of slice 0. The last 17 bytes of that page
 ; must stay 0: Look reads them when a line of sight leaves the world.
 
 RamCode
@@ -69,10 +69,25 @@ LookR   ldy TOPL
         sbc #16
         jmp .hit2
 .hTR    lda #5
-        bne .hit
+        bne .top
 .hTL    lda #0
+.top    sta HF                  ; a top is in shadow if, going up a level and one
+        stx TMP                 ; column towards the sun at a time, there is a cube
+        sty g1
+.sun    dex
+        iny
+        cpy #8
+        bcs .lit
+        lda SOL,x
+        and ZBit,y
+        beq .sun
+        lda TSHD
+        sta TSL
+.lit    ldx TMP
+        ldy g1
+        jmp .is
 .hit    sta HF
-        txa
+.is     txa
 .hit2   sta TMP                 ; row x 16 + column, to row x 8 + column
         and #$70
         lsr
@@ -92,19 +107,6 @@ LookR   ldy TOPL
         clc
         adc HF
         jmp TilePut
-
-; ColPutR: a column to the work bank: the materials in CT to column LN (row x
-; 8 + column), and A, a bit a cube, to column Y (row x 16 + column).
-        SUBROUTINE
-ColPutR ldx LN
-        sta SOL+WOFFS,y
-N       SET 0
-        REPEAT 8
-        lda CT+N
-        sta TYP+WOFFS+N*64,x
-N       SET N + 1
-        REPEND
-        jmp Restore
 
 ZBit    .byte 1, 2, 4, 8, 16, 32, 64, 128
 ZLo     .byte 0, 64, 128, 192, 0, 64, 128, 192

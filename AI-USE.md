@@ -18,7 +18,7 @@ More than one model may be used as the work goes on.
 
 ## What I did
 
-I brought the idea: a block-building game for the 2600, seen in three dimensions as some of the old games were, on many screens that grow into a full world, and a sister to Lot & Block.
+I brought the idea: a block-building game for the 2600, seen in three dimensions as some of the old games were, on many screens that grow into a full world, and a sister to Lot & Block. After playing the first build I asked for a map of the world and for flat views, from the top and from the side, because heights and holes were hard to read. I also suggested using every second TV line to get more colour, which is how the two inks work.
 
 I am a long-time watcher of the 2600 scene who makes things with AI. I am not an expert on this machine. The people credited in [`PRIOR-ART.md`](PRIOR-ART.md) are.
 
@@ -28,9 +28,9 @@ The games this one learns from, credited with their makers in [`PRIOR-ART.md`](P
 
 ## How the work is checked
 
-- I play the builds: in Stella, in the browser, and from a Harmony cartridge on a real Atari 2600, early in the build and again when a game is finished. I also have an UnoCart and a Wi-Fi cartridge and plan to test on those. This look test was made on 2026-12-21 to be played; what I say about it will be recorded here.
+- I play the builds: in Stella, in the browser, and from a Harmony cartridge on a real Atari 2600, early in the build and again when a game is finished. I also have an UnoCart and a Wi-Fi cartridge and plan to test on those. I played the first look test on 2026-12-21: moving the cursor works, I like turning the view, and it was hard to see how high or deep something was. The shadows, the flat views and the map were made because of that.
 - I check the work by playing it. I do not review the code line by line; the automated checks below do that job.
-- A script plays the look test in a cycle-exact model of the 6507: it builds towers, digs shafts, bridges a gap, turns the view, walks off every edge from every corner, and makes 240 random moves. Each time, the picture must match a model written in Python, dot for dot, and every frame must be 262 TV lines.
+- A script plays the look test in a cycle-exact model of the 6507: it builds towers, digs shafts, bridges a gap, turns the view, walks off every edge from every corner, builds and digs on the flat sheet, travels by the world map, and makes 240 random moves. Each time, the picture must match a model written in Python, dot for dot, and every frame must be 262 TV lines.
 
 Mistakes may remain. If you find one, please open an issue or send a pull request.
 

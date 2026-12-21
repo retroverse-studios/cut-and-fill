@@ -10,7 +10,7 @@ import test_look as T
 import blocks as B
 
 log = []                                        # (button, first frame, last)
-real = T.Lab.frame
+real = T.Lab2.frame
 
 
 def frame(self, stick="", fire=False, reset=False, select=False):
@@ -24,10 +24,18 @@ def frame(self, stick="", fire=False, reset=False, select=False):
     real(self, stick, fire, reset, select)
 
 
-T.Lab.frame = frame
+T.Lab2.frame = frame
 c = T.Cubes()
 c.lab.frames(80)
 marks = [c.lab.n]
+if os.environ.get("SCENE") == "tower":          # a tower and a pit, for the shadow and the cuts
+    c.go(4, 1); c.tool(B.STONE)
+    for _ in range(4): c.change(B.STONE)
+    c.tool(0)
+    for i, j in ((5, 5), (6, 5), (5, 6), (6, 6)):
+        c.go(i, j); c.change(0); c.change(0)
+    c.go(4, 5); c.lab.frames(40)
+    print(" ".join(f"--tap {n}@{a}-{b}" for n, a, b in log)); sys.exit()
 flat = {(i, j): max(z for z in range(8) if c.cube(*c.at(i, j))[z]) for i in range(8) for j in range(8)}
 print("ground", [[flat[i, j] for i in range(8)] for j in range(8)], file=sys.stderr)
 

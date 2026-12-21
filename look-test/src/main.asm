@@ -9,7 +9,9 @@ SLICES          = 16            ; 32K. Each slice is 2K; the last is the kit's f
 SL_MENU         = 0             ; room 0, where the kit starts: here, the room that clears the world
 SL_VIEW         = 1             ; the room that shows a screen of cubes
 SL_LAND         = 2             ; the land as it is made
-SL_TILES        = 3             ; the pictures of the cubes' faces
+SL_TILES        = 3             ; the pictures of the cubes' faces, six sets, 3 to 8
+SL_FLAT         = 9             ; the flat views and the text
+SL_MAP          = 10            ; the world map
 
 KIT_NO_MULTIPLY     = 1         ; parts of the kit this cartridge does not use
 KIT_NO_CELLS        = 1
@@ -32,12 +34,15 @@ AIR             = 0             ; the materials, as tools/blocks.py numbers them
 WATER           = 7
 SKY             = 240           ; the first of the five empty rows in the tables of faces
 TEXT_ROW        = 74
+BLUE            = $80           ; the sky, the sea and the shadows
+ONE_INK         = $EC           ; laid over both inks, it makes them one
+PLAN_ROW        = 4             ; where the plan and the map start in the picture
 
         org ROOMZP
 ; used by the routines in the fixed slice
 lp      ds 2                    ; four bytes in cartridge RAM, or one of the land
-PK      ds 4                    ; a column packed: two cubes a byte
 CT      ds 8                    ; a column: a material a cube, lowest first
+PK      = CT + 4                ; a column packed, two cubes a byte: LoadCol unpacks it upwards in place
 tpL     ds 2                    ; the faces' pictures, for this strip's place in a byte
 tpR     ds 2
 ca      ds 2                    ; the picture's two columns of bytes under this strip: read, write
@@ -51,15 +56,17 @@ MSK     ds 1                    ; its mask
 PY      ds 1                    ; its top row, as the kernel counts
 HF      ds 1                    ; which half of which face
 TMP     ds 1
-steady  ds 1                    ; not 0: scanlines. 0: flicker
+TSL     ds 1                    ; the slice with the set of faces to use
+TSHD    ds 1                    ; and the one for a top in shadow
+INKOR   ds 1                    ; 0: two inks. Else one: this is laid over both colours
 SHAREDZP_END
         include "rooms/view_zp.inc"
 VIEWZP_END
-        IF VIEWZP_END > $F2
-            ECHO "the variables leave under 14 bytes for the stack", VIEWZP_END
+        IF VIEWZP_END > $EE
+            ECHO "the variables leave under 18 bytes for the stack", VIEWZP_END
             ERR
         ENDIF
-        ECHO "zero page:", [$F2 - VIEWZP_END]d, "bytes free"
+        ECHO "zero page:", [$EE - VIEWZP_END]d, "bytes free"
 ZPEND   = VIEWZP_END
 
         seg code
@@ -78,12 +85,44 @@ ZPEND   = VIEWZP_END
         rorg $F000
         include "land.inc"
 
-        org SL_TILES * $800
+        org [SL_TILES + 0] * $800
         rorg $F000
-        include "tiles.inc"
+        include "tiles0.inc"
 
-        org 4 * $800
+        org [SL_TILES + 1] * $800
         rorg $F000
-        ds (SLICES - 5) * $800, $FF
+        include "tiles1.inc"
+
+        org [SL_TILES + 2] * $800
+        rorg $F000
+        include "tiles2.inc"
+
+        org [SL_TILES + 3] * $800
+        rorg $F000
+        include "tiles3.inc"
+
+        org [SL_TILES + 4] * $800
+        rorg $F000
+        include "tiles4.inc"
+
+        org [SL_TILES + 5] * $800
+        rorg $F000
+        include "tiles5.inc"
+
+        org SL_FLAT * $800
+        rorg $F000
+        include "rooms/flat.inc"
+        include "flat.inc"
+        ECHO "slice 9, the flat views:", [$F800 - *]d, "bytes free"
+
+        org SL_MAP * $800
+        rorg $F000
+        include "rooms/map.inc"
+        include "kindtop.inc"
+        ECHO "slice 10, the map:", [$F800 - *]d, "bytes free"
+
+        org 11 * $800
+        rorg $F000
+        ds (SLICES - 12) * $800, $FF
 
         include "kit_fixed.inc"

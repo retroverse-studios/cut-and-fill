@@ -32,3 +32,8 @@ TOPL    ds 1                    ; the highest such level: lines of sight start t
 TOPOFF  ds 1                    ; and how far down SOL that is, 17 a level
 CLR     ds 1                    ; wiping the picture before a screen is drawn: pieces left
 TWO     ds 1                    ; not 0: that strip is across two bytes of the picture
+SN      ds 1                    ; after a change: shadows still to draw again, two for each level under it
+SS      ds 1                    ; from this strip. On the sheet and the map: the place lit, a column or a screen
+SK      ds 1                    ; and this triangle. On the sheet: the level lit
+VMODE   ds 1                    ; 0 the cubes, 1 the sheet, 2 the world map
+SELN    ds 1                    ; frames SELECT has been held

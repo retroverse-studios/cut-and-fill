@@ -22,7 +22,27 @@ SeedWork
         bcs .done
         inc CT
         jmp CopyCode
-.done   lda #ROOM_VIEW
+.done   lda #0
+        ldx #VIEWZP_END-SX-1    ; the view's variables
+.z      sta SX,x
+        dex
+        bpl .z
+        sta tpL
+        sta tpR
+        lda #4                  ; a shore with trees, near the middle of the world
+        sta SX
+        lda #3
+        sta SY
+        sta CX
+        sta CY
+        lda #1
+        sta RPT
+        sta TOOL
+    IFCONST OPEN_ON
+        lda #OPEN_ON            ; only for pictures: see the Makefile
+        sta VMODE
+    ENDIF
+        lda #ROOM_VIEW
         sta nextroom
 .out    rts
 

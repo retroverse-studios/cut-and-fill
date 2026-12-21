@@ -2,31 +2,24 @@
 ; RAM, or another slice, is in the window; and the picture's kernel.
 
 ; HROW: one line of the picture's flicker kernel. {1}-{6} the columns of
-; bytes, {7} 1 on odd frames, {8} 0: this line sets the row's background,
-; 1: it sets the colour of its dots. The kit's HLINE without the cursor.
+; bytes, {7} 1 on odd frames, {8} 1: this line sets the colour of the row's
+; dots. The kit's HLINE without the cursor.
         MAC HROW
         IF {8}
-        lda RowFg,y             ; 4
-        sta COLUP0              ; 7
-        sta COLUP1              ; 10
+        lda RowInk,y            ; 4
+        ora INKOR               ; 7
+        sta COLUP0              ; 10
+        sta COLUP1              ; 13
+        nop                     ; 15
         ELSE
-        lda RowBg,y             ; 4
-        sta COLUBK              ; 7
+        jsr Return              ; 12
+        bit frame               ; 15
         ENDIF
-        lda {1},y
+        lda {1},y               ; 19
         sta GRP0
         lda {2},y
         sta GRP1
-        ldx {5},y               ; 28, or 25
-        IF {8}
-        nop
-        bit frame               ; 33
-        ELSE
-        nop
-        nop
-        nop
-        nop                     ; 33
-        ENDIF
+        ldx {5},y               ; 33
         IF {7}
         bit frame               ; 36
         ENDIF
@@ -46,7 +39,8 @@ CubeKern
         lda #RAM_PIC
         sta $3E
         ldy #79
-        lda steady
+        lda SWCHB               ; the left difficulty switch
+        and #$40
         beq .flick
         jmp CubeSteady
 .flick
@@ -54,16 +48,16 @@ CubeKern
         lsr
         bcs .b
 .a      sta WSYNC
-        HROW COL0,COL2,COL4,COL6,COL8,COL10,0,0
-        sta WSYNC
         HROW COL0,COL2,COL4,COL6,COL8,COL10,0,1
+        sta WSYNC
+        HROW COL0,COL2,COL4,COL6,COL8,COL10,0,0
         dey
         bpl .a
         jmp HiEnd
 .b      sta WSYNC
-        HROW COL1,COL3,COL5,COL7,COL9,COL11,1,0
-        sta WSYNC
         HROW COL1,COL3,COL5,COL7,COL9,COL11,1,1
+        sta WSYNC
+        HROW COL1,COL3,COL5,COL7,COL9,COL11,1,0
         dey
         bpl .b
         jmp HiEnd
@@ -74,7 +68,7 @@ CubeKern
 ; TilePut: the five rows at A in the faces' tables to the triangle set up in
 ; tpL, tpR, ca, cb, MSK and PY.
 TilePut tay
-        lda #SL_TILES
+        lda TSL
         sta $3F
         lda TWO                 ; is the strip across two bytes?
         beq .one
@@ -134,22 +128,19 @@ N       SET N + 1
 ; bottom line, as the kit's scanline kernel, whose comments explain it.
 CubeSteady
         sta WSYNC
-CubeS   HROW COL0,COL2,COL4,COL6,COL8,COL10,0,0        ; 57
+CubeS   HROW COL0,COL2,COL4,COL6,COL8,COL10,0,1        ; 57
         lda #$80                ; 59
         sta HMP0                ; 62
         sta HMP1                ; 65
         sta WSYNC
         sta HMOVE               ; 3
-        lda RowFg,y             ; 7
-        sta COLUP0              ; 10
-        sta COLUP1              ; 13
-        lda COL1,y              ; 17
-        sta GRP0                ; 20
-        lda COL3,y              ; 24
-        sta GRP1                ; 27
-        ldx COL9,y              ; 31
-        nop                     ; 33
-        bit frame               ; 36
+        jsr Return              ; 15
+        bit frame               ; 18
+        lda COL1,y              ; 22
+        sta GRP0                ; 25
+        lda COL3,y              ; 29
+        sta GRP1                ; 32
+        ldx COL9,y              ; 36
         lda COL5,y              ; 40
         sta GRP0                ; 43
         lda COL7,y              ; 47
@@ -253,22 +244,54 @@ CopyCode
         sty CT+1
         rts
 
-; Look and ColPut are in the work bank (src/ramcode.inc): put it in the
-; window and go.
+; Look is in the work bank (src/ramcode.inc): put it in the window and go.
 Look    lda #RAM_WORK
         sta $3E
         jmp LookR
+
+; ColPut: a column to the work bank: the materials in CT to column LN (row x
+; 8 + column), and A, a bit a cube, to column Y (row x 16 + column).
+        SUBROUTINE
 ColPut  ldx #RAM_WORK
         stx $3E
-        jmp ColPutR
+        sta SOL+WOFFS,y
+        ldx LN
+N       SET 0
+        REPEAT 8
+        lda CT+N
+        sta TYP+WOFFS+N*64,x
+N       SET N + 1
+        REPEND
+        jmp Restore
+
+; Put8: the 8 rows at TB0 to the picture at (ca), Y the top row as the kernel
+; counts. HF: the dots of each byte to leave as they are.
+        SUBROUTINE
+Put8    lda #RAM_PIC
+        sta $3E
+        ldx #0
+.l      lda (ca),y
+        and HF
+        ora TB0,x
+        sta (cawr),y
+        dey
+        inx
+        cpx #8
+        bne .l
+        jmp Restore
+
+; Far: call routine A of slice X, and come back to the view's slice.
+Far     stx curslice
+        stx $3F
+        jsr $F000
+        ldx #SL_VIEW
+        stx curslice
+        stx $3F
+        rts
 
 Mul30   .byte 0, 30, 60, 90, 120, 150, 180, 210
         include "masks.inc"
-        IF (RowBg / 256) != ((RowBg + 79) / 256)
-            ECHO "the background colours cross a page", RowBg
-            ERR
-        ENDIF
-        IF (RowFg / 256) != ((RowFg + 79) / 256)
-            ECHO "the dots' colours cross a page", RowFg
+        IF (RowInk / 256) != ((RowInk + 79) / 256)
+            ECHO "the inks cross a page", RowInk
             ERR
         ENDIF
