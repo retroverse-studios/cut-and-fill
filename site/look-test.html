@@ -35,8 +35,8 @@
 <main class="wrap doc-wrap has-toc">
   <nav class="toc" aria-label="Contents"><ol><li class="l2"><a href="#play-it">Play it</a></li><li class="l2"><a href="#what-to-look-at">What to look at</a></li><li class="l2"><a href="#how-it-is-drawn">How it is drawn</a></li></ol></nav>
   <article class="doc">
-<p>The first ROM, in its seventh build. It is here to be looked at: does it read as land made of cubes, is it good to build with, and does the goat seem alive? The goal, to fill the world with goats, is not in it yet. The rules, and the plan, are in <a href="spec.html"><code>../SPEC.md</code></a>.</p>
-<p><img src="assets/pages/look-test-shots-house.png" alt="A brick house by the pond" /></p>
+<p>The first ROM, in its eighth build. It is here to be looked at: does it read as land made of cubes, is it good to build with, and does the goat seem alive? The goal, to fill the world with goats, is not in it yet. The rules, and the plan, are in <a href="spec.html"><code>../SPEC.md</code></a>.</p>
+<p><img src="assets/pages/look-test-shots-house.png" alt="A stone house by the pond, with a wooden roof" /></p>
 <h2 id="play-it">Play it</h2>
 <pre><code>make            build build/lookcubes.bin
 make run        play it in Stella
@@ -58,19 +58,23 @@ sh tools/scene_shots.sh     make the pictures in shots/</code></pre>
 </tr>
 <tr>
 <td>Fire</td>
-<td>Puts down the material shown at the bottom left, or digs if it says PICK. Keep tapping to go up, or down</td>
+<td>Digs, if the bottom left says PICK. If it shows a material, puts one down. Keep tapping to go down, or up</td>
 </tr>
 <tr>
 <td>The pick, at the bottom of a hole right through</td>
 <td>Goes on to the under side. So does fire held and a push down, whatever is in hand</td>
 </tr>
 <tr>
-<td>Fire on the goat, with a material in hand</td>
+<td>Fire on the goat, with a material in hand, even if you have none of it</td>
 <td>Calls it. It follows you, over the edges of the screen too, and it says GOAT at the bottom left. Again tells it to stay</td>
 </tr>
 <tr>
+<td>Fire held</td>
+<td>The menu, in place of the strip above the cubes: the pick, then each material and how many you have. Let go and it is gone, and nothing is built</td>
+</tr>
+<tr>
 <td>Fire held, with left or right</td>
-<td>Chooses the material, or the pick</td>
+<td>Chooses from it</td>
 </tr>
 <tr>
 <td>Fire held, with up or down</td>
@@ -98,59 +102,71 @@ sh tools/scene_shots.sh     make the pictures in shots/</code></pre>
 </tr>
 </tbody>
 </table>
-<p>The eight materials, each with a texture of its own:</p>
+<p><img src="assets/pages/look-test-shots-menu.png" alt="The menu: the pick, dirt, stone, wood, leaves, hay and sand, with stone chosen" /></p>
+<p><strong>What you dig is what you have.</strong> You start with nothing. Dig a cube and you have one more of it; put one down and you have one less. With none left you cannot build. For a moment after you dig, the bottom left says what you got and how many you have now. A count stops at 99.</p>
+<p>The eight materials, each with a texture of its own. Six of them can be carried:</p>
 <table>
 <thead>
 <tr>
 <th>Material</th>
 <th>Texture on top</th>
+<th></th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>Grass</td>
 <td>Solid, with dark specks</td>
+<td>Cannot be carried. Cut it and you get hay, and dirt is left</td>
 </tr>
 <tr>
 <td>Dirt</td>
 <td>Dots</td>
+<td>Grass grows on it</td>
 </tr>
 <tr>
 <td>Stone</td>
 <td>Plain slabs with a dark edge</td>
+<td>There is always more of it, under everything</td>
 </tr>
 <tr>
 <td>Wood</td>
 <td>Upright lines</td>
+<td>From trees. A goat never steps up on to it, so one is a fence. Level with the ground it is a floor</td>
 </tr>
 <tr>
 <td>Leaves</td>
 <td>Small x's</td>
+<td>From trees. The goat eats them</td>
 </tr>
 <tr>
-<td>Brick</td>
-<td>Rows of dashes</td>
+<td>Hay</td>
+<td>Slanting straws</td>
+<td>From grass. The goat eats it</td>
 </tr>
 <tr>
 <td>Water</td>
 <td>Dark, with a wave here and there</td>
+<td>Cannot be carried. Put a cube in it and the cube takes its place</td>
 </tr>
 <tr>
 <td>Sand</td>
 <td>A fine chequer</td>
+<td></td>
 </tr>
 </tbody>
 </table>
-<p><strong>The goat.</strong> It starts by the pond and does as it likes. It eats grass, which leaves dirt. It climbs or drops one cube in a step and never two, and it keeps out of the water. Touch it and it follows you until you touch it again, but it still goes only where the land lets it. So you build for it:</p>
+<p><strong>The goat.</strong> It starts by the pond and does as it likes. It eats grass, which leaves dirt, and hay and leaves, which leave nothing. It eats only what it stands on: put hay beside it, and it steps up, eats, and drops back to the ground. It climbs or drops one cube in a step and never two, and it keeps out of the water. Touch it and it follows you until you touch it again, but it still goes only where the land lets it. So you build for it:</p>
 <ul>
-<li>a wall two high is a fence, and a pit two deep is a trap;</li>
-<li>one cube, or a row of them each one higher, is a stair;</li>
+<li>one wood is a fence. Of anything else the fence must be two high;</li>
+<li>a pit two deep is a trap;</li>
+<li>one cube of anything but wood, or a row of them each one higher, is a stair;</li>
 <li>a row across the water, level with the bank, is a bridge.</li>
 </ul>
 <p><strong>Taking it with you.</strong> Call it, wait until it is beside you, and go over the edge. It comes if there is somewhere for it to stand. If it cannot come it gives a low bleat and stays where it was.</p>
-<p><strong>Grass</strong> grows back on bare dirt that has grass beside it, one column at a time, every ten to twenty seconds.</p>
+<p><strong>Grass</strong> grows back on bare dirt that has grass within two columns of it, so it gets past a fence. On a bare patch of eight columns, two to five were green again after 40 seconds.</p>
 <p>You cannot build where it stands. Dig under it and it drops. It waits for you while you are on another screen, the sheet or the map.</p>
-<p><img src="assets/pages/look-test-shots-goat.png" alt="The goat, with bare ground behind it where it has eaten" /></p>
+<p><img src="assets/pages/look-test-shots-goat.png" alt="The goat by the pond" /></p>
 <p><strong>The sheet.</strong> On the left, the place from straight above, each column with its height as a number. On the right, two side cuts through the cursor: the upper one along the way right and left move it, the lower one along the way up and down do. Everything works here as it does on the cubes.</p>
 <p><img src="assets/pages/look-test-shots-sheet.png" alt="A plan with heights, and two side cuts" /></p>
 <p><strong>The world map.</strong> All 64 screens, a dot a column. The upper half is the upper side and the lower half the under side, as if the map had been unfolded: the partner of a place is as far below the middle as the place is above it. The stick moves the frame and fire goes there.</p>
@@ -161,6 +177,9 @@ sh tools/scene_shots.sh     make the pictures in shots/</code></pre>
 <p><strong>The strip.</strong> Above the cubes is a side view of both worlds, cut along the row the cursor is on: the green side on top, and the gold desert hanging beneath it. The small figure is you. It stands on the green side and hangs head down from the desert. A gap through both is a hole you can go through. The strip goes dark for a moment while a new screen is drawn.</p>
 <h2 id="what-to-look-at">What to look at</h2>
 <ol type="1">
+<li><strong>The menu.</strong> Hold fire. Does it come up when you want it, and not when you only meant to tap? Can you tell the pictures apart? Is it plain what is in your hand?</li>
+<li><strong>Starting with nothing.</strong> Is it clear what to do first? Is digging for stone a chore? Is there enough wood?</li>
+<li><strong>The fence.</strong> Shut the goat in with wood one high, then give it hay. Does the rule make sense without being told?</li>
 <li><strong>The strip.</strong> Do you always know which world you are in? Is the figure easy to find? Is it high enough to show hills and holes?</li>
 <li><strong>The goat.</strong> Can you find it, on grass above all? Does it seem alive? Is it too quick or too slow? Try to shut it in, then call it, lead it over the pond and take it to the next screen. Is it plain when it is coming and when it is not?</li>
 <li><strong>The textures.</strong> Can you tell the eight apart without reading the name?</li>
@@ -168,8 +187,8 @@ sh tools/scene_shots.sh     make the pictures in shots/</code></pre>
 <li><strong>Going through.</strong> Do you know where you are when you come out? Is the desert enough of a sign?</li>
 <li><strong>The sheet.</strong> Are the numbers any use, or do the side cuts do the whole job?</li>
 <li><strong>SELECT, tapped and held.</strong> Is it easy to get the one you want?</li>
-<li><strong>The cursor.</strong> Grass blinking on grass is still faint. It may need a frame round it.</li>
-<li><strong>The wait at an edge.</strong> Nearly a second, drawn left to right. The next screen could be made ready while you stand still.</li>
+<li><strong>The cursor.</strong> It is faint on some ground. It may need a frame round it.</li>
+<li><strong>The wait at an edge.</strong> About a second, longest in a forest, drawn left to right. The next screen could be made ready while you stand still.</li>
 </ol>
 <p><img src="assets/pages/look-test-shots-hole.png" alt="A stone tower, a hole right through by the pond, and a pit in front" /></p>
 <h2 id="how-it-is-drawn">How it is drawn</h2>
@@ -218,7 +237,11 @@ sh tools/scene_shots.sh     make the pictures in shots/</code></pre>
 </tr>
 <tr>
 <td><code>src/rooms/strip.inc</code></td>
-<td>The side view of both worlds above the cubes</td>
+<td>The side view of both worlds above the cubes, and the menu</td>
+</tr>
+<tr>
+<td><code>src/rooms/stock.inc</code></td>
+<td>What you have, and what a tap of fire does to it</td>
 </tr>
 <tr>
 <td><code>src/rooms/goat.inc</code></td>
@@ -234,7 +257,7 @@ sh tools/scene_shots.sh     make the pictures in shots/</code></pre>
 </tr>
 </tbody>
 </table>
-<p>It is built on the lab kit, copied into <a href="https://github.com/retroverse-studios/cut-and-fill/tree/main/kit"><code>../kit/</code></a>. The cartridge is 32K of ROM in the 3E format, and uses 21K of its RAM: 1K for the picture, 2K for the strip above it, 1K for the screen being shown, 16K for the world and 1K to remember which screens have been made.</p>
+<p>It is built on the lab kit, copied into <a href="https://github.com/retroverse-studios/cut-and-fill/tree/main/kit"><code>../kit/</code></a>. The cartridge is 32K of ROM in the 3E format, and uses 21K of its RAM: 1K for the picture, 2K for the strip above it, 1K for the screen being shown, 16K for the world and 1K to remember which screens have been made and what you have.</p>
 
   </article>
 </main>

@@ -1,8 +1,8 @@
 # The look test
 
-The first ROM, in its seventh build. It is here to be looked at: does it read as land made of cubes, is it good to build with, and does the goat seem alive? The goal, to fill the world with goats, is not in it yet. The rules, and the plan, are in [`../SPEC.md`](../SPEC.md).
+The first ROM, in its eighth build. It is here to be looked at: does it read as land made of cubes, is it good to build with, and does the goat seem alive? The goal, to fill the world with goats, is not in it yet. The rules, and the plan, are in [`../SPEC.md`](../SPEC.md).
 
-![A brick house by the pond](shots/house.png)
+![A stone house by the pond, with a wooden roof](shots/house.png)
 
 ## Play it
 
@@ -20,10 +20,11 @@ Needs `dasm`, Python 3 and, to play, Stella. In Stella the arrow keys are the st
 | Control | What it does |
 | --- | --- |
 | Stick | Moves the cursor a cube at a time. Right is down the right-hand edge, down is down the left-hand edge. Off an edge is the next screen, and the world goes on round every edge |
-| Fire | Puts down the material shown at the bottom left, or digs if it says PICK. Keep tapping to go up, or down |
+| Fire | Digs, if the bottom left says PICK. If it shows a material, puts one down. Keep tapping to go down, or up |
 | The pick, at the bottom of a hole right through | Goes on to the under side. So does fire held and a push down, whatever is in hand |
-| Fire on the goat, with a material in hand | Calls it. It follows you, over the edges of the screen too, and it says GOAT at the bottom left. Again tells it to stay |
-| Fire held, with left or right | Chooses the material, or the pick |
+| Fire on the goat, with a material in hand, even if you have none of it | Calls it. It follows you, over the edges of the screen too, and it says GOAT at the bottom left. Again tells it to stay |
+| Fire held | The menu, in place of the strip above the cubes: the pick, then each material and how many you have. Let go and it is gone, and nothing is built |
+| Fire held, with left or right | Chooses from it |
 | Fire held, with up or down | Lifts the cursor off the ground, to build in the air. It stays at that level until you bring it back to the ground or change screen |
 | SELECT, a tap | Turns the view a quarter, to see behind things |
 | SELECT, held | The next way of looking: the cubes, the sheet, the world map, and round again |
@@ -31,32 +32,37 @@ Needs `dasm`, Python 3 and, to play, Stella. In Stella the arrow keys are the st
 | RESET | Makes the whole land new again |
 | Left difficulty switch | B: solid, with a flicker. A: steady, with a dark line under each row and a comb at the left edge |
 
-The eight materials, each with a texture of its own:
+![The menu: the pick, dirt, stone, wood, leaves, hay and sand, with stone chosen](shots/menu.png)
 
-| Material | Texture on top |
-| --- | --- |
-| Grass | Solid, with dark specks |
-| Dirt | Dots |
-| Stone | Plain slabs with a dark edge |
-| Wood | Upright lines |
-| Leaves | Small x's |
-| Brick | Rows of dashes |
-| Water | Dark, with a wave here and there |
-| Sand | A fine chequer |
+**What you dig is what you have.** You start with nothing. Dig a cube and you have one more of it; put one down and you have one less. With none left you cannot build. For a moment after you dig, the bottom left says what you got and how many you have now. A count stops at 99.
 
-**The goat.** It starts by the pond and does as it likes. It eats grass, which leaves dirt. It climbs or drops one cube in a step and never two, and it keeps out of the water. Touch it and it follows you until you touch it again, but it still goes only where the land lets it. So you build for it:
+The eight materials, each with a texture of its own. Six of them can be carried:
 
-- a wall two high is a fence, and a pit two deep is a trap;
-- one cube, or a row of them each one higher, is a stair;
+| Material | Texture on top | |
+| --- | --- | --- |
+| Grass | Solid, with dark specks | Cannot be carried. Cut it and you get hay, and dirt is left |
+| Dirt | Dots | Grass grows on it |
+| Stone | Plain slabs with a dark edge | There is always more of it, under everything |
+| Wood | Upright lines | From trees. A goat never steps up on to it, so one is a fence. Level with the ground it is a floor |
+| Leaves | Small x's | From trees. The goat eats them |
+| Hay | Slanting straws | From grass. The goat eats it |
+| Water | Dark, with a wave here and there | Cannot be carried. Put a cube in it and the cube takes its place |
+| Sand | A fine chequer | |
+
+**The goat.** It starts by the pond and does as it likes. It eats grass, which leaves dirt, and hay and leaves, which leave nothing. It eats only what it stands on: put hay beside it, and it steps up, eats, and drops back to the ground. It climbs or drops one cube in a step and never two, and it keeps out of the water. Touch it and it follows you until you touch it again, but it still goes only where the land lets it. So you build for it:
+
+- one wood is a fence. Of anything else the fence must be two high;
+- a pit two deep is a trap;
+- one cube of anything but wood, or a row of them each one higher, is a stair;
 - a row across the water, level with the bank, is a bridge.
 
 **Taking it with you.** Call it, wait until it is beside you, and go over the edge. It comes if there is somewhere for it to stand. If it cannot come it gives a low bleat and stays where it was.
 
-**Grass** grows back on bare dirt that has grass beside it, one column at a time, every ten to twenty seconds.
+**Grass** grows back on bare dirt that has grass within two columns of it, so it gets past a fence. On a bare patch of eight columns, two to five were green again after 40 seconds.
 
 You cannot build where it stands. Dig under it and it drops. It waits for you while you are on another screen, the sheet or the map.
 
-![The goat, with bare ground behind it where it has eaten](shots/goat.png)
+![The goat by the pond](shots/goat.png)
 
 **The sheet.** On the left, the place from straight above, each column with its height as a number. On the right, two side cuts through the cursor: the upper one along the way right and left move it, the lower one along the way up and down do. Everything works here as it does on the cubes.
 
@@ -76,15 +82,18 @@ The cursor is a blinking cube of what you are about to put down, or a blinking h
 
 ## What to look at
 
-1. **The strip.** Do you always know which world you are in? Is the figure easy to find? Is it high enough to show hills and holes?
-2. **The goat.** Can you find it, on grass above all? Does it seem alive? Is it too quick or too slow? Try to shut it in, then call it, lead it over the pond and take it to the next screen. Is it plain when it is coming and when it is not?
-3. **The textures.** Can you tell the eight apart without reading the name?
-4. **Holes.** Dig a pit, then one right through. Do they read as holes?
-5. **Going through.** Do you know where you are when you come out? Is the desert enough of a sign?
-6. **The sheet.** Are the numbers any use, or do the side cuts do the whole job?
-7. **SELECT, tapped and held.** Is it easy to get the one you want?
-8. **The cursor.** Grass blinking on grass is still faint. It may need a frame round it.
-9. **The wait at an edge.** Nearly a second, drawn left to right. The next screen could be made ready while you stand still.
+1. **The menu.** Hold fire. Does it come up when you want it, and not when you only meant to tap? Can you tell the pictures apart? Is it plain what is in your hand?
+2. **Starting with nothing.** Is it clear what to do first? Is digging for stone a chore? Is there enough wood?
+3. **The fence.** Shut the goat in with wood one high, then give it hay. Does the rule make sense without being told?
+4. **The strip.** Do you always know which world you are in? Is the figure easy to find? Is it high enough to show hills and holes?
+5. **The goat.** Can you find it, on grass above all? Does it seem alive? Is it too quick or too slow? Try to shut it in, then call it, lead it over the pond and take it to the next screen. Is it plain when it is coming and when it is not?
+6. **The textures.** Can you tell the eight apart without reading the name?
+7. **Holes.** Dig a pit, then one right through. Do they read as holes?
+8. **Going through.** Do you know where you are when you come out? Is the desert enough of a sign?
+9. **The sheet.** Are the numbers any use, or do the side cuts do the whole job?
+10. **SELECT, tapped and held.** Is it easy to get the one you want?
+11. **The cursor.** It is faint on some ground. It may need a frame round it.
+12. **The wait at an edge.** About a second, longest in a forest, drawn left to right. The next screen could be made ready while you stand still.
 
 ![A stone tower, a hole right through by the pond, and a pit in front](shots/hole.png)
 
@@ -113,9 +122,10 @@ This also makes building quick. A cube covers six triangles, so when one changes
 | `src/rooms/map.inc` | The world map |
 | `src/ramcode.inc` | The line of sight and the shadows, which run inside the cartridge's RAM |
 | `src/cart_fixed.inc` | Putting a triangle in the picture, and the routine that draws the picture |
-| `src/rooms/strip.inc` | The side view of both worlds above the cubes |
+| `src/rooms/strip.inc` | The side view of both worlds above the cubes, and the menu |
+| `src/rooms/stock.inc` | What you have, and what a tap of fire does to it |
 | `src/rooms/goat.inc` | What the goat does, how the grass grows, and the sounds |
 | `src/rooms/seed.inc` | Clears the world at the start and on RESET |
 | `tests/test_look.py` | Plays the cartridge beside the model. The goat goes where chance takes it, so the model checks that each step and meal is one it may make |
 
-It is built on the lab kit, copied into [`../kit/`](../kit/). The cartridge is 32K of ROM in the 3E format, and uses 21K of its RAM: 1K for the picture, 2K for the strip above it, 1K for the screen being shown, 16K for the world and 1K to remember which screens have been made.
+It is built on the lab kit, copied into [`../kit/`](../kit/). The cartridge is 32K of ROM in the 3E format, and uses 21K of its RAM: 1K for the picture, 2K for the strip above it, 1K for the screen being shown, 16K for the world and 1K to remember which screens have been made and what you have.

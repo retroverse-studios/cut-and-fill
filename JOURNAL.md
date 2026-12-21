@@ -227,3 +227,24 @@ From Michael's goats the model worked out a whole game, in `BRIEF.md`: a herd th
 **Found.** The map was counted: each side is one big land and one small piece, so nobody would need a bridge. It is to be made again as islands. And a stone bridge would have been as good as a wooden one, so stone has to sink.
 
 **Next.** Stock counts and the menu, and nothing more until they have been played.
+
+## 2026-12-21, session 1 continued: what you dig is what you have
+
+**Said.** Yes to all of the last part, and that it is coming together well.
+
+**Came back.** An eighth build. You start with a pick and nothing else. What you dig is counted and what you build is spent. Fire held turns the strip into a menu, with a picture and a number for each of six materials. Grass that is cut gives hay. Wood stops the goat, one cube high. The goat eats hay and leaves. The upper side has forests, with 198 wood in place of 64. Grass gets past a fence, as it now spreads two columns.
+
+**How it got there.**
+
+- The rules for the stock went into an empty slice of the cartridge, and that made room in the one that was full.
+- The menu is drawn by the routine that draws the strip, a place at a time. All of it takes 8 frames. When you choose, only the places from the right-most change leftwards are drawn, so the choice shows in two or three.
+- For about a second after you dig, the text says what you got and how many you have, and then PICK again.
+
+**Mistakes, found by the tests.**
+
+- How fast grass grew back depended on the moment you started. Grass was looked at every 16 frames, the cursor blinks every 16 frames, and the goat and the grass have a turn only while the cursor is blinked off. In a run where the two fell badly, almost nothing grew. It now goes by the blink.
+- A goat shut in tried only three of its four ways, for the same kind of reason: it tried again after a fixed time, and the chance numbers came round in step with that.
+- The test of falling through the world tried to dig a hole through the pond and never finished. Water cannot be dug any more.
+- The model of the picture put a row of the goat above the top edge. The cartridge was right.
+
+**Open.** Is it a good start, with nothing in hand? Is the menu quick enough, and does it stay away when you only tap?

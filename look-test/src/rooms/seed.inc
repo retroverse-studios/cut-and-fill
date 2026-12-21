@@ -43,7 +43,6 @@ SeedWork
         sta CY
         lda #1
         sta RPT
-        sta TOOL
         sta GOT
         sta GORN
         lda #3 * 8 + 4 + $80    ; the goat, on grass by the pond
@@ -55,6 +54,24 @@ SeedWork
         lda #0
         sta GOF
         sta GOM
+    IFCONST STOCK_ON            ; only for pictures and tests: something to build with from the start
+        ldx #WATER-1
+.s      txa
+        asl
+        asl
+        adc #8
+        sta lp
+        lda #>STOCK
+        sta lp+1
+        lda #STOCK_ON
+        sta PK
+        stx TMP
+        ldx #RAM_KEPT
+        jsr Wr4
+        ldx TMP
+        dex
+        bpl .s
+    ENDIF
     IFCONST OPEN_ON
         lda #OPEN_ON            ; only for pictures: see the Makefile
         sta VMODE
@@ -63,9 +80,9 @@ SeedWork
         sta nextroom
 .out    rts
 
-SeedBank .byte RAM_KEPT, RAM_WORK, RAM_WORK, RAM_WORK, RAM_WORK
+SeedBank .byte RAM_KEPT, RAM_KEPT, RAM_WORK, RAM_WORK, RAM_WORK, RAM_WORK
         .byte RAM_CUT, RAM_CUT, RAM_CUT, RAM_CUT, RAM_CUT+1, RAM_CUT+1, RAM_CUT+1, RAM_CUT+1
-SeedPage .byte $F4, $F4, $F5, $F6, $F7
+SeedPage .byte $F4, $F5, $F4, $F5, $F6, $F7
         .byte $F4, $F5, $F6, $F7, $F4, $F5, $F6, $F7
 SEED_PAGES = * - SeedPage
 

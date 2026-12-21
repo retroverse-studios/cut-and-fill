@@ -1,6 +1,7 @@
 ; Strip: the side view above the picture. A cut through both sides of the
 ; world along the cursor's row: the upper side stands on top, and the under
 ; side hangs beneath it. A small figure shows where the cursor is.
+; While the menu is up it is drawn there instead: see MenuPiece.
 ; Called through Far for one piece of work. TD / 4 counts them down from 16:
 ; a column of the cut, 12 dots wide, on one of the two sides. Each side has a
 ; RAM bank of its own, laid out as the picture is, 8 rows of it used: on the
@@ -48,6 +49,11 @@ StripWork
         lda #0
         rol
         sta HM2                 ; 0 the upper side, 1 the under side
+        lda FDOWN
+        cmp #MENU
+        bne .cut
+        jmp MenuPiece
+.cut
         ldx TURN                ; the column of the world it is, as LoadCol has it
         beq .t0
         dex
@@ -209,7 +215,9 @@ StripWork
         jmp .r
 .d3     CUTDN Dn4R, Dn4R+9
 .r      lda #$F0
-.put    sta HF                  ; the dots to leave
+.put
+StripPut
+        sta HF                  ; the dots to leave
         ldy TMP
         lda ColWLo,y
         sta ca
@@ -278,6 +286,170 @@ StripYou
         sta TB0,y
         rts
 StripMan .byte $02, $07, $05
+
+; FIGROWS, FIGPART: rows 2 to 6 of a place, from two tables of figures or from one, and back.
+        MAC FIGROWS
+.r      ldy {2}
+        lda {1},y
+        ldy {4}
+        ora {3},y
+        eor g2
+        sta TB0+2,x
+        inc CT
+        inc CT+1
+        inx
+        cpx #5
+        bne .r
+        rts
+        ENDM
+        MAC FIGPART
+.r      ldy {2}
+        lda {1},y
+        eor g2
+        and g1
+        sta TB0+2,x
+        inc {2}
+        inx
+        cpx #5
+        bne .r
+        rts
+        ENDM
+
+; MenuPiece: place VI of the menu, 12 dots wide: on the upper side its picture, and on the
+; under side how many you have. What is in hand is the other way round, light on dark.
+        SUBROUTINE
+MenuPiece
+        lda VI                  ; the whole byte is 0, 2, 3, 5, 6, 8, 9 or 11, and the shared one is beside it
+        lsr
+        php
+        sta TMP
+        asl
+        adc TMP
+        plp
+        bcc .l
+        adc #1                  ; and the carry
+.l      sta TMP
+        ldx VI
+        lda HM2
+        bne .count
+        jsr .rows
+        ldy #7
+.a      lda MenuA,x
+        eor g2
+        sta TB0,y
+        dex
+        dey
+        bpl .a
+        jsr .whole
+        jsr .rows
+        ldy #7
+.b      lda MenuB,x
+        eor g2
+        and g1
+        sta TB0,y
+        dex
+        dey
+        bpl .b
+        bmi .part
+.count  ldy #50                 ; which figures: 50 is none
+        sty TB1+3
+        sty TB1+4
+        lda MenuTool,x
+        beq .blank
+        bmi .blank
+        asl
+        asl
+        sta lp
+        lda #>STOCK
+        sta lp+1
+        ldx #RAM_KEPT
+        jsr Rd4
+        lda PK
+        and #$0F
+        jsr .five
+        sta TB1+4
+        lda PK
+        lsr
+        lsr
+        lsr
+        lsr
+        beq .blank
+        jsr .five
+        sta TB1+3
+.blank  jsr .rows
+        lda g2                  ; the rows over and under the figures
+        sta TB0
+        sta TB0+1
+        sta TB0+7
+        lda #0
+        jsr .figs
+        jsr .whole
+        lda g2
+        and g1
+        sta TB0
+        sta TB0+1
+        sta TB0+7
+        lda #1
+        jsr .figs
+.part   lda VI                  ; the byte it shares
+        lsr
+        bcs .left
+        inc TMP
+        inc TMP
+.left   dec TMP
+        lda g1
+        eor #$FF
+        .byte $2C
+.whole  lda #0
+        jmp StripPut
+; .rows: X = the last row of place VI, g1 its dots of the shared byte, g2 = $FF if it is in hand.
+.rows   ldy #0
+        ldx VI
+        lda MenuTool,x
+        cmp TOOL
+        bne .not
+        dey
+.not    sty g2
+        txa
+        lsr
+        lda #$F0
+        bcc .hi
+        lda #$0F
+.hi     sta g1
+        txa
+        asl
+        asl
+        asl
+        adc #7
+        tax
+        rts
+.five   sta TB0                 ; A times 5
+        asl
+        asl
+        adc TB0
+        rts
+; .figs: rows 2 to 6: the figures' dots of the whole byte, A = 0, or of the shared one, 1.
+; In 12 dots the tens are at 2 to 4 and the ones at 6 to 8, and Figure has them at bits 5 to 3.
+; The dots that run over into the next byte are in FigUp and FigDown.
+.figs   tay                     ; Z: the whole byte
+        lda TB1+3
+        sta CT
+        lda TB1+4
+        sta CT+1
+        lda VI
+        lsr
+        ldx #0
+        tya
+        bne .share
+        bcs .odd
+        FIGROWS FigDown, CT+1, Figure, CT
+.odd    FIGROWS FigUp, CT, Figure, CT+1
+.share  bcs .odd2
+        FIGPART FigUp, CT+1
+.odd2   FIGPART FigDown, CT
+
+;       what is in each place, as TOOL has it
+MenuTool .byte 0, DIRT, STONE, WOOD, LEAF, HAY, SAND, $FF
 
 ; StripPtr: lp on column g1, g2 of the screen SX, VJ in the world's RAM, X its bank.
 StripPtr

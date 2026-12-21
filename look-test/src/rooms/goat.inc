@@ -11,6 +11,7 @@
 ;  14  the goat comes over the edge after you: a place for it?
 ; It stands in the empty place at GOP, GOZ of screen GOS, seen as the cursor is, from corner TURN.
 ; GOM is what it is at: 0 looks at its own column, 1 at the next one, 5 down to 2 eats, 6 has eaten,
+; and with bit 3 as well it is hay or leaves that it eats, and nothing is left of it;
 ; 7 is on its way over an edge (GOP is then where the cursor came in, GOF the places tried, and
 ; GOD and GOOK the screen and the place it will be in if there is no room). Bit 4: something was in
 ; its way, and it goes round. Bit 5: it follows you. Bits 6 and 7: the way it goes, 0 +x, 1 -x, 2 +y, 3 -y.
@@ -195,8 +196,13 @@ GoBit   .byte 1, 2, 4, 8, 16, 32, 64, 128
 GoatTurn
         lda CZ                  ; LoadCol changes a cube at CZ: the last stage puts that back
         sta TB1
-        ldx #3                  ; chance
-        lda GORN
+        ldx #3                  ; chance: 255 numbers in turn. This is called for 16 frames of every 32, while the
+        lda BLINK               ; cursor is blinked off, and one more now and then makes it 49 steps in that time:
+        and #$1F                ; with 48, or 51, what happens at even times would only ever see a few of them
+        cmp #$17
+        bne .stir
+        inx
+.stir   lda GORN
 .r      asl
         bcc .s
         eor #$1D
@@ -216,24 +222,24 @@ GoatTurn
         rts
 .coming jmp GoatNext
 
-.grass  lda frame               ; now and then: is there bare ground for the grass to grow on?
-        and #15
+.grass  lda BLINK               ; now and then: is there bare ground for the grass to grow on? By the
+        and #$17                ; blink, as by the frames it could be a time when the cursor is always shown
+        cmp #$14
         bne .none
-        lda GORN                ; any place, and with the two bits left over
+        lda frame
+        lsr
+        lsr
+        lsr
+        lsr
+        eor GORN
+        and #15
+        tax
+        lda GORN                ; any place
         eor frame
-        ldx #0
-        cmp #$80
-        bcc .p
-        ldx #2
-.p      sta TMP
-        and #$08
-        beq .q
-        inx
-.q      lda TMP
         and #$77
-        sta TB1+1               ; and one of the four beside it
+        sta TB1+1               ; and one within two steps of it: so grass grows past a fence
         clc
-        adc GoStep,x
+        adc GrassTo,x
         tay
         and #$88
         bne .none
@@ -256,7 +262,12 @@ GoatTurn
         ldx GOZ                 ; the meal is over: its grass is dirt
         dex
         stx CZ
-        lda #DIRT+1
+        lda GOM
+        and #$08
+        beq .bare
+        lda #AIR+1              ; hay and leaves are gone
+        .byte $2C
+.bare   lda #DIRT+1
         sta EDIT
 .out    rts
 .next   lda GOM
@@ -286,7 +297,9 @@ ColOf   sta TMP                 ; LN = place A: row x 16 + column, to row x 8 + 
         rts
 GoStep  .byte 1, -1, 16, -16
 
-; Grass: bare dirt with grass on top of a column beside it becomes grass.
+GrassTo .byte 1, -1, 16, -16, 2, -2, 32, -32, 17, 15, -15, -17, 1, -1, 16, -16
+
+; Grass: bare dirt with grass on top of a column one or two steps away becomes grass.
         SUBROUTINE
 GrassBy jsr TopCube
         cmp #GRASS
@@ -385,7 +398,12 @@ GoatIn  jsr TopCube
         beq .not
         cpx #8
         bcs .not
-        txa
+        cmp #WOOD
+        bne .lev
+        cpx GOZ                 ; on to wood only from its own level, or from above
+        beq .lev
+        bcs .not
+.lev    txa
         sec
         sbc GOZ
         clc
@@ -455,7 +473,26 @@ GoatAct jsr Tidy
         jsr Stand
         lda #GO_REST
         sta GOT
-        jsr GoatSame            ; draw the goat, and the ground under it
+        ldy GOZ
+        lda CT-1,y
+        bne .left
+        lda #GO_FALL            ; hay or leaves: it drops, and what they shaded is drawn again
+        sta GOT
+        lda GOST
+        sta SS
+        ldx GOK
+        inx
+        inx
+        stx SK
+        tya                     ; 8 and two for each level under the one that is gone
+        asl
+        adc #6
+        sta SN
+        lda TD                  ; and the strip
+        and #3
+        ora #$40
+        sta TD
+.left   jsr GoatSame            ; draw the goat, and the ground under it
         inc GOOK
         inc GOOK
         inc GOR
@@ -496,13 +533,22 @@ GoatAct jsr Tidy
         lda #GO_REST
         sta GOT
 .fed    rts
-.free   cpx #GRASS
+.free   ldy #5                  ; what it stands on: is it food?
+        cpx #GRASS
+        beq .food
+        cpx #HAY
+        beq .hay
+        cpx #LEAF
         bne .go
-        lda GORN
+.hay    ldy GOZ                 ; not the lowest cube, which is the under side's too
+        cpy #2
+        bcc .go
+        ldy #8+5
+.food   lda GORN
         and #3
         bne .go
-        lda GOM                 ; it eats
-        ora #5
+        tya                     ; it eats
+        ora GOM
         sta GOM
         jsr Stand
         clc
@@ -560,6 +606,8 @@ GoatAct jsr Tidy
         lda CT,y
         beq .clear
         cmp #WATER
+        beq .cannot
+        cmp #WOOD               ; never up on to wood: that is what makes it a fence
         beq .cannot
         cpy #7
         bcs .cannot

@@ -52,7 +52,7 @@ Yes, at 64 screens. The three steps turned out to be one. The cartridge opens ou
 | | |
 | --- | --- |
 | A screen | 8 by 8 columns, 8 cubes high: 512 cubes |
-| Materials | 8: grass, dirt, stone, wood, leaves, brick, water, sand. Hay is to take the place of brick: see [what each is for](SPEC.md#digging-and-building). Room in the world's memory for 15 |
+| Materials | 8: grass, dirt, stone, wood, leaves, hay, water, sand. Hay took the place of brick: see [what each is for](SPEC.md#digging-and-building). Room in the world's memory for 15 |
 | The world | 8 by 8 screens: 64 by 64 columns, 32,768 cubes |
 | A cube | 12 dots wide and 12 tall, one of 8 materials |
 | Memory for the world | 16K, half a byte a cube |

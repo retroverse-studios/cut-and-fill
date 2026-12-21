@@ -30,28 +30,28 @@ And the materials in one line: **hay makes grass, leaves make trees, wood fences
 
 ## Digging and building
 
-Michael's way of putting it: what you dig goes into your stock, and what you build comes out of it. Agreed on 2026-12-21, and not built: in the look test everything is still free.
+Michael's way of putting it: what you dig goes into your stock, and what you build comes out of it. Agreed on 2026-12-21, and **built** the same day, except where the table says otherwise.
 
 - **One cube dug is one in your stock. One cube put down is one less.** With none left you cannot build with it.
 - **You never make one thing out of another by hand.** There are no recipes. The one thing that changes is grass, which you cut and get hay.
-- **There are eight materials. You can carry six of them. The other two are alive and go where they like: grass grows, and water runs.** You get them somewhere new by helping them along, with hay and with ditches. That you cannot carry them is a proposal.
+- **There are eight materials. You can carry six of them. The other two are alive and go where they like: grass grows, and water runs.** You get them somewhere new by helping them along, with hay and with ditches. Built, and to be judged by playing: that you cannot carry them was a proposal.
 
 | Material | You get it by | What it is for | |
 | --- | --- | --- | --- |
 | Grass | Not carried. It spreads by itself, or grows from hay | Food | Food and spreading built |
-| Hay | Cutting grass. The cube stays, as dirt | Food you can carry. With water within two columns it turns to grass | Agreed |
+| Hay | Cutting grass. The cube stays, as dirt | Food you can carry. With water within two columns it turns to grass | Built, but it does not turn to grass yet |
 | Dirt | Digging | What grass grows on | Built |
-| Stone | Digging. There is always more | Stairs, walls two high, the lining of a ditch, and a peak for goats to climb. It sinks in water | Agreed |
-| Wood | Trees, which you can grow | A fence one cube high, and bridges, as it floats | Agreed |
-| Leaves | Trees | Food that needs no water. Put down on grass, with water within two columns, it grows into a tree | Agreed |
-| Sand | Digging, mostly in the desert | Nothing, and it is in your way: nothing grows on it, and water in a ditch sinks into it. Dig it out, or line the ditch with stone | Agreed |
-| Water | Not carried. It runs into a ditch | A goat needs it to settle, and will not cross it. All of it is fresh. Put wood in it and the wood takes the place of the top cube; anything else sinks | Not crossing: built. Sinking: agreed. In the look test every cube floats |
+| Stone | Digging. There is always more | Stairs, walls two high, the lining of a ditch, and a peak for goats to climb. It sinks in water | Stairs and walls built. The rest agreed |
+| Wood | Trees, which you can grow | A fence one cube high, and bridges, as it floats | Built, but everything floats so far, and trees do not grow |
+| Leaves | Trees | Food that needs no water. Put down on grass, with water within two columns, it grows into a tree | Food built. Trees agreed |
+| Sand | Digging, mostly in the desert | Nothing, and it is in your way: nothing grows on it, and water in a ditch sinks into it. Dig it out, or line the ditch with stone | Nothing grows on it: built. Ditches agreed |
+| Water | Not carried. It runs into a ditch | A goat needs it to settle, and will not cross it. All of it is fresh. Put wood in it and the wood takes the place of the top cube; anything else sinks | Not carrying and not crossing: built. Sinking: agreed. In the look test every cube floats |
 
-**Hay takes the place of brick**, which is found nowhere in the land and does nothing stone does not. The look test has brick until the stock counts are built.
+**Hay took the place of brick**, which was found nowhere in the land and did nothing stone does not.
 
 ### Wood is always wood
 
-It has one rule: **a goat never steps up on to wood.** It walks on to it from the same level, or from above. So the same cube is a fence or a bridge by where you put it:
+It has one rule, built: **a goat never steps up on to wood.** It walks on to it from the same level, or from above. So the same cube is a fence or a bridge by where you put it:
 
 - standing on the ground it is one step up, and so it is a fence;
 - in a hole or in the water, level with the ground beside it, it is a floor, and so it is a bridge.
@@ -87,12 +87,12 @@ Nothing is free, but there is always something to dig. These are the counts for 
 | Stone | About 5,000 | More than you will use |
 | Sand, dirt | About 2,400 and 2,000 | Plenty |
 | Hay | No limit | Grass that is cut grows back |
-| Wood | **64**, in 42 trees | You keep it, as a fence can be dug up and used again |
-| Leaves | 42 | Gone once eaten, but each can become a tree |
+| Wood | About 200, in 134 trees | You keep it, as a fence can be dug up and used again |
+| Leaves | 134 | Gone once eaten, but each can become a tree |
 
-- **There is too little wood.** That is one cube a screen, 14 of the 32 green screens have no tree, and the desert has none. The smallest pen needs two: one column of grass in a corner of the screen. Proposed: more trees, a few screens of real forest, and about 200 wood in all. It should still be worth saving.
+- **Wood is scarce, but there is enough to start with.** The land had only 64, one a screen. On 2026-12-21 forests were added on the upper side: the richest screens have over 20 wood, five of the 32 green screens have none, and neither has the desert. The smallest pen needs two: one column of grass in a corner of the screen.
 - You can never be stuck for something to build with, as there is always stone.
-- A count stops at 99. Proposed.
+- A count stops at 99. Built.
 
 ## Why anyone would play
 
@@ -106,10 +106,9 @@ Nothing is free, but there is always something to dig. These are the counts for 
 | --- | --- |
 | 64 screens of 8 by 8 columns, 8 cubes high; 32 over and 32 under, sharing the lowest cube; every edge joins up | Built |
 | Dig, build, eight materials, the sheet, the map, turning the view | Built |
-| Dirt becomes grass again, slowly, if a column beside it has grass on top and nothing stands on it. In a test, 3 of 8 bare columns were green again after 40 seconds | Built |
+| Dirt becomes grass again, slowly, if a column within two of it has grass on top and nothing stands on it. In tests, 2 to 5 of 8 bare columns were green again after 40 seconds | Built |
 | Grass grows only on the screen you are on, and not while the sheet or the map is open | Built |
-| What you put down is what you dug up: each material has a count. See [Digging and building](#digging-and-building) | Agreed |
-| Grass spreads to dirt two columns away, not one | Proposed. A fence stands in every column beside the grass inside it, so at present fenced grass cannot spread at all |
+| What you put down is what you dug up: each material has a count. See [Digging and building](#digging-and-building) | Built |
 
 ## One goat
 
@@ -144,11 +143,11 @@ Nothing is free, but there is always something to dig. These are the counts for 
 | --- | --- |
 | Standing on grass, it starts to eat one time in four. A meal is about a second and a half, with its head going down and up | Built |
 | A meal turns the grass it stands on to dirt | Built |
-| It eats only grass. A house is safe, a lawn is not | Built |
-| It eats what it stands on, and only that. Put hay beside it: it steps up, eats, and is back on the ground, and the hay is gone. Leaves the same | Agreed |
+| Grass, hay and leaves are food, and nothing else. A house is safe, a lawn is not | Built |
+| It eats what it stands on, and only that. Put hay beside it: it steps up, eats, and is back on the ground, and the hay is gone. Leaves the same | Built |
 | About 30 seconds with no meal loses the herd one goat, so a herd of 8 lasts some four minutes. It bleats before each loss | Agreed, the numbers to be tried |
 | A settled herd does not go hungry | Agreed |
-| It never steps up on to wood | Agreed |
+| It never steps up on to wood | Built |
 
 ### When you are not looking
 
@@ -196,7 +195,8 @@ Michael asked for a side view above the cubes, so that you can tell which world 
 | Land is solid above and a chequer below. Water is a row of waves, and a tree is narrower than its column. A hole right through is a gap in both | Built |
 | The line of text is in the two corners beside the cubes. The words OVER and UNDER are gone from it, as the strip says it. The sheet and the map have them still | Built |
 | The strip is dark while a new screen is being drawn. Its lines are time to draw in | Built |
-| Fire held turns the strip into the menu, with each material and how many you have. Also Michael's idea | Proposed |
+| Fire held for a quarter of a second turns the strip into the menu: the pick and the six materials, each with a picture and how many you have. Left and right choose. Let go and the strip is back, and nothing is built. Also Michael's idea | Built |
+| The menu has room for one more thing, at its right-hand end. That is kept for the herd | Proposed |
 
 ## The herd (proposed)
 
@@ -247,7 +247,7 @@ A screen that has grass, water and a safe place can keep a goat for good. When t
 1. A goat that wanders, eats and climbs. **Done 2026-12-21.**
 2. It comes when called, over the edges too, and grass grows back. **Done 2026-12-21.**
 3. The side view of both worlds above the picture. **Done 2026-12-21.**
-4. Stock counts, and the menu on fire held. Hay in place of brick, wood as a fence, leaves and hay as food, and more trees.
+4. Stock counts, and the menu on fire held. Hay in place of brick, wood as a fence, leaves and hay as food, and more trees. **Done 2026-12-21.**
 5. The herd's number and its three sizes. Half of it settles on a screen that is fit, and the map shows it. This is the first time there is a goal.
 6. Hay that turns to grass, leaves that turn to trees, water that runs, and sand that drinks it.
 7. Islands, wood that floats and stone that sinks, and peaks to climb.
@@ -263,10 +263,10 @@ After each step, play it and decide again. If leading a goat about is no fun, th
 | --- | --- |
 | The console's own memory | None free, and the stack uses the last byte it can. The goat has 13 bytes of its own |
 | Cartridge RAM | 21K of 32K is used. What the herd and the year need goes here |
-| Cartridge ROM | 32K, with two of the sixteen slices empty |
-| The kit's fixed slice, and the view's | None, and 1 byte. Something must move out before more goes in |
+| Cartridge ROM | 32K, with one of the sixteen slices empty and 1.9K free in another |
+| The kit's fixed slice, and the view's | None, and 11 bytes. Something must move out before more goes in |
 | TV lines | The picture is lines 57 to 234 of 262, with the strip. There is no room for more |
-| Time | A new screen takes 54 frames, nearly a second. One goat costs about 8 of them. Its longest turn, or the grass's, takes 41 ticks of the timer of the 43 set aside. A second creature on the screen has not been tried |
+| Time | A new screen takes 54 frames, nearly a second, and up to 70 in a forest. One goat costs about 8 of them. Its longest turn, or the grass's, takes 41 ticks of the timer of the 43 set aside. A second creature on the screen has not been tried |
 
 ## Questions
 

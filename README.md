@@ -4,11 +4,12 @@ A game of goats and cubes for the **Atari 2600**, seen from above one corner. Yo
 
 **[Play the look test in your browser](https://cut-and-fill.retroverse.studio/)**
 
-**Status, 2026-12-21:** a look test, in its seventh build. A strip above the cubes shows both worlds from the side at once, with a small figure where you are: standing on top, or hanging underneath. You can walk right round the world, dig, fall through to the under side, build with eight materials, lift the cursor to build in the air, and turn the view to see behind things. SELECT held down shows the same place flat, as a plan and two side cuts, and then a map of the whole world. The first goat lives by the pond: it wanders, eats grass, climbs single steps and stays behind a wall two high. Tap fire on it and it follows you, from screen to screen, until you tell it to stay. The grass it has eaten grows back. The goal is to fill the world with goats, and that part is not built yet. [`SPEC.md`](SPEC.md) says what is built and what is only planned.
+**Status, 2026-12-21:** a look test, in its eighth build. You start with nothing: what you dig is yours, and what you build with is spent. Hold fire and a menu shows each material and how many you have. Grass that is cut gives hay, a fence of wood one cube high stops the goat, and some screens are forest. A strip above the cubes shows both worlds from the side at once, with a small figure where you are: standing on top, or hanging underneath. You can walk right round the world, dig, fall through to the under side, lift the cursor to build in the air, and turn the view to see behind things. SELECT held down shows the same place flat, as a plan and two side cuts, and then a map of the whole world. The first goat lives by the pond: it wanders, eats grass, climbs single steps and stays behind a wall two high. Tap fire on it and it follows you, from screen to screen, until you tell it to stay. Put hay beside it and it steps up and eats it. The grass it has eaten grows back. The goal is to fill the world with goats, and that part is not built yet. [`SPEC.md`](SPEC.md) says what is built and what is only planned.
 
 ![The first screen: grass, a pond and a tree](look-test/shots/start.png)
-![The goat, with bare ground behind it where it has eaten](look-test/shots/goat.png)
-![The same screen with a brick house built on it by joystick](look-test/shots/house.png)
+![Fire held: the menu above the cubes, with what has been dug so far](look-test/shots/menu.png)
+![The goat by the pond](look-test/shots/goat.png)
+![The same screen with a stone house built on it by joystick, and a wooden roof](look-test/shots/house.png)
 ![The under side, a desert with pillars of stone](look-test/shots/under.png)
 ![The world map](look-test/shots/map.png)
 

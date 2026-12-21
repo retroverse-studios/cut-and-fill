@@ -28,7 +28,7 @@ $(ROM): $(SRC) $(TABLES)
 	@size=$$(wc -c < $@); want=$$(( $(SLICES) * 2048 )); if [ $$size -ne $$want ]; then echo "FAIL: ROM is $$size bytes, not $$want"; exit 1; fi
 
 # The parts do not depend on each other: `make -j8 test` runs them at once.
-test: test-build test-turn test-walk test-sheet test-world test-through test-ink test-goat1 test-goat2 test-goat3 test-pen test-bridge test-follow test-stay test-grow test-side test-steady test-long1 test-long2 test-long3
+test: test-build test-turn test-walk test-sheet test-world test-through test-ink test-goat1 test-goat2 test-goat3 test-pen test-bridge test-follow test-stay test-grow test-stock test-menu test-fence test-food test-side test-steady test-long1 test-long2 test-long3
 test-%: $(ROM)
 	$(PY) tests/test_look.py $*
 
@@ -38,6 +38,10 @@ run: $(ROM)
 # A ROM that opens on the sheet (1) or the map (2), for pictures: the checker has no SELECT.
 build/open%.bin: $(ROM)
 	dasm src/main.asm -Isrc -I$(KIT)/src -I$(GEN) -I$(DASM_INC) -f3 -v0 -DOPEN_ON=$* -o$@
+
+# The same with 99 of everything, to build a scene for a picture.
+build/stock.bin: $(ROM)
+	dasm src/main.asm -Isrc -I$(KIT)/src -I$(GEN) -I$(DASM_INC) -f3 -v0 -DSTOCK_ON=153 -o$@
 
 shot: $(ROM)
 	node $(CHECK) $(ROM) --cart 3E --frames 200 --shots 198,199

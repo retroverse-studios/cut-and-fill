@@ -14,7 +14,7 @@ V_GOAT_TICKS    = 43            ; the goat's turn, or the grass's, which looks a
 V_NEXT_TICKS    = 6             ; deciding what the cursor's cube does next
 V_ACT_TICKS     = 44            ; a cube put or taken: 38.8
 V_WIPE_TICKS    = 23            ; a quarter of the picture wiped: 21.5
-V_STRIP_TICKS   = 25            ; a column of one side of the strip: 22.7
+V_STRIP_TICKS   = 25            ; a column of one side of the strip: 22.7, or a place of the menu
 V_OS_TIM        = 29            ; the picture off after it: 19 lines less than the kit's
 V_COL_TICKS     = 14            ; one column opened out: 12.2
 V_ASK_TICKS     = 19            ; and one that must ask the side beneath: 16.7
@@ -921,6 +921,7 @@ CtCursor
 ; top cube; a material is above it, or in the water.
         SUBROUTINE
 Ride    jsr CtCursor
+RideCt
         ldx #7
 .top    lda CT,x
         bne .found
@@ -949,11 +950,16 @@ Settle  lda LIFT
         bne .out
         jsr Ride
         sta CZ
-.out    lda #0
+.out
+SetTD   lda #0
         sta BLINK
         lda TD
+        ldx FDOWN               ; the menu is up: it says itself what to draw
+        cpx #MENU
+        beq .menu
         and #1
-        ora #$42
+        ora #$40
+.menu   ora #2
         sta TD
         rts
 
@@ -985,25 +991,11 @@ ViewBuild
         jmp Goat                ; the goat is there: it says what it thinks of that
 .free
         jsr CtCursor
-        ldx CZ
-        ldy CT,x                ; what is there
-        lda TOOL
-        beq .pick
-        tya
-        beq .ok
-        cmp #WATER
-        beq .ok
-        jmp .no
-.pick   tya
-        bne .ok
-        cpx #0
-        bne .no2
-        lda #3                  ; nothing there at the very bottom: through it
-        sta ACT
-        rts
-.no2    jmp .no
-.ok     ldx TOOL
-        inx
+        ldx #SL_STOCK           ; can it be done? And what you have after it
+        jsr Far
+        tax
+        beq .no
+        bmi .through
         stx EDIT
         jsr CtCursor
         lda #0
@@ -1032,10 +1024,16 @@ ViewBuild
         lda CZ
         sta SK
 .was    stx SHOWN
-        jsr Settle
+        lda LIFT                ; Settle, but the column is in CT as it is now
+        bne .set
+        jsr RideCt
+        sta CZ
+.set    jsr SetTD
         lda #$10                ; and leave it clear to see for a moment
         sta BLINK
         lda #5
-        jmp Goat
+        .byte $2C
 .no     lda #6
         jmp Goat
+.through
+        rts

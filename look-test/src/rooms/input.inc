@@ -59,37 +59,74 @@ ViewInput
         lda #0
         sta FUSED
 .nofire lda FDOWN
-        beq .stick
+        bne .down1
+        jmp .stick
+.down1
         lda btn
         bmi .held
+        ldx FDOWN               ; let go
         lda #0
         sta FDOWN
-        lda FUSED
+        cpx #MENU
+        bne .shut
+        jsr .strip              ; the menu goes, and the strip is drawn again
+.shut   lda FUSED
         bne .done
         lda #1
         sta ACT
 .done   rts
 .held   lda joyNew              ; fire held
-        beq .done
+        bne .push2
+        lda FDOWN               ; for a quarter of a second: the menu
+        cmp #MENU
+        bcs .done
+        inc FDOWN
+        cmp #MENU-1
+        bne .done
         sta FUSED
-        asl
-        bcc .hl
-        inc TOOL                ; right: the next tool
-        lda TOOL
-        cmp #9
-        bcc .tool
-        lda #0
-        sta TOOL
-        beq .tool
-.hl     bpl .hv
-        dec TOOL                ; left: the one before
-        bpl .tool
-        lda #8
-        sta TOOL
-.tool   lda #3
+.strip  lda TD                  ; the strip's 16 pieces again
+        and #3
+        ora #$40
         sta TD
-        bne .settle
-.hv     asl
+        rts
+.push2  sta FUSED
+        ldx TOOL
+        ldy ToolNext,x          ; right: the next tool
+        asl
+        bcs .tool
+        ldy ToolLast,x          ; left: the one before
+        asl
+        bcc .hv
+.tool   sty TOOL
+        lda #$43
+        ldy FDOWN
+        cpy #MENU
+        bne .all
+        ldy TOOL                ; the menu is up: from the place further right of the two that change
+        lda ToolAt,x
+        cmp ToolAt,y
+        bcs .at
+        lda ToolAt,y
+.at     cmp TD                  ; or more, if more is still to be drawn
+        bcs .all
+        lda TD
+        ora #3
+.all    sta TD
+        lda #MENU
+        sta FDOWN
+        lda #0                  ; nothing dug lately
+        sta PK
+        sta lp
+        lda #>STOCK
+        sta lp+1
+        ldx #RAM_KEPT
+        jsr Wr4
+        jmp .settle
+.hv     tay                     ; bit 7: down
+        lda #$80                ; the menu goes: the strip shows the level
+        sta FDOWN
+        jsr .strip
+        tya
         bpl .up
         lda CZ                  ; down
         bne .down
@@ -100,11 +137,11 @@ ViewInput
         jmp .lift
 .up     lda CZ
         cmp #7
-        bcs .done
+        bcs .top
         inc CZ
 .lift   lda #4
         sta TMP
-        rts
+.top    rts
 .settle lda #1
         sta TMP
         rts
@@ -117,8 +154,9 @@ ViewInput
 .push   lda joyNew
         bne .first
         dec RPT
-        bne .done
-        lda #6
+        beq .again
+        rts
+.again  lda #6
         bne .go
 .first  lda #14
 .go     sta RPT
@@ -204,6 +242,12 @@ StepY   .byte      0,-1, 0, 1
         .byte      0, 1, 0,-1
         .byte      1, 0,-1, 0
         .byte     -1, 0, 1, 0
+
+; What comes after each tool, and before it: 0 the pick, then what can be carried. Not grass, nor water.
+ToolNext .byte 2, 0, 3, 4, 5, 6, 8, 0, 0
+ToolLast .byte 8, 0, 0, 2, 3, 4, 5, 0, 6
+; Its place in the menu: TD for the pieces up to there, and the text.
+ToolAt  .byte $0B, 0, $13, $1B, $23, $2B, $33, 0, $3B
 
 ; GoatNear: does it come over the edge with you? Carry set if it follows you, stands
 ; beside you or where you are, and your ground is no more than a level from its own.

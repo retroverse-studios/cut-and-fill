@@ -15,7 +15,8 @@ SL_MAP          = 6             ; the world map
 SL_INPUT        = 7             ; the controls
 SL_GOAT         = 8             ; what the goat does
 SL_GOATS        = 9             ; its pictures: all its dots, then the edge round it, then the goat
-SL_STRIP        = 12            ; the side view above the picture
+SL_STRIP        = 12            ; the side view above the picture, and the menu
+SL_STOCK        = 13            ; what you have, and what fire does to it
 
 KIT_NO_MULTIPLY     = 1         ; parts of the kit this cartridge does not use
 KIT_NO_CELLS        = 1
@@ -40,9 +41,14 @@ GRASS           = 1
 DIRT            = 2
 STONE           = 3
 WOOD            = 4
+LEAF            = 5
+HAY             = 6
 WATER           = 7
+SAND            = 8
 SKY             = 240           ; the first of the five empty rows in the tables of faces
 TEXT_ROW        = 74
+STOCK           = $F100         ; in RAM_KEPT: how many you have, in decimal, 4 bytes a material. The first is what was dug last
+MENU            = 16            ; FDOWN: fire has been held this long, and the menu is up. $80: up or down shut it
 FLOOR           = STONE         ; what the lowest cube is until it is changed
 INK_OVER        = $CC           ; the one colour: green on the upper side,
 INK_UNDER       = $2C           ; gold on the under side, white with TV type at black and white
@@ -169,11 +175,17 @@ ZPEND   = VIEWZP_END
         rorg $F000
         include "rooms/strip.inc"
         include "kinds2.inc"
+        include "menu.inc"
         ECHO "slice 12, the strip:", [$F800 - *]d, "bytes free"
 
-        org 13 * $800
+        org SL_STOCK * $800
         rorg $F000
-        ds (SLICES - 14) * $800, $FF
+        include "rooms/stock.inc"
+        ECHO "slice 13, the stock:", [$F800 - *]d, "bytes free"
+
+        org 14 * $800
+        rorg $F000
+        ds (SLICES - 15) * $800, $FF
 
         SUBROUTINE
         include "kit_fixed.inc"

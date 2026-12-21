@@ -7,10 +7,10 @@ cd "$(dirname "$0")/.." || exit 1
 make -C look-test > /dev/null || exit 1
 if [ "$1" = check ]; then
     cmp look-test/build/lookcubes.bin site/cut-and-fill.bin || exit 1
-    for n in house sheet map under; do cmp "look-test/shots/$n.png" "site/assets/$n.png" || exit 1; done
+    for n in house sheet map under menu; do cmp "look-test/shots/$n.png" "site/assets/$n.png" || exit 1; done
     exec node ../landing-kit/pages.mjs check
 fi
 cat look-test/build/lookcubes.bin > site/cut-and-fill.bin
-for n in house sheet map under; do cat "look-test/shots/$n.png" > "site/assets/$n.png"; done
+for n in house sheet map under menu; do cat "look-test/shots/$n.png" > "site/assets/$n.png"; done
 python3 tools/site_art.py
 node ../landing-kit/pages.mjs

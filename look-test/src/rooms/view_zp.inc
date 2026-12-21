@@ -9,7 +9,7 @@ LIFT    ds 1                    ; not 0: it stays at its level. 0: it rides on t
 TOOL    ds 1                    ; 0 the pick, else a material
 BLINK   ds 1                    ; the cursor's cube shows while bit 4 is 0
 RPT     ds 1                    ; frames until a held stick moves again
-FDOWN   ds 1                    ; fire is being held
+FDOWN   ds 1                    ; fire is being held: for how many frames, up to MENU. $80: the menu was shut
 FUSED   ds 1                    ; and has chosen or lifted, so letting go does nothing
 ACT     ds 1                    ; 1: fire was tapped, 2: turn the view
 SND     ds 1                    ; frames of sound left

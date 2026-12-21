@@ -18,8 +18,8 @@ STRIPS, SW = 16, 6              # strips across, dots in a strip
 ROWS = 72                       # picture rows; the line of text is under them
 OY = 26                         # the picture row of the back corner of the ground, at level 0
 
-AIR, GRASS, DIRT, STONE, WOOD, LEAF, BRICK, WATER, SAND = range(9)
-NAMES = ["AIR", "GRASS", "DIRT", "STONE", "WOOD", "LEAF", "BRICK", "WATER", "SAND"]
+AIR, GRASS, DIRT, STONE, WOOD, LEAF, HAY, WATER, SAND = range(9)
+NAMES = ["AIR", "GRASS", "DIRT", "STONE", "WOOD", "LEAF", "HAY", "WATER", "SAND"]
 TL, TR, LU, LD, RU, RD = range(6)   # the halves of the three faces a cube shows
 HR = (2, 2, 1, 1, 0, 0)             # a triangle's half height, from its tall side
 
@@ -52,7 +52,7 @@ def dot(m, half, x, r):
                 STONE: not rim,                                                 # plain slabs
                 WOOD:  u % 3 != 1,                                              # upright lines
                 LEAF:  (u + v) % 4 == 0 or (u - v) % 4 == 0 or v == 2 and u % 4 == 1,    # x's
-                BRICK: not rim and v % 2 == 0 and u % 6 != v,                   # rows of dashes
+                HAY:   (u + v) % 4 < 2,                                         # slanting straws
                 WATER: v == 2 and 2 < u < 7 or v == 1 and u in (7, 8),          # a wave here and there
                 SAND:  (u + v) % 2 == 0}[m]                                     # a fine chequer
     if half in (LU, LD):
@@ -61,7 +61,7 @@ def dot(m, half, x, r):
                 STONE: u != 5 and v != 5 and (u + v) % 2 == 0,
                 WOOD:  u % 2 == 1,
                 LEAF:  (u + v) % 4 == 0 or (u - v) % 4 == 0,
-                BRICK: v % 2 == 0 and u != (1 if v % 4 else 4),
+                HAY:   (u + v) % 3 == 0,
                 WATER: v % 3 == 1 and u % 4 < 2,
                 SAND:  u % 2 == 0 and v % 2 == 0 or u % 4 == 1 and v % 4 == 1}[m]
     return {GRASS: v == 0 or v == 1 and u % 4 == 2,
@@ -69,7 +69,7 @@ def dot(m, half, x, r):
             STONE: u == 5 and v % 2 == 0 or v == 5 and u % 2 == 1,
             WOOD:  u % 3 == 1,
             LEAF:  (u + v) % 4 == 0 and v % 2 == 0,
-            BRICK: v % 4 == 0 and u < 3 or v % 4 == 2 and u > 2,
+            HAY:   (u + v) % 6 == 0,
             WATER: False,
             SAND:  u % 4 == 0 and v % 2 == 0}[m]
 
@@ -215,7 +215,7 @@ def render(col, goat=None):
                 top = triangle(s, k)[1] - 2
                 all_, off = goat_tiles(goat[3], 0)[hit[3]], goat_tiles(goat[3], 2 if goat[4] else 1)[hit[3]]
                 for r in range(5):
-                    if top + r >= ROWS: continue
+                    if not 0 <= top + r < ROWS: continue
                     out |= {(s * 6 + x, top + r) for x in range(6) if all_[r] & (0x80 >> x)}
                     out -= {(s * 6 + x, top + r) for x in range(6) if off[r] & (0x80 >> x)}
     return out
@@ -228,7 +228,7 @@ def flat(m, x, y):
     """A material seen flat: a pattern of 4 by 4 dots, with the texture of its cube."""
     x, y = x % 4, y % 4
     return {AIR: 0, GRASS: (x, y) != (1, 1), DIRT: x % 2 == 0 and y % 2 == 0, STONE: 1, WOOD: x % 2 == 0,
-            LEAF: (x + y) % 4 == 0 or (x - y) % 4 == 0, BRICK: y % 2 == 0 and x != y, WATER: y == 1 and x < 2, SAND: (x + y) % 2 == 0}[m]
+            LEAF: (x + y) % 4 == 0 or (x - y) % 4 == 0, HAY: (x + y) % 4 < 2, WATER: y == 1 and x < 2, SAND: (x + y) % 2 == 0}[m]
 
 
 PLAN_Y, CUT_Y, CUT_X = 4, (0, 40), 64
@@ -269,6 +269,42 @@ def strip(over, under, c, below, z):
     for r, xs in enumerate(MAN):
         row = z + 1 - r if below else 5 - z + r
         if row >= 0: (b if below else a).symmetric_difference_update((c * 12 + 5 + x, row) for x in xs)
+    return a, b
+
+
+# ---------------------------------------------------------------- the menu
+# While fire is held the strip is the menu: eight places 12 dots wide, a picture in each on
+# the upper rows and how many you have on the lower. The last place is empty.
+TOOLS = (0, DIRT, STONE, WOOD, LEAF, HAY, SAND)         # what can be in hand. 0 is the pick
+ICONS = """
+...#####....  ............  ...#####....  .#..#..#..#.  ......###...  .#.#.#.#.#..  ............
+..#..#..#...  ............  ..##.####...  .##########.  ....#####...  ..#.#.#.#...  ............
+.#...#...#..  ....##......  .###.#####..  .#..#..#..#.  ...###.##...  ...#.#.#....  ......#.....
+.....#......  ...#..#.....  .####.####..  .#..#..#..#.  ..###.###...  ...#####....  ....#.#.#...
+.....#......  ..#.#..#....  .###..####..  .##########.  ..##.###....  ...#.#.#....  ...#.#.#.#..
+.....#......  .#.#..#.#...  .##########.  .#..#..#..#.  ..#.###.....  ..#.#.#.#...  ..#.#.#.#.#.
+.....#......  .##########.  .##########.  .#..#..#..#.  .#..........  .#.#.#.#.#..  .#.#.#.#.#..
+............  ............  ............  ............  ............  ............  ............"""
+FIG = {0: (7, 5, 5, 5, 7), 9: (7, 5, 7, 1, 7), **DIGITS}
+
+
+def icon(slot):
+    """The 8 rows of a place, 12 dots each, the leftmost the highest bit."""
+    if slot >= len(TOOLS): return [0] * 8
+    return [int(row.split()[slot].replace(".", "0").replace("#", "1"), 2) for row in ICONS.strip().split("\n")]
+
+
+def menu(stock, tool):
+    """Two sets of dots, as strip() gives. stock[m] is how many there are of a material."""
+    a, b = set(), set()
+    for slot in range(8):
+        up = icon(slot); down = [0] * 7
+        if 0 < slot < len(TOOLS):
+            n = stock[TOOLS[slot]]
+            for r in range(5): down[1 + r] = (FIG[n // 10][r] << 7 if n > 9 else 0) | FIG[n % 10][r] << 3
+        if slot < len(TOOLS) and TOOLS[slot] == tool: up = [v ^ 0xFFF for v in up]; down = [v ^ 0xFFF for v in down]
+        for rows, out in ((up, a), (down, b)):
+            out |= {(slot * 12 + x, r) for r, v in enumerate(rows) for x in range(12) if v & (0x800 >> x)}
     return a, b
 
 
@@ -330,8 +366,15 @@ def column(x, y):
 
 
 def tree(x, y):
-    x += 16
-    return (x * 37 + y * 101 + x * y * 7) % 19 == 0
+    """A few on every screen; and on the upper side, where a slow wave is high, a forest."""
+    n = (x + 16) * 37 + y * 101 + (x + 16) * y * 7
+    if n % 19 == 0: return True
+    t = math.tau / 64
+    wood = math.sin(3 * x * t + WOODS[0]) + math.sin(4 * y * t + WOODS[1]) + math.sin((2 * x - 3 * y) * t + WOODS[2])
+    return not under(y) and wood > WOODS[3] and n % 3 == 0
+
+
+WOODS = (0, math.tau / 8, 0, 0)
 
 
 def screen(sx, sy):
@@ -422,6 +465,15 @@ def tables(folder):
     with open(os.path.join(folder, "kinds.inc"), "w") as f:
         f.write("; made by tools/blocks.py. The kinds of column: 8 cubes, lowest first, two to a byte, lower one low.\n")
         table(f, "KindTab", [k[z] | k[z + 1] << 4 for k in KINDS for z in range(0, 8, 2)])
+    with open(os.path.join(folder, "menu.inc"), "w") as f:
+        f.write("; made by tools/blocks.py. The menu's pictures, 8 rows a place: the whole byte of the 12 dots, then the byte shared with the place beside it.\n")
+        half = [slot % 2 for slot in range(8) for _ in range(8)]; rows = [v for slot in range(8) for v in icon(slot)]
+        table(f, "MenuA", [v & 0xFF if odd else v >> 4 for v, odd in zip(rows, half)])
+        table(f, "MenuB", [v >> 8 if odd else (v & 15) << 4 for v, odd in zip(rows, half)])
+        figs = [b << 3 for n in range(10) for b in FIG[n]] + [0] * 5
+        table(f, "Figure", figs)
+        table(f, "FigUp", [b << 4 & 0xFF for b in figs])
+        table(f, "FigDown", [b >> 4 for b in figs])
     with open(os.path.join(folder, "kinds2.inc"), "w") as f:
         f.write("; made by tools/blocks.py. The kinds of column again, for the strip's slice.\n")
         table(f, "StripKind", [k[z] | k[z + 1] << 4 for k in KINDS for z in range(0, 8, 2)])
@@ -436,7 +488,7 @@ if __name__ == "__main__":
                 for j in range(3, 6):
                     t = max(z for z in range(NZ) if c[i][j][z]) 
                     if i < 5 or j < 5: 
-                        for z in range(t + 1, 6): c[i][j][z] = BRICK if z < 5 else WOOD
+                        for z in range(t + 1, 6): c[i][j][z] = STONE if z < 5 else WOOD
             return c
         flat = [[[STONE, DIRT, GRASS] + [0] * 5 for _ in range(8)] for _ in range(8)]
         for m in range(1, 9):

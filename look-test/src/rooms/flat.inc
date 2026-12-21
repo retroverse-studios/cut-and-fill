@@ -199,6 +199,7 @@ FlatLit
 ; a steady one with a dark line under each row. The steady one needs both players in the even place, and on
 ; odd frames the kit has put them 8 dots right of it.
 TopTim  .byte 55, 76
+TOLD    = 80                    ; frames that the line of text says what was dug
         SUBROUTINE
 FlatFrame
         ldy #0                  ; is the strip on? Not for the sheet or the map, nor while a new screen
@@ -248,6 +249,15 @@ FlatFrame
         beq .blink
         dec GOT
 .blink  inc BLINK               ; the cursor blinks, and a sound ends
+        lda BLINK
+        cmp #TOLD
+        bne .snd
+        lda TOOL
+        bne .snd
+        lda TD                  ; it says PICK again
+        ora #1
+        sta TD
+.snd
         lda SND
         beq .out
         dec SND
@@ -275,8 +285,9 @@ FlatText
         sta trow
         lda TD
         lsr
-        bcc .where
-        asl
+        bcs .hand
+        jmp .where
+.hand   asl
         sta TD
         lda #0
         sta tcol
@@ -285,7 +296,20 @@ FlatText
         cpy #2
         bne .tool
         ldx #9                  ; the map
-.tool   lda Times12,x
+.tool   stx tcol                ; whose count? With the pick, for a while after it has dug,
+        cpx #1                  ; it is what was dug
+        bcs .of
+        lda BLINK
+        cmp #TOLD
+        bcs .none
+        jsr Stock
+        ldx PK
+.of     stx tcol
+        cpx #9
+        bcs .none
+        jsr Stock
+.none   ldx tcol
+        lda Times12,x
         tax
         ldy #0
 .name   lda ToolName,x
@@ -294,7 +318,27 @@ FlatText
         iny
         cpy #12
         bne .name
-        bit GOK                 ; GOAT, if it is here and follows you
+        ldx tcol
+        lda #0
+        sta tcol
+        cpx #1
+        bcc .who
+        cpx #9
+        bcs .who
+        lda PK                  ; how many, in decimal
+        pha
+        and #$0F
+        ora #"0"
+        sta TB0+7
+        pla
+        lsr
+        lsr
+        lsr
+        lsr
+        beq .who
+        ora #"0"
+        sta TB0+6
+.who    bit GOK                 ; GOAT, if it is here and follows you
         bmi .draw
         lda GOM
         and #$20
@@ -377,6 +421,16 @@ FlatText
         sta tptr+1
         jmp DrawStr
 
+; Stock: PK = the four bytes kept for material X.
+Stock   txa
+        asl
+        asl
+        sta lp
+        lda #>STOCK
+        sta lp+1
+        ldx #RAM_KEPT
+        jmp Rd4
+
 GoatName .byte "GOAT"
 Sides   .byte "OVER UNDER"
 Compass .byte "NESW"
@@ -388,7 +442,7 @@ ToolName
         .byte "STONE       "
         .byte "WOOD        "
         .byte "LEAVES      "
-        .byte "BRICK       "
+        .byte "HAY         "
         .byte "WATER       "
         .byte "SAND        "
         .byte "THE WORLD   "
