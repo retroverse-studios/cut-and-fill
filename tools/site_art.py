@@ -102,7 +102,7 @@ def material(m):
 
 def close_up():
     """The goat, cut out of its screenshot and made three times as big."""
-    im = Image.open(os.path.join(HERE, "..", "look-test", "shots", "goat.png")).convert("RGB").crop((332, 128, 512, 247))
+    im = Image.open(os.path.join(HERE, "..", "look-test", "shots", "goat.png")).convert("RGB").crop((228, 210, 408, 329))
     im.resize((540, 357), 0).save(os.path.join(OUT, "goat-close.png"), optimize=True)
 
 

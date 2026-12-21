@@ -1,6 +1,6 @@
 # The look test
 
-The first ROM, in its sixth build. It is here to be looked at: does it read as land made of cubes, is it good to build with, and does the goat seem alive? The goal, to fill the world with goats, is not in it yet. The rules, and the plan, are in [`../SPEC.md`](../SPEC.md).
+The first ROM, in its seventh build. It is here to be looked at: does it read as land made of cubes, is it good to build with, and does the goat seem alive? The goal, to fill the world with goats, is not in it yet. The rules, and the plan, are in [`../SPEC.md`](../SPEC.md).
 
 ![A brick house by the pond](shots/house.png)
 
@@ -22,7 +22,7 @@ Needs `dasm`, Python 3 and, to play, Stella. In Stella the arrow keys are the st
 | Stick | Moves the cursor a cube at a time. Right is down the right-hand edge, down is down the left-hand edge. Off an edge is the next screen, and the world goes on round every edge |
 | Fire | Puts down the material shown at the bottom left, or digs if it says PICK. Keep tapping to go up, or down |
 | The pick, at the bottom of a hole right through | Goes on to the under side. So does fire held and a push down, whatever is in hand |
-| Fire on the goat, with a material in hand | Calls it. It follows you, over the edges of the screen too, and the bottom line says GOAT. Again tells it to stay |
+| Fire on the goat, with a material in hand | Calls it. It follows you, over the edges of the screen too, and it says GOAT at the bottom left. Again tells it to stay |
 | Fire held, with left or right | Chooses the material, or the pick |
 | Fire held, with up or down | Lifts the cursor off the ground, to build in the air. It stays at that level until you bring it back to the ground or change screen |
 | SELECT, a tap | Turns the view a quarter, to see behind things |
@@ -70,18 +70,21 @@ You cannot build where it stands. Dig under it and it drops. It waits for you wh
 
 ![The under side](shots/under.png)
 
-The cursor is a blinking cube of what you are about to put down, or a blinking hole for the pick. The bottom line shows the material, the screen (A1 to H4, OVER or UNDER), the cursor's level and the corner you are looking from.
+The cursor is a blinking cube of what you are about to put down, or a blinking hole for the pick. Under the cubes, the left corner shows the material, and the right corner the screen (A1 to H4), the cursor's level and the corner you are looking from.
+
+**The strip.** Above the cubes is a side view of both worlds, cut along the row the cursor is on: the green side on top, and the gold desert hanging beneath it. The small figure is you. It stands on the green side and hangs head down from the desert. A gap through both is a hole you can go through. The strip goes dark for a moment while a new screen is drawn.
 
 ## What to look at
 
-1. **The goat.** Can you find it, on grass above all? Does it seem alive? Is it too quick or too slow? Try to shut it in, then call it, lead it over the pond and take it to the next screen. Is it plain when it is coming and when it is not?
-2. **The textures.** Can you tell the eight apart without reading the name?
-3. **Holes.** Dig a pit, then one right through. Do they read as holes?
-4. **Going through.** Do you know where you are when you come out? Is the desert enough of a sign?
-5. **The sheet.** Are the numbers any use, or do the side cuts do the whole job?
-6. **SELECT, tapped and held.** Is it easy to get the one you want?
-7. **The cursor.** Grass blinking on grass is still faint. It may need a frame round it.
-8. **The wait at an edge.** Nearly a second, drawn left to right. The next screen could be made ready while you stand still.
+1. **The strip.** Do you always know which world you are in? Is the figure easy to find? Is it high enough to show hills and holes?
+2. **The goat.** Can you find it, on grass above all? Does it seem alive? Is it too quick or too slow? Try to shut it in, then call it, lead it over the pond and take it to the next screen. Is it plain when it is coming and when it is not?
+3. **The textures.** Can you tell the eight apart without reading the name?
+4. **Holes.** Dig a pit, then one right through. Do they read as holes?
+5. **Going through.** Do you know where you are when you come out? Is the desert enough of a sign?
+6. **The sheet.** Are the numbers any use, or do the side cuts do the whole job?
+7. **SELECT, tapped and held.** Is it easy to get the one you want?
+8. **The cursor.** Grass blinking on grass is still faint. It may need a frame round it.
+9. **The wait at an edge.** Nearly a second, drawn left to right. The next screen could be made ready while you stand still.
 
 ![A stone tower, a hole right through by the pond, and a pit in front](shots/hole.png)
 
@@ -110,8 +113,9 @@ This also makes building quick. A cube covers six triangles, so when one changes
 | `src/rooms/map.inc` | The world map |
 | `src/ramcode.inc` | The line of sight and the shadows, which run inside the cartridge's RAM |
 | `src/cart_fixed.inc` | Putting a triangle in the picture, and the routine that draws the picture |
+| `src/rooms/strip.inc` | The side view of both worlds above the cubes |
 | `src/rooms/goat.inc` | What the goat does, how the grass grows, and the sounds |
 | `src/rooms/seed.inc` | Clears the world at the start and on RESET |
 | `tests/test_look.py` | Plays the cartridge beside the model. The goat goes where chance takes it, so the model checks that each step and meal is one it may make |
 
-It is built on the lab kit, copied into [`../kit/`](../kit/). The cartridge is 32K of ROM in the 3E format, and uses 19K of its RAM: 1K for the picture, 1K for the screen being shown, 16K for the world and 1K to remember which screens have been made.
+It is built on the lab kit, copied into [`../kit/`](../kit/). The cartridge is 32K of ROM in the 3E format, and uses 21K of its RAM: 1K for the picture, 2K for the strip above it, 1K for the screen being shown, 16K for the world and 1K to remember which screens have been made.

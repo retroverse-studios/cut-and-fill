@@ -10,10 +10,12 @@ V_TRI_TICKS     = 24            ; one triangle, with the goat in it
 V_FAR_TICKS     = 18            ; and in a strip where it is not
 V_LAST_TICKS    = 46            ; the last column, and the cursor put on the ground
 V_LAND_TICKS    = 21            ; and of one that is still as it was made: 19.0
-V_GOAT_TICKS    = 47            ; the goat's turn, or the grass's, which looks at three columns
+V_GOAT_TICKS    = 43            ; the goat's turn, or the grass's, which looks at three columns
 V_NEXT_TICKS    = 6             ; deciding what the cursor's cube does next
 V_ACT_TICKS     = 44            ; a cube put or taken: 38.8
-V_WIPE_TICKS    = 22            ; a quarter of the picture wiped: 20.4
+V_WIPE_TICKS    = 23            ; a quarter of the picture wiped: 21.5
+V_STRIP_TICKS   = 25            ; a column of one side of the strip: 22.7
+V_OS_TIM        = 29            ; the picture off after it: 19 lines less than the kit's
 V_COL_TICKS     = 14            ; one column opened out: 12.2
 V_ASK_TICKS     = 19            ; and one that must ask the side beneath: 16.7
 V_FLAT_TICKS    = 49            ; one unit of the sheet, its column opened out first: 47 at most
@@ -27,6 +29,9 @@ LAST_K          = 30
 ViewInit                        ; Seed has set the cursor's place and the rest
         lda #0
         sta COLUBK
+        lda #2                  ; this frame's length and colour
+        ldx #SL_FLAT
+        jsr Far
 ; ViewFlip: show the screen SX, SY from the corner TURN.
 ViewFlip
         lda #0
@@ -69,7 +74,7 @@ Redraw  lda #0
         sta CLR
         lda #$FF
         sta STRIP
-        lda #3
+        lda #$43                ; both halves of the text, and the strip's 16 pieces
         sta TD
         ldx #0                  ; the first strip's first triangle; or the map's first row
         lda VMODE
@@ -98,8 +103,11 @@ ScreenNo
         SUBROUTINE
 ViewWork
         cmp #0
+        beq .first
+        lda #V_OS_TIM
+        sta TIM64T
         bne .units
-        lda #2
+.first  lda #2
         ldx #SL_FLAT
         jsr Far
         lda LN
@@ -172,6 +180,9 @@ ViewWork
 .cubes  lda FS
         cmp #16
         bcs .drawn
+        lda TD                  ; the text and the strip come before the cubes
+        beq .tri
+        jmp .text
 .tri    lda FS                  ; only two strips can have the goat in them
         sec
         sbc GOST
@@ -246,18 +257,29 @@ ViewWork
 .out    rts
 .text   lda TD
         beq .out
+        and #3
+        bne ViewText
+        TIME_LEFT V_STRIP_TICKS
+        bcc .out
+        ldx #SL_STRIP
+        bne .far2
+ViewText
         TIME_LEFT TEXT_TICKS+4
         bcc .out
         lda #0
         ldx #SL_FLAT
-        jsr Far
-        jmp .idle
+.far2   jsr Far
+        jmp .units
 
 ; ViewFlat: the work of the sheet and the map. Comes back for more while
 ; there is time.
         SUBROUTINE
 ViewFlat
-        lda VMODE
+        lda TD                  ; the text first
+        and #3
+        beq .look
+        jmp ViewText
+.look   lda VMODE
         cmp #2
         bne .sheet
         jmp .map
@@ -305,7 +327,7 @@ ViewFlat
         bne .put
         lda BLINK
         and #$10
-        beq .text
+        beq .out
 .put    lda #0
         sta HM
         sta SHOWN
@@ -313,7 +335,7 @@ ViewFlat
 .off    tax
         lda BLINK
         and #$10
-        bne .text
+        bne .out
         stx SS
         lda CZ
         sta SK
@@ -323,14 +345,6 @@ ViewFlat
 .three  lda #3
         sta HN
 .again  jmp ViewFlat
-.text   lda TD
-        beq .out
-        TIME_LEFT TEXT_TICKS+4
-        bcc .out
-        lda #0
-        ldx #SL_FLAT
-        jsr Far
-        jmp ViewFlat
 .out    rts
 
 .map    ldx #V_MAP_TICKS        ; the world map
@@ -348,7 +362,7 @@ ViewFlat
         jsr Far
         lda TMP
         bne .again
-        beq .text
+        rts
 
 ; Cell: A = the cursor's column on the screen, 0 to 63.
 Cell    lda CY
@@ -486,6 +500,8 @@ ViewNext
         beq .fall
         bne .cursor
 .under  jsr Under
+        lda #$43                ; the strip shows that side too
+        sta TD
         lda #0
         sta ACT
         beq .cursor
@@ -591,12 +607,12 @@ DrawTri cpy #FIRST_K
         beq .same
         jsr SetStrip
 .same   sty g2
-        sty TMP                 ; its top row, as the kernel counts: 101 - 3k
+        sty TMP                 ; its top row, as the kernel counts: 94 - 3k
         tya
         asl
         adc TMP
         eor #$FF
-        adc #102
+        adc #95
         sta PY
         lda #SL_TILES           ; lit, unless Look finds a top in shadow
         sta TSL
@@ -936,7 +952,8 @@ Settle  lda LIFT
 .out    lda #0
         sta BLINK
         lda TD
-        ora #2
+        and #1
+        ora #$42
         sta TD
         rts
 

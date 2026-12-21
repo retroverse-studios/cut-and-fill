@@ -2,7 +2,7 @@
 
 A block-building game for the Atari 2600: a world of cubes you dig up and put down. It stands beside [Lot & Block](https://github.com/retroverse-studios/lot-and-block), the city builder. That one is a map seen from straight above. This one has height.
 
-**Status, 2026-12-21:** the look test plays, in its sixth build, with one goat in it that comes when called. The rules are in [`SPEC.md`](SPEC.md). What Michael has asked for and said is in the first two sections. Everything else here is a proposal.
+**Status, 2026-12-21:** the look test plays, in its seventh build, with a side view of both worlds above the cubes and one goat in it that comes when called. The rules are in [`SPEC.md`](SPEC.md). What Michael has asked for and said is in the first two sections. Everything else here is a proposal.
 
 ## What Michael asked for
 
@@ -28,12 +28,13 @@ A block-building game for the Atari 2600: a world of cubes you dig up and put do
 | Are there animals, or fire? | A goat. No fire |
 | It should feel like an open world you are building, with things to interact with, some sort of NPC | The goat is the first |
 | You could be a farmer of goats, and the goat's size could stand for the number in the herd. There has to be a reason to play | He said yes to it: [`SPEC.md`](SPEC.md) |
+| A flat side view above the cubes, to show which world you are in, and a menu when fire is held | The side view is built. The menu is next |
 | The goat cuts the grass, and we try to fill the world with goats | That is the goal now |
 | It must not be a clone of Minecraft, but the inspiration should be acknowledged | See It is not someone else's game, and [`PRIOR-ART.md`](PRIOR-ART.md) |
 
 ## A world with two sides
 
-Take the 64 screens as a sheet of paper and fold it in half. Rows 1 to 4 are the upper side and the other four lie face down beneath them, each screen under its partner. The line of text says which you are on: `E4 OVER` has `E4 UNDER` below it.
+Take the 64 screens as a sheet of paper and fold it in half. Rows 1 to 4 are the upper side and the other four lie face down beneath them, each screen under its partner. The strip above the cubes shows which you are on, and the map and the sheet say so in words: `E4 OVER` has `E4 UNDER` below it.
 
 - **The two sides share their lowest cube.** Dig it out and the hole goes right through, taking with it whatever stood over it on the other side. Tap the pick again, or push down, and you come out there. Any cube stops the hole up again.
 - **The edges join.** East meets west. Walk off the south or the north edge and you go over the rim to the other side.

@@ -3,7 +3,7 @@ tools/blocks.py.
 
     python3 tests/test_look.py [part...]      (from look-test/, after make)
 
-Parts: build, turn, walk, sheet, world, through, ink, goat1 to goat3, pen, bridge, follow, stay, grow, long1 to long3. `make test` runs them side by side. A screen's
+Parts: build, turn, walk, sheet, world, through, ink, goat1 to goat3, pen, bridge, follow, stay, grow, side, steady, long1 to long3. `make test` runs them side by side. A screen's
 picture must be the model's dot for dot, and every frame 262 lines.
 """
 import os, random, sys
@@ -38,7 +38,7 @@ class Cubes:
         self.world = {}                 # the columns of the screens that have been made
         self.made = set()
         self.steps = []; self.meals = 0; self.falls = 0; self.grown = []; self.comes = []; self.here = None; self.with_goat = goat
-        self.lab.frames(12)
+        while self.z("room") != 1: self.lab.frame()                 # the world has been cleared
         if not goat: self.lab.m.ram[self.lab.sym["GOS"] & 0x7F] = 63       # it waits, far away
         self.settle()
         self.was = self.goat(); self.lab.after = self.watch
@@ -49,7 +49,7 @@ class Cubes:
         """Wait until the screen is drawn. Returns the frames it took."""
         for n in range(300):
             self.lab.frame()
-            if self.z("room") == 1 and self.z("LN") == 64 and self.z("FS") >= (16, 96, 64)[self.z("VMODE")] and not self.z("HN") and not self.z("SN") and not self.z("ACT") and not self.z("TD"):
+            if self.z("room") == 1 and self.z("LN") == 64 and self.z("FS") >= (16, 96, 64)[self.z("VMODE")] and not self.z("HN") and not self.z("SN") and not self.z("ACT") and not self.z("TD") & (3 if self.z("VMODE") else 127):
                 if self.z("VMODE") != 2: self.make(self.z("SX"), self.z("SY"))
                 return n
         self.r.append((False, "a screen was not finished in 300 frames"))
@@ -160,11 +160,29 @@ class Cubes:
         for _ in range(60):
             if not self.z("SHOWN") and not self.z("HN") and not self.z("SN") and not self.z("GOR") and self.z("FS") >= (16, 96, 64)[self.z("VMODE")]: break
             self.lab.frame()
-        return {p for p in self.lab.picture() if p[1] < B.ROWS}
+        if self.z("VMODE"): return {p for p in self.lab.picture() if p[1] < B.ROWS}
+        while self.z("TD"): self.lab.frame()
+        text = lambda x, y: y >= 74 and (x < 32 or x >= 72) or 68 <= y < 74 and x < 16
+        return {(x, y - 7) for x, y in self.lab.picture() if 7 <= y < B.ROWS + 7 and not text(x, y)}
+
+    def strip(self):
+        """The side view above the cubes, and what it should be."""
+        cut = [self.at(i, self.z("CY")) for i in range(8)]; below = self.z("SY") >= 4
+        here = [self.cube(*q) for q in cut]; there = []
+        for (x, y), c in zip(cut, here):
+            d = list(self.cube(x, 63 - y))
+            if (x, 63 - y) not in self.world: d = [c[0]] + d[1:] if c[0] else [0] * 8      # nobody has been there
+            there.append(d)
+        got = tuple({(x, y - top) for x, y in self.lab.picture(bank=b) if y >= top} for b, top in ((19, 72), (20, 73)))
+        return got, B.strip(*((there, here) if below else (here, there)), self.z("CX"), below, self.z("CZ") + (not self.z("TOOL")))
 
     def same(self, what):
         g, w = self.got(), self.want()
         self.r.append((g == w, f"{what}: the picture is the model's, {len(w)} dots" + ("" if g == w else f"; {len(g ^ w)} DIFFER")))
+        if self.z("VMODE"): return
+        g, w = self.strip()
+        if g != w: self.r.append((False, f"{what}: the strip is not the model's: {len(g[0] ^ w[0])} dots of the upper side DIFFER, {len(g[1] ^ w[1])} of the under side"))
+        else: self.strips = getattr(self, "strips", 0) + 1
 
     def check(self, ok, what): self.r.append((bool(ok), what))
 
@@ -205,9 +223,14 @@ class Cubes:
         while self.z("CX") != i: self.lab.press("R" if self.z("CX") < i else "L")
         while self.z("CY") != j: self.lab.press("D" if self.z("CY") < j else "U")
 
-    def text(self): return self.lab.text(74, G)
+    def text(self):
+        """The line of text. Beside the cubes it is in two parts, with GOAT above the first."""
+        t = self.lab.text(74, G)
+        if self.z("VMODE"): return t
+        return " ".join(p for p in (t[:8].strip(), self.lab.text(68, G)[:4].strip(), t[18:]) if p)
 
     def done(self):
+        if getattr(self, "strips", 0): self.check(True, f"the strip was the model's {self.strips} times, both sides of it")
         self.lab.finish(self.r)
         return self.r
 
@@ -215,7 +238,7 @@ class Cubes:
 def build():
     c = Cubes()
     c.same("at the start")
-    c.check(c.text() == "GRASS       E4 OVER  3 N", f"the line of text: {c.text()!r}")
+    c.check(c.text() == "GRASS E4 3 N", f"the line of text: {c.text()!r}")
     c.go(2, 5); c.tool(B.BRICK)
     col = c.cube(*c.at(2, 5))
     top = max(z for z in range(8) if col[z])
@@ -343,12 +366,12 @@ def through():
 def ink():
     """The one colour of the picture."""
     c = Cubes()
-    c.check(c.z("INK") == 0xCC, f"the upper side is green: ${c.z('INK'):02X}")
+    c.check(c.z("INK") & 0xFE == 0xCC, f"the upper side is green: ${c.z('INK'):02X}")
     c.look(); c.look()
     for _ in range(2): c.lab.press("D")
     c.lab.press(fire=True); c.lab.frames(3); c.settle()
-    c.check(c.z("INK") == 0x2C and c.z("SY") == 5, f"the under side is gold: ${c.z('INK'):02X}"); c.same("the under side")
-    c.lab.bw = True; c.lab.frames(3); c.check(c.z("INK") == 0x0E, "TV type at black and white: white"); c.same("and the same picture")
+    c.check(c.z("INK") & 0xFE == 0x2C and c.z("SY") == 5, f"the under side is gold: ${c.z('INK'):02X}"); c.same("the under side")
+    c.lab.bw = True; c.lab.frames(3); c.check(c.z("INK") & 0xFE == 0x0E, "TV type at black and white: white"); c.same("and the same picture")
     c.go(5, 5); c.tool(B.STONE)
     for _ in range(3): c.change(B.STONE)
     c.same("a tower and its shadow")
@@ -441,7 +464,7 @@ def far(c):
 def follow():
     """Called, it comes; it crosses the edges with you, in all four ways; told to stay, it stays."""
     c = Cubes(goat=True)
-    c.check(call(c), "touched, it follows"); c.lab.frames(4); c.check(c.text()[7:11] == "GOAT", f"and the line of text says so: {c.text()!r}")
+    c.check(call(c), "touched, it follows"); c.lab.frames(4); c.check(c.text().startswith("GRASS GOAT E4 "), f"and the line of text says so: {c.text()!r}")
     came = 0
     for turn, d in enumerate("RURDLDRU"):
         i = {"R": 7, "L": 0}.get(d); j = {"D": 7, "U": 0}.get(d)
@@ -515,7 +538,7 @@ def stay():
     c.check(far(c) <= 1, "it is beside you"); n = len(c.comes)
     c.lab.frame("L"); c.lab.frame()
     while c.z("LN") < 64: c.lab.frame()
-    c.check(c.z("GOM") & 7 == 7, "it tries to come"); c.lab.frames(60)
+    c.check(c.z("GOM") & 7 == 7, "it tries to come"); c.settle(); c.lab.frames(60)
     c.check(c.z("SX") == 4 and c.z("GOK") == 128 and c.goat()[0][0] // 8 == 5 and len(c.comes) == n, f"no room: it is still at {c.goat()[0]}")
     c.same("without it")
     return c.done()
@@ -557,6 +580,38 @@ def bridge():
     return c.done()
 
 
+def side():
+    """The strip: from every corner, on both sides, over a pit, a hole, a wall and a tree, and dark while a screen is drawn."""
+    c = Cubes(); c.tool(B.STONE)
+    c.go(2, 6)
+    for _ in range(5): c.settle(); c.change(B.STONE)
+    c.same("a tower, with the figure at its top"); c.check(c.z("CZ") == 7, "level 7")
+    c.tool(0); c.go(4, 6)
+    for _ in range(8):
+        c.settle()
+        if B.height(c.cube(*c.at(4, 6))): c.change(0)
+    c.go(6, 6); c.settle(); c.same("a hole right through"); g, w = c.strip()
+    c.check(not any(48 <= x < 60 and y > 4 for x, y in g[0]) and not any(48 <= x < 60 for x, y in g[1]), "it is a gap in both sides")
+    for t in range(4):
+        for j in (0, 3, 7): c.go(3, j); c.settle(); c.same(f"corner {'NESW'[c.z('TURN')]}, row {j}")
+        c.lab.press(select=True); c.lab.frames(3); c.settle()
+    c.go(4, 6); c.settle(); c.tap(); c.lab.frames(3); c.settle()
+    c.check(c.z("SY") >= 4, "through it"); c.same("underneath, the figure hangs")
+    g, w = c.strip(); c.check(g == w and c.z("SY") >= 4, "on the lower half")
+    for d in "RDL": c.go({"R": 7, "L": 0}.get(d, 3), 7 if d == "D" else c.z("CY")); c.lab.press(d); c.lab.frames(2); dark = c.z("INK") & 1; c.settle(); c.same("the next screen"); c.check(dark, "the strip is dark while it is drawn")
+    return c.done()
+
+
+def steady():
+    """The left difficulty switch at A: the steady picture keeps time in every view."""
+    c = Cubes(goat=True); g = c.lab.m.set_inputs
+    c.lab.m.set_inputs = lambda **k: g(**{**k, "left_a": True})
+    c.lab.frames(60); c.go(3, 3); c.settle(); c.same("the cubes"); c.lab.press("R"); c.settle()
+    c.go(7, 3); c.lab.press("R"); c.lab.frames(3); c.settle(); c.same("the next screen")
+    c.look(); c.same("the sheet"); c.look(); c.look(); c.same("the cubes again")
+    return c.done()
+
+
 def long1(): return long(2600)
 def long2(): return long(1977)
 
@@ -585,7 +640,7 @@ def long(seed, goat=False):
 
 
 if __name__ == "__main__":
-    parts = sys.argv[1:] or ["build", "turn", "walk", "sheet", "world", "through", "ink", "goat1", "goat2", "goat3", "pen", "bridge", "follow", "stay", "grow", "long1", "long2", "long3"]
+    parts = sys.argv[1:] or ["build", "turn", "walk", "sheet", "world", "through", "ink", "goat1", "goat2", "goat3", "pen", "bridge", "follow", "stay", "grow", "side", "steady", "long1", "long2", "long3"]
     r = []
     for p in parts: r += [(ok, f"{p}: {t}") for ok, t in globals()[p]()]
     report(r)

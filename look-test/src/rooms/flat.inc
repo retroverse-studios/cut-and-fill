@@ -198,8 +198,23 @@ FlatLit
 ; FlatFrame: once a frame. The console's switches. The left difficulty switch: B a solid picture that flickers, A
 ; a steady one with a dark line under each row. The steady one needs both players in the even place, and on
 ; odd frames the kit has put them 8 dots right of it.
+TopTim  .byte 55, 76
         SUBROUTINE
 FlatFrame
+        ldy #0                  ; is the strip on? Not for the sheet or the map, nor while a new screen
+        lda VMODE               ; is being drawn: its lines are time to draw in
+        bne .long
+        lda LN
+        cmp #64
+        bcc .long
+        lda FS
+        cmp #16
+        bcs .top
+.long   iny
+.top    ldx TopTim,y            ; the picture off before it is that much longer, so that both end on the same line
+        sta WSYNC
+        stx TIM64T
+        sty TMP
         ldx #INK_BW             ; the colour: TV type, and which side of the world this is
         lda SWCHB
         and #$08
@@ -210,6 +225,9 @@ FlatFrame
         bcc .ink
         ldx #INK_UNDER
 .ink    stx INK
+        txa                     ; bit 0, which the TV chip leaves out, says so to the kernel: 1 for no strip
+        ora TMP
+        sta INK
         lda SWCHB
         and #$40
         beq .tick
@@ -281,14 +299,28 @@ FlatText
         lda GOM
         and #$20
         beq .draw
+        lda VMODE
+        cmp #2
+        beq .draw
         ldx #3
 .goat   lda GoatName,x
-        sta TB0+7,x
+        sta TB0+8,x
         dex
         bpl .goat
 .draw   lda #12
+        ldx VMODE
         bne .zp
-.where  lda #0
+        lda #8                  ; beside the cubes: the name, and GOAT above it
+        jsr .zp
+        lda #TEXT_ROW-6
+        sta trow
+        lda #0
+        sta tcol
+        ldy #TB0+8
+        lda #4
+        bne .at
+.where  asl
+        and #$FC
         sta TD
         ldx #11                 ; "E4 OVER  3 N", or UNDER
         lda #32
@@ -324,11 +356,23 @@ FlatText
         ldx TURN
         lda Compass,x
         sta TB0+11
+        lda VMODE
+        bne .map
+        lda TB0+9               ; beside the cubes there is room for "E4 3 N"
+        sta TB0+3
+        lda #32
+        sta TB0+4
+        lda TB0+11
+        sta TB0+5
+        lda #18
+        sta tcol
+        lda #6
+        bne .zp
 .map    lda #12
         sta tcol
-.zp     sta tlen
-        lda #TB0
-        sta tptr
+.zp     ldy #TB0
+.at     sta tlen
+        sty tptr
         lda #0
         sta tptr+1
         jmp DrawStr

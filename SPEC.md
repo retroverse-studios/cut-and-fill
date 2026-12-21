@@ -88,19 +88,20 @@ This is Michael's list of 2026-12-21 worked into rules. He agreed to the main on
 - **The map shows where you have been and which screens have a goat.**
 - **A settled goat opens the way to its screen.** From the map you can go only to screens with a goat. The rest you walk to. This takes the place of a key or a portal, and gives each goat a use. At present the map takes you anywhere, for testing.
 
-## The strip above the picture (proposed)
+## The strip above the picture
 
-![Today's screen on the left, with the strip on the right, on both sides of the world](look-test/shots/mock-profile.png)
+![Under the world: the strip shows green land on top, gold desert hanging beneath it, and a figure hanging head down](look-test/shots/under.png)
 
-This is a mock-up. The land is the game's own; the strip is not on the cartridge yet. Michael asked for a side view above the cubes, so that you can tell which world you are in while the cubes stay the right way up.
+Michael asked for a side view above the cubes, so that you can tell which world you are in while the cubes stay the right way up.
 
-- **It is a side cut through both worlds**, along the row the cursor is on. The upper side is always on top, in green, and the desert always hangs beneath it, in gold.
-- **A small figure shows where you are.** On the upper side it stands. Underneath it hangs head down.
-- A hole right through is a gap in both. A ditch, a hill or a wall shows too.
-- **Fire held turns the strip into the menu**, with each material and how many you have. Also Michael's idea.
-- The line of text stays, since it costs only ten TV lines. The strip says which side you are on, so the words OVER and UNDER can go, and the count goes there.
-
-It fits in the height of a TV picture. Its cost is time: about 30 more TV lines to draw is about a quarter less time to think in, so a new screen would open more slowly. The way round it to try first is to leave the strip black until the new screen is drawn.
+| Rule | |
+| --- | --- |
+| It is a side cut through both worlds, along the row the cursor is on, as seen from the corner you look from. The upper side is on top, in green, and the desert hangs beneath it, in gold | Built |
+| A small figure shows where you are and at what level. On the upper side it stands. Underneath it hangs head down | Built |
+| Land is solid above and a chequer below. Water is a row of waves, and a tree is narrower than its column. A hole right through is a gap in both | Built |
+| The line of text is in the two corners beside the cubes. The words OVER and UNDER are gone from it, as the strip says it. The sheet and the map have them still | Built |
+| The strip is dark while a new screen is being drawn. Its lines are time to draw in | Built |
+| Fire held turns the strip into the menu, with each material and how many you have. Also Michael's idea | Proposed |
 
 ## The herd (proposed)
 
@@ -137,10 +138,12 @@ A screen that has grass, water and a safe place can keep a goat for good. When t
 
 1. A goat that wanders, eats and climbs. **Done 2026-12-21.**
 2. It comes when called, over the edges too, and grass grows back. **Done 2026-12-21.**
-3. The herd's number and its three sizes. A goat can be left to live on a screen, and the map shows it. This is the first time there is a goal.
-4. Seasons on two sides, and going through together.
-5. The hunter.
-6. A title, levels and an end.
+3. The side view of both worlds above the picture. **Done 2026-12-21.**
+4. Stock counts, and the menu on fire held.
+5. The herd's number and its three sizes. A goat can be left to live on a screen, and the map shows it. This is the first time there is a goal.
+6. Seasons on two sides, and going through together.
+7. The hunter.
+8. A title, levels and an end.
 
 After each step, play it and decide again. If leading a goat about is no fun, the later steps will not save it.
 
@@ -149,9 +152,11 @@ After each step, play it and decide again. If leading a goat about is no fun, th
 | | |
 | --- | --- |
 | The console's own memory | None free, and the stack uses the last byte it can. The goat has 13 bytes of its own |
-| Cartridge RAM | 19K of 32K is used. What the herd and the year need goes here |
-| Cartridge ROM | 32K, with four of the sixteen slices empty |
-| Time | One goat costs a new screen about 8 frames. Its longest turn, or the grass's, takes 41 ticks of the timer of the 47 set aside. A second creature on the screen has not been tried |
+| Cartridge RAM | 21K of 32K is used. What the herd and the year need goes here |
+| Cartridge ROM | 32K, with two of the sixteen slices empty |
+| The kit's fixed slice, and the view's | None, and 1 byte. Something must move out before more goes in |
+| TV lines | The picture is lines 57 to 234 of 262, with the strip. There is no room for more |
+| Time | A new screen takes 54 frames, nearly a second. One goat costs about 8 of them. Its longest turn, or the grass's, takes 41 ticks of the timer of the 43 set aside. A second creature on the screen has not been tried |
 
 ## Questions
 

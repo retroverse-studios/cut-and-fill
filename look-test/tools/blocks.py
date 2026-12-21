@@ -250,6 +250,28 @@ def plan_cell(c):
     return rows
 
 
+MAN = [(1,), (0, 1, 2), (0, 2)]         # the figure on the strip: head, arms, legs
+
+
+def strip(over, under, c, below, z):
+    """The side view above the picture: 8 columns of the upper side, the 8 beneath them, and the
+    figure on column c, standing at level z, on the under side if below. Two sets of dots: the
+    upper side, rows 0 to 7 for levels 7 to 0, and the under side, rows 0 to 6 for levels 1 to 7."""
+    a, b = set(), set()
+    for i in range(N):
+        for lev in range(NZ):
+            for m, row, out, side in ((over[i][lev], 7 - lev, a, 0), (under[i][lev], lev - 1, b, 1)):
+                if m == AIR or row < 0: continue
+                for x in range(12):
+                    lit = x % 3 == 0 if m == WATER else 3 <= x < 9 if m in (WOOD, LEAF) else not side or (x + lev) % 2 == 0
+                    if lit: out.add((i * 12 + x, row))
+    z = min(z, 5)
+    for r, xs in enumerate(MAN):
+        row = z + 1 - r if below else 5 - z + r
+        if row >= 0: (b if below else a).symmetric_difference_update((c * 12 + 5 + x, row) for x in xs)
+    return a, b
+
+
 def sheet(col, cx, cy):
     out = set()
     for i in range(N):
@@ -400,6 +422,9 @@ def tables(folder):
     with open(os.path.join(folder, "kinds.inc"), "w") as f:
         f.write("; made by tools/blocks.py. The kinds of column: 8 cubes, lowest first, two to a byte, lower one low.\n")
         table(f, "KindTab", [k[z] | k[z + 1] << 4 for k in KINDS for z in range(0, 8, 2)])
+    with open(os.path.join(folder, "kinds2.inc"), "w") as f:
+        f.write("; made by tools/blocks.py. The kinds of column again, for the strip's slice.\n")
+        table(f, "StripKind", [k[z] | k[z + 1] << 4 for k in KINDS for z in range(0, 8, 2)])
 
 
 if __name__ == "__main__":

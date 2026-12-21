@@ -44,7 +44,7 @@ if os.environ.get("SCENE") in ("hole", "under"):   # a tower, a pit two deep, an
         for _ in range(n): clear(i, j); c.settle(); c.change(0)
     if os.environ["SCENE"] == "under":
         c.lab.press(fire=True); c.lab.frames(3); c.settle(); c.go(7, 7)
-    else: c.go(0, 7)
+    else: c.go(1, 6)                # the strip shows the cursor's row: this one has a hole in it
     c.lab.frames(40)
     print(" ".join(f"--tap {n}@{a}-{b}" for n, a, b in log)); sys.exit()
 flat = {(i, j): max(z for z in range(8) if c.cube(*c.at(i, j))[z]) for i in range(8) for j in range(8)}

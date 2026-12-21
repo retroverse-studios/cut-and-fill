@@ -15,6 +15,7 @@ SL_MAP          = 6             ; the world map
 SL_INPUT        = 7             ; the controls
 SL_GOAT         = 8             ; what the goat does
 SL_GOATS        = 9             ; its pictures: all its dots, then the edge round it, then the goat
+SL_STRIP        = 12            ; the side view above the picture
 
 KIT_NO_MULTIPLY     = 1         ; parts of the kit this cartridge does not use
 KIT_NO_CELLS        = 1
@@ -29,6 +30,7 @@ ROOM_VIEW       = 1
 RAM_WORK        = 1             ; the screen shown, opened out for drawing
 RAM_WORLD       = 2             ; the world, 2 to 17: 4 screens a bank
 RAM_KEPT        = 18            ; which screens have been made
+RAM_CUT         = 19            ; the strip above the picture: the upper side, and in the next bank the under side
 SOL             = $F100         ; in RAM_WORK: a byte a column, a bit a cube, 16 columns to a row
 TYP             = $F200         ; and a byte a cube: its material
 WOFFS           = $400          ; add to write
@@ -51,6 +53,7 @@ PLAN_ROW        = 4             ; where the plan and the map start in the pictur
 ; used by the routines in the fixed slice
 lp      ds 2                    ; four bytes in cartridge RAM, or one of the land
 CT      ds 8                    ; a column: a material a cube, lowest first
+HM2     = CT + 9                ; the strip's: which side it is drawing. This is tpL+1, set again for each strip of cubes
 PK      = CT + 4                ; a column packed, two cubes a byte: LoadCol unpacks it upwards in place
 tpL     ds 2                    ; the faces' pictures, for this strip's place in a byte
 tpR     ds 2
@@ -162,8 +165,15 @@ ZPEND   = VIEWZP_END
         rorg $F000
         include "goat2.inc"
 
-        org 12 * $800
+        org SL_STRIP * $800
         rorg $F000
-        ds (SLICES - 13) * $800, $FF
+        include "rooms/strip.inc"
+        include "kinds2.inc"
+        ECHO "slice 12, the strip:", [$F800 - *]d, "bytes free"
 
+        org 13 * $800
+        rorg $F000
+        ds (SLICES - 14) * $800, $FF
+
+        SUBROUTINE
         include "kit_fixed.inc"

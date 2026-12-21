@@ -183,3 +183,24 @@ From Michael's goats the model worked out a whole game, in `BRIEF.md`: a herd th
 3. The same strip as wide as the picture, green over gold, with a figure that stands on top or hangs beneath. This one reads. It is in `SPEC.md` as a proposal.
 
 **Open.** Whether to build it.
+
+## 2026-12-21, session 1 continued: the strip is built
+
+**Said.** Michael, of the mock-up: better than he imagined, since you see the profile of both worlds. Build it.
+
+**Came back.** A seventh build with the strip in it: green land on top, gold desert beneath, and a small figure that stands or hangs. The words OVER and UNDER are gone from the cubes' view.
+
+**How it got there.**
+
+- The strip was going to cost 30 TV lines. The text moved into the two black corners beside the cubes, and so the strip cost 18.
+- The strip is two more small pictures, and the routine that draws the cubes draws them too, one after the other. So it works with the solid and the steady picture, and in black and white, with no routine of its own.
+- With less time between pictures, a new screen took 72 frames to draw in place of 47. So the strip is dark while a screen is drawn, and its lines are used to work in. Now it takes 54.
+
+**Mistakes, found by the tests.**
+
+- The strip borrowed a byte the cubes need to be 0. Some textures were a row out after it.
+- Its pieces took longer than the time set aside, and frames ran over. Looking the dots up by material made them quick enough.
+- Going from the cubes to the sheet changed the length of the picture in the middle of a frame.
+- With the goat following, the world map's title would have read THE WORGOAT. That was there before.
+
+**Open.** Is the strip high enough? Each level is one row of dots, and most of the land is three or four high.

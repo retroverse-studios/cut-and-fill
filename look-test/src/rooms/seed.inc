@@ -6,19 +6,24 @@ SeedInit
         lda #0
         sta CT                  ; units done
         sta CT+1                ; bytes of code copied
+        ldx #COPYCODE_N-1       ; the routine that copies it has to run outside the window: in zero
+.c      lda CopyTo,x            ; page, where the view's variables will be
+        sta SX,x
+        dex
+        bpl .c
         rts
 
 SeedWork
         TIME_LEFT 44
         bcc .out
         ldy CT
-        cpy #5
+        cpy #SEED_PAGES
         bcs .go
         inc CT
         ldx SeedBank,y          ; 256 bytes a unit
         lda SeedPage,y
         jmp ClrPage
-.go     cpy #10                 ; then the code that runs there
+.go     cpy #SEED_PAGES+5       ; then the code that runs there
         bcs .done
         inc CT
         jmp CopyCode
@@ -59,6 +64,31 @@ SeedWork
 .out    rts
 
 SeedBank .byte RAM_KEPT, RAM_WORK, RAM_WORK, RAM_WORK, RAM_WORK
+        .byte RAM_CUT, RAM_CUT, RAM_CUT, RAM_CUT, RAM_CUT+1, RAM_CUT+1, RAM_CUT+1, RAM_CUT+1
 SeedPage .byte $F4, $F4, $F5, $F6, $F7
+        .byte $F4, $F5, $F6, $F7, $F4, $F5, $F6, $F7
+SEED_PAGES = * - SeedPage
+
+; CopyCode: 47 bytes of the code that runs in the work bank, from CT+1 on,
+; out of slice 0 and into it. Called with slice 0 in the window.
+CopyTo
+        rorg SX
+CopyCode
+        ldy CT+1
+        lda #47
+        sta TMP
+.l      lda RamCode,y
+        ldx #RAM_WORK
+        stx $3E
+        sta $F000+WOFFS,y
+        ldx #SL_MENU
+        stx $3F
+        iny
+        dec TMP
+        bne .l
+        sty CT+1
+        rts
+COPYCODE_N = * - SX
+        rorg CopyTo + COPYCODE_N
 
         include "ramcode.inc"
