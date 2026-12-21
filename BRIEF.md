@@ -97,6 +97,23 @@ A creature could be one more kind of cube. It would then be drawn, kept in the w
 
 First test proposed: one animal that walks about a screen, climbs one step and not two. It would show whether a moving cube reads as something alive.
 
+### A reason to play: the goatherd
+
+Michael asked whether you could be a farmer of goats, with the size of the goat standing for the number in your herd. This is that idea worked out. It is a proposal; nothing is built.
+
+**You have a herd, and it must eat.** The herd is one goat on the screen. It grows bigger as the herd does, and shrinks if you lose some. The goat wanders by itself.
+
+- Goats eat grass, and grass eaten becomes dirt. It grows back slowly. So you cannot stay where you are, and the open world has a purpose: the next pasture.
+- A goat climbs one step but not two. That makes every block matter: two high is a fence, one high is a stair, a row across water is a bridge.
+- **The two sides have opposite seasons.** When it is winter on top the grass stops growing, and it is summer underneath. Find or dig a way through and take the herd down. In spring, bring it back.
+- Something hunts at night. A pen with a wall two high keeps it out, unless you left a gap.
+
+The score is the size of the herd after some number of years, or you go on for as long as you like. It is building with a purpose, as in Save Mary and The Sentinel, and it owes little to Minecraft: no crafting, no mining for ore, no monsters to fight.
+
+What it needs, in order: a goat that walks and climbs; grass that is eaten and grows; the herd's size; seasons; a hunter.
+
+Open: whether seasons on two sides are plain enough to a new player, and whether the goat follows you, or has to be led by leaving it only one way to go.
+
 ## Known limits
 
 - **One colour.** Materials are told apart by texture alone.

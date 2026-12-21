@@ -12,6 +12,22 @@ Cut & Fill stands on other people's games. This file names them and says what it
 | **Congo Bongo** | Sega, 1983, and its 2600 version | The same |
 | **Lot & Block** | This studio | A world of screens crossed at the edges, a cursor, and choosing the tool with fire held |
 
+## Builders before this one
+
+Looked up on 2026-12-21, when the question was what gives a building game its reason to play. Not played for this project.
+
+| Game | Who and when | What the building is for |
+| --- | --- | --- |
+| [**Save Mary**](https://en.wikipedia.org/wiki/Save_Mary) | Tod Frye, for the Atari 2600; begun in 1989, sold by Atari in 2023 | You stack blocks with a crane so that Mary can climb out of a valley as the water rises |
+| [**Utopia**](https://en.wikipedia.org/wiki/Utopia_(1981_video_game)) | Don Daglow, Intellivision, 1981 or 1982 by different sources | You look after the people of an island, while rain, storms and pirates come and go |
+| [**Ant Attack**](https://en.wikipedia.org/wiki/Ant_Attack) | Sandy White, ZX Spectrum, 1983 | A walled city of stacked blocks seen at a slant. You do not build it; you climb it to get away from the ants |
+| [**The Sentinel**](https://en.wikipedia.org/wiki/The_Sentinel_(video_game)) | Geoff Crammond, BBC Micro and others, 1986 | You stack boulders to stand high enough to look down on your enemy |
+| [**Boulder Dash Construction Kit**](https://giantbomb.com/boulder-dash-construction-kit/3030-3813/) | C64 and others, 1986 | You build places for other people to play |
+| [**Populous**](https://en.wikipedia.org/wiki/Populous_(video_game)) | Bullfrog, Amiga, 1989 | You raise and lower the land, and small people get about on it by themselves |
+| [**Infiniminer**](https://en.wikipedia.org/wiki/Infiniminer) | Zach Barth, 2009 | Teams dig for ore in a world of blocks. Minecraft took its look and its digging from here |
+
+Herding is an old kind of game too: [**It's a Wooluf**](https://blog.spectrumcomputing.co.uk/reviews/2560) (Crystal Computing, ZX Spectrum, 1984) is one of several with sheep, a pen, a river and wolves.
+
 ## Others who have been here
 
 - [**AtariCraft**](https://watermelon9.itch.io/minecraft-atari-2600-editon) by Watermelon9 (2024) is a 4K game for the 2600 after Minecraft, made with VCS Game Maker.

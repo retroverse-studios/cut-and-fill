@@ -85,3 +85,13 @@ On flat or round, the model proposed a world with two sides instead of a globe; 
 **Asked.** Michael is exploring: it should feel like "an open world you are building", but it needs things to interact with, "some sort of NPC concept". He also asked whether the work is being committed often, with a journal, and pushed to GitHub.
 
 **Came back.** Three ideas, written up in `BRIEF.md` under Someone to meet: settlers who want things built, people on the under side, and animals with one habit each. Nothing was built. The work is committed at each step on this Mac; it is not on GitHub yet.
+
+## 2026-12-21, session 1 continued: a reason to play
+
+**Asked.** Michael: "you could be a farmer of goats or something, the size could represent the number in your herd". He has never played Minecraft and is not sure what the attraction is, "but there needs to be a reason to play the game". He does not want a clone, and does want to acknowledge the inspiration. Were there other builder games on the Atari or other old computers?
+
+**Came back.** A look at older builders, now credited in `PRIOR-ART.md`. In the ones that lasted, building is a way to do something else: get out of the water, look down on an enemy, keep an island fed. The nearest is on this same machine: Save Mary.
+
+From Michael's goats the model worked out a whole game, in `BRIEF.md`: a herd that eats its pasture bare, climbs one step and not two, and winters on the other side of the world.
+
+**Open.** Is that the game?
