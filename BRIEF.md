@@ -45,7 +45,7 @@ Yes, at 64 screens. The three steps turned out to be one. The cartridge opens ou
 | Memory for the world | 16K, half a byte a cube |
 | Cartridge | 3E: 32K of ROM, about 24K of it used, and 19K of its RAM |
 | Opening a new screen | about 48 frames, four fifths of a second |
-| Opening the sheet, and the map | two thirds of a second, and about a second and a half |
+| Opening the sheet, and the map | two thirds of a second, and about two seconds |
 | Changing one cube | a frame or two |
 
 A cartridge of this kind can hold 32K of RAM, so the world could grow to about 110 screens. Past that, only the changes could be kept.
