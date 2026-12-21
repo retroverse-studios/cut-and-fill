@@ -204,3 +204,16 @@ From Michael's goats the model worked out a whole game, in `BRIEF.md`: a herd th
 - With the goat following, the world map's title would have read THE WORGOAT. That was there before.
 
 **Open.** Is the strip high enough? Each level is one row of dots, and most of the land is three or four high.
+
+## 2026-12-21, session 1 continued: what each material is for
+
+**Said.** Michael asked what the eight materials are for. In the program, only grass, dirt and water did anything; the other five were for looks. He agreed to a job for each, with hay in place of brick. Then he worked on having one clear picture of the whole game in his head. Is what you dig your stock, and do you build from it? Does that make things run out? Is wood always wood, a bridge in a hole and a fence on the ground? If a goat grows to the size of a cube, does another small one turn up somewhere? How do we explain in a manual that they breed? Perhaps the small goat is really a small herd. He still has a little trouble telling the blocks apart, but wants to go on and adjust the look later.
+
+**Came back.** Yes to his picture, with a page in `SPEC.md` called "The big picture", written the way a manual might say it. Dig one, have one. Wood has one rule: a goat never steps up on to it. The goat is the herd, never bigger than a cube, and when it is full grown it divides: half stay and half go on with you. The numbers are proposals.
+
+**Found while writing it down.**
+
+- The world has 64 wood in all, in 42 trees. That is one a screen, too few for fences.
+- A fence round a patch of grass stops the grass spreading, as grass spreads one column and the fence is in it. The main rule of the game would not have worked with a real fence. It has to spread two columns.
+
+**Open.** Whether grass and water should be the two things you cannot carry. How a herd of 8 plays; the number is a guess.
