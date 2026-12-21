@@ -10,7 +10,7 @@ V_TRI_TICKS     = 24            ; one triangle, with the goat in it
 V_FAR_TICKS     = 18            ; and in a strip where it is not
 V_LAST_TICKS    = 46            ; the last column, and the cursor put on the ground
 V_LAND_TICKS    = 21            ; and of one that is still as it was made: 19.0
-V_GOAT_TICKS    = 28            ; the goat's turn
+V_GOAT_TICKS    = 47            ; the goat's turn, or the grass's, which looks at three columns
 V_NEXT_TICKS    = 6             ; deciding what the cursor's cube does next
 V_ACT_TICKS     = 44            ; a cube put or taken: 38.8
 V_WIPE_TICKS    = 22            ; a quarter of the picture wiped: 20.4
@@ -228,22 +228,21 @@ ViewWork
         cmp #64
         bcs .rest
 .again  jmp .units
-.rest   lda SHOWN               ; the goat's turn, when nothing else is going on
+.rest   lda SHOWN               ; the goat's turn and the grass's, when nothing else is going on
         ora GOR
-        ora GOT
         ora SN
         ora ACT
         bne .text
-        bit GOK
-        bmi .text
         TIME_LEFT V_GOAT_TICKS
-        bcc .out
+        bcc .text
         lda #1
-        jsr Goat
+.turn   jsr Goat                ; A: what it wants to do next with column LN, or nothing
+        tax
+        beq .text
+        pha
         jsr LoadCol
-        lda #2
-        jsr Goat
-        jmp .units
+        pla
+        bne .turn
 .out    rts
 .text   lda TD
         beq .out
@@ -965,7 +964,9 @@ ViewBuild
         lda #3
         jsr Goat
         tax
-        bne .no2                ; the goat is in the way
+        beq .free
+        jmp Goat                ; the goat is there: it says what it thinks of that
+.free
         jsr CtCursor
         ldx CZ
         ldy CT,x                ; what is there

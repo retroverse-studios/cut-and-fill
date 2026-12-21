@@ -2,7 +2,7 @@
 
 A block-building game for the Atari 2600: a world of cubes you dig up and put down. It stands beside [Lot & Block](https://github.com/retroverse-studios/lot-and-block), the city builder. That one is a map seen from straight above. This one has height.
 
-**Status, 2026-12-21:** the look test plays, in its fifth build, with one goat in it. The rules are in [`SPEC.md`](SPEC.md). What Michael has asked for and said is in the first two sections. Everything else here is a proposal.
+**Status, 2026-12-21:** the look test plays, in its sixth build, with one goat in it that comes when called. The rules are in [`SPEC.md`](SPEC.md). What Michael has asked for and said is in the first two sections. Everything else here is a proposal.
 
 ## What Michael asked for
 
@@ -28,6 +28,7 @@ A block-building game for the Atari 2600: a world of cubes you dig up and put do
 | Are there animals, or fire? | A goat. No fire |
 | It should feel like an open world you are building, with things to interact with, some sort of NPC | The goat is the first |
 | You could be a farmer of goats, and the goat's size could stand for the number in the herd. There has to be a reason to play | He said yes to it: [`SPEC.md`](SPEC.md) |
+| The goat cuts the grass, and we try to fill the world with goats | That is the goal now |
 | It must not be a clone of Minecraft, but the inspiration should be acknowledged | See It is not someone else's game, and [`PRIOR-ART.md`](PRIOR-ART.md) |
 
 ## A world with two sides
@@ -126,9 +127,9 @@ Michael asked whether you could be a farmer of goats, with the size of the goat 
 
 The score is the size of the herd after some number of years, or you go on for as long as you like. It is building with a purpose, as in Save Mary and The Sentinel, and it owes little to Minecraft: no crafting, no mining for ore, no monsters to fight.
 
-What it needs, in order: a goat that walks, climbs and eats (done); grass that grows back and a goat that comes with you; the herd's size; seasons; a hunter.
+What it needs, in order: a goat that walks, climbs and eats (done); grass that grows back and a goat that comes with you (done); the herd's size, and goats left to live on a screen; seasons; a hunter.
 
-Open: whether seasons on two sides are plain enough to a new player, and whether the goat follows you, or has to be led by leaving it only one way to go.
+Open: whether seasons on two sides are plain enough to a new player. The goat follows you when called; whether that is better than having to lead it with walls and grass is for playing to settle.
 
 ## Known limits
 

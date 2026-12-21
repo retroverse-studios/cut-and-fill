@@ -181,12 +181,19 @@ ViewInput
         lda #0
         sta BLINK
         rts
-.walk   lda CX,y
+.walk   sty g2
+        jsr GoatNear            ; carry: the goat comes too
+        php
+        ldy g2
+        lda CX,y
         eor #7
         sta CX,y
         lda #0
         sta LIFT
-        jmp .flip
+        plp
+        bcc .alone
+        jsr GoatGoes
+.alone  jmp .flip
 
 ;             turn 0  1  2  3
 StepX   .byte      1, 0,-1, 0           ; +x
@@ -198,3 +205,87 @@ StepY   .byte      0,-1, 0, 1
         .byte      1, 0,-1, 0
         .byte     -1, 0, 1, 0
 
+; GoatNear: does it come over the edge with you? Carry set if it follows you, stands
+; beside you or where you are, and your ground is no more than a level from its own.
+        SUBROUTINE
+GoatNear
+        bit GOK
+        bmi .no
+        lda GOM
+        and #$20
+        beq .no
+        lda LIFT
+        bne .no
+        lda GOP
+        and #7
+        sec
+        sbc CX
+        bpl .x
+        eor #$FF
+        clc
+        adc #1
+.x      sta g1
+        lda GOP
+        lsr
+        lsr
+        lsr
+        lsr
+        sec
+        sbc CY
+        bpl .y
+        eor #$FF
+        clc
+        adc #1
+.y      clc
+        adc g1
+        cmp #2
+        bcs .no
+        lda CZ                  ; the pick is in the top cube, a material above it
+        ldx TOOL
+        bne .z
+        adc #1                  ; the carry is clear
+.z      sec
+        sbc GOZ
+        clc
+        adc #1
+        cmp #3
+        bcs .no
+        sec
+        rts
+.no     clc
+        rts
+
+; GoatGoes: it is on its way to the screen SX, SY, where the cursor comes in at CX, CY.
+GoatGoes
+        lda GOS
+        sta GOD
+        lda GOP
+        sta GOOK
+        lda GOS
+        and #$80
+        sta GOS
+        lda SY
+        asl
+        asl
+        asl
+        ora SX
+        ora GOS
+        sta GOS
+        lda CY
+        asl
+        asl
+        asl
+        asl
+        ora CX
+        sta GOP
+        lda GOM
+        and #$E0
+        ora #7
+        sta GOM
+        lda #0
+        sta GOF
+        sta GOR
+        sta GOT
+        lda #$80
+        sta GOK
+        rts

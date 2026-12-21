@@ -1,13 +1,19 @@
-; Goat: what the goat does. Called through Far, with a number in A.
+; Goat: what the goat does, how grass grows, and the sounds. Called through Far, with a number in A.
 ;   0  a screen has opened, or something on it changed: the highest level, and is the goat here?
-;   1  its turn: LN = the column to look at. LoadCol opens it out, and changes it if a meal is over
-;   2  and with that column in CT, what it does
-;   3  fire was tapped: A = 1 if the goat is in the way
+;   1  nothing else is going on: the goat's turn, or the grass's. LN = a column to look at, and
+;      A = the number to come back with when LoadCol has it in CT; A = 0: that was all
+;   2  the goat has looked: what it does
+;   3  fire was tapped: A = 0, or the goat is there, and A is the sound to make
 ;   4  the view was turned
-;   5  the sound of a cube put or dug, 6 of one that cannot be, 7 of falling through the world
+;   5  the sound of a cube put or dug, 6 of one that cannot be, 7 of falling through the world,
+;   8  to 10 the goat's voice: it comes, it stays, it cannot come
+;  11  to 13 grass: beside the place, the place, and when it has grown
+;  14  the goat comes over the edge after you: a place for it?
 ; It stands in the empty place at GOP, GOZ of screen GOS, seen as the cursor is, from corner TURN.
-; GOM is what it is at: 0 looks at its own column, 1 at the next one, 5 down to 2 eats, 6 has eaten;
-; and in bits 6 and 7 the way it is going: 0 +x, 1 -x, 2 +y, 3 -y.
+; GOM is what it is at: 0 looks at its own column, 1 at the next one, 5 down to 2 eats, 6 has eaten,
+; 7 is on its way over an edge (GOP is then where the cursor came in, GOF the places tried, and
+; GOD and GOOK the screen and the place it will be in if there is no room). Bit 4: something was in
+; its way, and it goes round. Bit 5: it follows you. Bits 6 and 7: the way it goes, 0 +x, 1 -x, 2 +y, 3 -y.
 GO_REST = 18                    ; frames between steps, at least
 GO_CHEW = 14
 GO_FALL = 4
@@ -16,34 +22,40 @@ G_LEFT  = 90
 
         SUBROUTINE
 GoatMain
+        sta TMP
+        asl
         tax
-        beq .top
-        dex
-        beq .j1
-        dex
-        beq .j2
-        dex
-        beq .hit
-        dex
-        beq .turn
-        lda SndC-1,x            ; 5 to 7
+        lda GoTab+1,x
+        pha
+        lda GoTab,x
+        pha
+        rts
+GoTab   .word GoatTop0-1, GoatTurn-1, GoatAct-1, GoatHit-1, GoatView-1
+        .word GoatSnd-1, GoatSnd-1, GoatSnd-1, GoatSnd-1, GoatSnd-1, GoatSnd-1
+        .word GrassBy-1, GrassAt-1, GrassUp-1, GoatIn-1
+
+GoatSnd ldx TMP                 ; 5 to 10
+        lda SndC-5,x
         sta AUDC0
-        ldy SndF-1,x
-        dex
+        ldy SndF-5,x
+        cpx #5
         bne .f
         lda TOOL                ; the pick's is lower
         bne .f
         ldy #20
 .f      sty AUDF0
-        lda SndN,x
+        lda SndN-5,x
         sta SND
         lda #6
         sta AUDV0
         rts
-SndC    .byte 8, 6, 14
-SndF    .byte 12, 24, 30
-SndN    .byte 4, 10, 30
-.turn   lda GOP                 ; 4: a quarter turn, as the cursor makes it
+SndC    .byte 8, 6, 14, 1, 1, 1
+SndF    .byte 12, 24, 30, 5, 8, 11
+SndN    .byte 4, 10, 30, $40+26, $40+16, $40+34         ; $40: a bleat, which shakes: see FlatFrame
+
+GoatView                        ; a quarter turn, as the cursor makes it
+        jsr Back
+        lda GOP
         lsr
         lsr
         lsr
@@ -58,10 +70,25 @@ SndN    .byte 4, 10, 30
         ora TMP
         sta GOP
         rts
-.j1     jmp GoatThink
-.j2     jmp GoatAct
 
-.hit    bit GOK                 ; 3: nothing goes where it stands, nor is the lowest cube
+; Back: if it was on its way here, it stays where it was.
+Back    lda GOM
+        and #7
+        cmp #7
+        bne .here
+        lda GOD
+        sta GOS
+        lda GOOK
+        sta GOP
+        lda #0
+        sta GOF
+        lda GOM
+        and #$E0
+        sta GOM
+.here   rts
+
+        SUBROUTINE
+GoatHit bit GOK                 ; nothing goes where it stands, nor is the lowest cube
         bmi .free               ; dug out from under it
         lda CY
         asl
@@ -72,32 +99,55 @@ SndN    .byte 4, 10, 30
         cmp GOP
         bne .free
         lda GOM                 ; its ground may change: it stops eating to look
-        and #$C0
+        and #$F0
         sta GOM
         lda CZ
         ldx TOOL
         beq .pick
         cmp GOZ
-        beq .no
+        beq .call
 .free   lda #0
         rts
 .pick   tax
         bne .free
-.no     lda #1
+        lda #6
+        rts
+.call   lda TD                  ; you have touched it: it follows, or it stops following
+        ora #1
+        sta TD
+        lda GOM
+        eor #$20
+        sta GOM
+        and #$20
+        beq .stay
+        lda #8
+        rts
+.stay   lda #9
         rts
 
-.top    lda SY
+        SUBROUTINE
+GoatTop0
+        jsr .same
+        beq .home
+        jsr Back                ; you have gone on before it could come
+        jsr .same
+        bne .away
+.home   lda GOM
+        and #7
+        cmp #7
+        bne GoatTop
+.away   lda #$80                ; on another screen: it waits there
+        sta GOK
+        lda COLS
+        jmp HighTop
+.same   lda SY
         asl
         asl
         asl
         ora SX
         eor GOS
         asl                     ; bit 7 of GOS is its shade
-        beq GoatTop
-        lda #$80                ; on another screen: it waits there
-        sta GOK
-        lda COLS
-        jmp HighTop
+        rts
 ; GoatTop: where the goat is in the picture, and the highest level with that counted.
 GoatTop lda GOP
         and #7
@@ -142,11 +192,9 @@ HighTop ldx #7
 GoBit   .byte 1, 2, 4, 8, 16, 32, 64, 128
 
         SUBROUTINE
-GoatThink
-        lda CZ                  ; LoadCol changes a cube at CZ: 2 puts that back
+GoatTurn
+        lda CZ                  ; LoadCol changes a cube at CZ: the last stage puts that back
         sta TB1
-        lda #0
-        sta EDIT
         ldx #3                  ; chance
         lda GORN
 .r      asl
@@ -155,8 +203,50 @@ GoatThink
 .s      dex
         bne .r
         sta GORN
+        lda GOM
+        and #7
+        cmp #7
+        beq .coming
+        bit GOK
+        bmi .grass
+        lda GOT
+        bne .grass
+        jsr .think
+        lda #2
+        rts
+.coming jmp GoatNext
+
+.grass  lda frame               ; now and then: is there bare ground for the grass to grow on?
+        and #15
+        bne .none
+        lda GORN                ; any place, and with the two bits left over
+        eor frame
+        ldx #0
+        cmp #$80
+        bcc .p
+        ldx #2
+.p      sta TMP
+        and #$08
+        beq .q
+        inx
+.q      lda TMP
+        and #$77
+        sta TB1+1               ; and one of the four beside it
+        clc
+        adc GoStep,x
+        tay
+        and #$88
+        bne .none
+        tya
+        jsr ColOf
+        lda #11
+        rts
+.none   lda #0
+        rts
+
+.think
         lda GOP
-        jsr .col
+        jsr ColOf
         lda GOM
         and #7
         cmp #1
@@ -182,7 +272,7 @@ GoatThink
         and #$88
         bne .edge
         lda TB1+1
-.col    sta TMP                 ; row x 16 + column, to row x 8 + column
+ColOf   sta TMP                 ; LN = place A: row x 16 + column, to row x 8 + column
         and #$70
         lsr
         sta g1
@@ -196,14 +286,146 @@ GoatThink
         rts
 GoStep  .byte 1, -1, 16, -16
 
+; Grass: bare dirt with grass on top of a column beside it becomes grass.
         SUBROUTINE
-GoatAct lda TB1
+GrassBy jsr TopCube
+        cmp #GRASS
+        bne .none
+        lda TB1+1
+        bit GOK                 ; not where the goat stands
+        bmi .free
+        cmp GOP
+        beq .none
+.free   jsr ColOf
+        lda #12
+        rts
+GrassAt jsr TopCube
+        cmp #DIRT
+        bne .none
+        txa
+        beq .none               ; the lowest cube is the other side's too
+        stx CZ
+        lda #GRASS+1
+        sta EDIT
+        lda #13
+        rts
+GrassUp lda TB1+1               ; draw that cube again
+        and #7
+        sta TMP
+        lda TB1+1
+        lsr
+        lsr
+        lsr
+        lsr
+        sta g1
+        eor #7
+        clc
+        adc TMP
+        sta GOD
+        lda #7
+        sec
+        sbc CZ
+        asl
+        adc TMP
+        adc g1
+        sta GOOK
+        lda #1
+        sta GOR
+.none   jsr Tidy
+        lda #0
+        rts
+
+; Tidy: as things were before LoadCol was asked for a column.
+Tidy    lda TB1
         sta CZ
         lda #64
         sta LN
         lda #0
         sta EDIT
+        rts
+
+; TopCube: A = the cube at the top of the column in CT, X its level. A = 0: a hole right through.
+TopCube ldx #7
+.t      lda CT,x
+        bne .is
+        dex
+        bpl .t
+        inx
+.is     rts
+
+; Over the edge. The goat was beside you and following: it goes to one of the four places
+; round the one you came in at, or to that one, if it can stand there and it is no more than
+; two levels up or down. If there is none it stays where it was.
+        SUBROUTINE
+GoatNext
+        ldx GOF
+        cpx #5
+        bcs .lost
+        lda GOP
+        clc
+        adc GoNear,x
+        sta TB1+1
+        and #$88
+        beq .look
+        inc GOF
+        bne GoatNext
+.look   lda TB1+1
+        jsr ColOf
+        lda #14
+        rts
+.lost   jsr Back
+        jsr Tidy
+        lda #10
+        bne .voice
+GoatIn  jsr TopCube
+        inx                     ; the level it would stand at
+        cmp #AIR
+        beq .not
+        cmp #WATER
+        beq .not
+        cpx #8
+        bcs .not
+        txa
+        sec
+        sbc GOZ
+        clc
+        adc #2
+        cmp #5
+        bcs .not
+        stx GOZ
+        lda TB1+1
+        sta GOP
         lda GOM
+        and #$E0
+        sta GOM
+        lda #0
+        sta GOF
+        jsr Shade
+        lda #GO_REST
+        sta GOT
+        jsr GoatTop
+        jsr GoatSame
+        jsr Tidy
+        lda TD
+        ora #1
+        sta TD
+        lda #8
+.voice  sta TMP
+        jsr GoatSnd
+        lda #0
+        rts
+.not    inc GOF
+        jsr Tidy
+        lda #0
+        rts
+GoNear  .byte 1, -1, 16, -16, 0
+
+        SUBROUTINE
+GoatAct jsr Tidy
+        jsr .act
+        lda #0
+        rts
+.act    lda GOM
         and #7
         beq .j0
         cmp #1
@@ -240,7 +462,7 @@ GoatAct lda TB1
         rts
 
 .own    lda GOM
-        and #$C0
+        and #$F0
         sta GOM
         ldy GOZ
         lda CT-1,y
@@ -259,7 +481,22 @@ GoatAct lda TB1
         cmp GOS
         beq .same
         jsr GoatSame
-.same   cpx #GRASS
+.same   lda GOM
+        and #$20
+        beq .free
+        jsr Away                ; following: when it is beside you it stops, and may eat
+        cmp #2
+        bcs .go
+        jsr .free
+        lda GOM
+        and #7
+        cmp #1
+        bne .fed
+        dec GOM
+        lda #GO_REST
+        sta GOT
+.fed    rts
+.free   cpx #GRASS
         bne .go
         lda GORN
         and #3
@@ -274,12 +511,46 @@ GoatAct lda TB1
         lda #GO_CHEW
         sta GOT
         jmp GoatSame
-.go     lda GORN                ; on its way: mostly on as it was going
+.go     lda GOM
+        and #$20
+        bne .after
+        lda GORN                ; on its way: mostly on as it was going
         and #$1C
         bne .ahead
-        jsr NewWay
+.any    jsr NewWay
 .ahead  inc GOM
         rts
+.after  lda GOM                 ; after you: but round what was in its way
+        and #$10
+        beq .to
+        eor GOM
+        sta GOM
+        jmp .ahead
+.to     jsr Away
+        lda GORN
+        and #$1C
+        beq .any
+        ldx #0                  ; TB1+2, +3 are how far you are along each way
+        lda TB1+2
+        beq .y
+        lda TB1+3
+        beq .way
+        bit GORN
+        bvs .way
+.y      inx
+.way    lda TB1+2,x
+        asl                     ; carry: back
+        txa
+        rol                     ; 0 +x, 1 -x, 2 +y, 3 -y
+        lsr
+        ror
+        ror
+        sta TMP
+        lda GOM
+        and #$3F
+        ora TMP
+        sta GOM
+        jmp .ahead
 
 .step   dec GOM
         lda TB1+1
@@ -345,9 +616,12 @@ GoatAct lda TB1
         jmp GoatMove
 .cannot lda #GO_CHEW
         sta GOT
+        lda GOM
+        ora #$10
+        sta GOM
 ; NewWay: a way to go, by chance.
 NewWay  lda GOM
-        and #7
+        and #$3F
         sta GOM
         lda GORN
         and #$C0
@@ -394,3 +668,34 @@ GoatSame
         lda #1
         sta GOR
         rts
+
+; Away: A = how many steps away the cursor is, TB1+2 and TB1+3 how far along each way. Keeps X.
+        SUBROUTINE
+Away    lda GOP
+        and #7
+        sta TMP
+        lda CX
+        sec
+        sbc TMP
+        sta TB1+2
+        jsr .abs
+        sta g1
+        lda GOP
+        lsr
+        lsr
+        lsr
+        lsr
+        sta TMP
+        lda CY
+        sec
+        sbc TMP
+        sta TB1+3
+        jsr .abs
+        clc
+        adc g1
+        rts
+.abs    bpl .p
+        eor #$FF
+        clc
+        adc #1
+.p      rts

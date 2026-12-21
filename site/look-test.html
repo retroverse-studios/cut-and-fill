@@ -35,7 +35,7 @@
 <main class="wrap doc-wrap has-toc">
   <nav class="toc" aria-label="Contents"><ol><li class="l2"><a href="#play-it">Play it</a></li><li class="l2"><a href="#what-to-look-at">What to look at</a></li><li class="l2"><a href="#how-it-is-drawn">How it is drawn</a></li></ol></nav>
   <article class="doc">
-<p>The first ROM, in its fifth build. It is here to be looked at: does it read as land made of cubes, is it good to build with, and does the goat seem alive? There is no goal yet. The rules, and the plan, are in <a href="spec.html"><code>../SPEC.md</code></a>.</p>
+<p>The first ROM, in its sixth build. It is here to be looked at: does it read as land made of cubes, is it good to build with, and does the goat seem alive? The goal, to fill the world with goats, is not in it yet. The rules, and the plan, are in <a href="spec.html"><code>../SPEC.md</code></a>.</p>
 <p><img src="assets/pages/look-test-shots-house.png" alt="A brick house by the pond" /></p>
 <h2 id="play-it">Play it</h2>
 <pre><code>make            build build/lookcubes.bin
@@ -63,6 +63,10 @@ sh tools/scene_shots.sh     make the pictures in shots/</code></pre>
 <tr>
 <td>The pick, at the bottom of a hole right through</td>
 <td>Goes on to the under side. So does fire held and a push down, whatever is in hand</td>
+</tr>
+<tr>
+<td>Fire on the goat, with a material in hand</td>
+<td>Calls it. It follows you, over the edges of the screen too, and the bottom line says GOAT. Again tells it to stay</td>
 </tr>
 <tr>
 <td>Fire held, with left or right</td>
@@ -137,12 +141,14 @@ sh tools/scene_shots.sh     make the pictures in shots/</code></pre>
 </tr>
 </tbody>
 </table>
-<p><strong>The goat.</strong> It starts by the pond and does as it likes. It eats grass, which leaves dirt. It climbs or drops one cube in a step and never two, and it keeps out of the water. So you cannot order it about, but you can build for it:</p>
+<p><strong>The goat.</strong> It starts by the pond and does as it likes. It eats grass, which leaves dirt. It climbs or drops one cube in a step and never two, and it keeps out of the water. Touch it and it follows you until you touch it again, but it still goes only where the land lets it. So you build for it:</p>
 <ul>
 <li>a wall two high is a fence, and a pit two deep is a trap;</li>
 <li>one cube, or a row of them each one higher, is a stair;</li>
 <li>a row across the water, level with the bank, is a bridge.</li>
 </ul>
+<p><strong>Taking it with you.</strong> Call it, wait until it is beside you, and go over the edge. It comes if there is somewhere for it to stand. If it cannot come it gives a low bleat and stays where it was.</p>
+<p><strong>Grass</strong> grows back on bare dirt that has grass beside it, one column at a time, every ten to twenty seconds.</p>
 <p>You cannot build where it stands. Dig under it and it drops. It waits for you while you are on another screen, the sheet or the map.</p>
 <p><img src="assets/pages/look-test-shots-goat.png" alt="The goat, with bare ground behind it where it has eaten" /></p>
 <p><strong>The sheet.</strong> On the left, the place from straight above, each column with its height as a number. On the right, two side cuts through the cursor: the upper one along the way right and left move it, the lower one along the way up and down do. Everything works here as it does on the cubes.</p>
@@ -154,7 +160,7 @@ sh tools/scene_shots.sh     make the pictures in shots/</code></pre>
 <p>The cursor is a blinking cube of what you are about to put down, or a blinking hole for the pick. The bottom line shows the material, the screen (A1 to H4, OVER or UNDER), the cursor's level and the corner you are looking from.</p>
 <h2 id="what-to-look-at">What to look at</h2>
 <ol type="1">
-<li><strong>The goat.</strong> Can you find it, on grass above all? Does it seem alive? Is it too quick or too slow? Try to shut it in, then lead it over the pond.</li>
+<li><strong>The goat.</strong> Can you find it, on grass above all? Does it seem alive? Is it too quick or too slow? Try to shut it in, then call it, lead it over the pond and take it to the next screen. Is it plain when it is coming and when it is not?</li>
 <li><strong>The textures.</strong> Can you tell the eight apart without reading the name?</li>
 <li><strong>Holes.</strong> Dig a pit, then one right through. Do they read as holes?</li>
 <li><strong>Going through.</strong> Do you know where you are when you come out? Is the desert enough of a sign?</li>
@@ -210,7 +216,7 @@ sh tools/scene_shots.sh     make the pictures in shots/</code></pre>
 </tr>
 <tr>
 <td><code>src/rooms/goat.inc</code></td>
-<td>What the goat does, and the sounds</td>
+<td>What the goat does, how the grass grows, and the sounds</td>
 </tr>
 <tr>
 <td><code>src/rooms/seed.inc</code></td>

@@ -233,10 +233,22 @@ FlatFrame
         lda SND
         beq .out
         dec SND
+        lda SND
+        cmp #$41
+        bcs .bleat
+        and #$3F
         bne .out
-        lda #0
+        sta SND
         sta AUDV0
 .out    rts
+.bleat  lsr                     ; the goat's voice shakes: loud and soft, four frames of each
+        lsr
+        lsr
+        lda #8
+        bcs .loud
+        lda #2
+.loud   sta AUDV0
+        rts
 
 ; FlatText: half a line: what is in hand, or where.
         SUBROUTINE
@@ -256,15 +268,26 @@ FlatText
         bne .tool
         ldx #9                  ; the map
 .tool   lda Times12,x
-        clc
-        adc #<ToolName
-        sta tptr
-        lda #>ToolName
-        adc #0
-        sta tptr+1
-        lda #12
-        sta tlen
-        jmp DrawStr
+        tax
+        ldy #0
+.name   lda ToolName,x
+        sta TB0,y
+        inx
+        iny
+        cpy #12
+        bne .name
+        bit GOK                 ; GOAT, if it is here and follows you
+        bmi .draw
+        lda GOM
+        and #$20
+        beq .draw
+        ldx #3
+.goat   lda GoatName,x
+        sta TB0+7,x
+        dex
+        bpl .goat
+.draw   lda #12
+        bne .zp
 .where  lda #0
         sta TD
         ldx #11                 ; "E4 OVER  3 N", or UNDER
@@ -303,13 +326,14 @@ FlatText
         sta TB0+11
 .map    lda #12
         sta tcol
-        sta tlen
+.zp     sta tlen
         lda #TB0
         sta tptr
         lda #0
         sta tptr+1
         jmp DrawStr
 
+GoatName .byte "GOAT"
 Sides   .byte "OVER UNDER"
 Compass .byte "NESW"
 Times12 .byte 0, 12, 24, 36, 48, 60, 72, 84, 96, 108

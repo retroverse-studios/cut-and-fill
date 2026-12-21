@@ -1,6 +1,6 @@
 # The look test
 
-The first ROM, in its fifth build. It is here to be looked at: does it read as land made of cubes, is it good to build with, and does the goat seem alive? There is no goal yet. The rules, and the plan, are in [`../SPEC.md`](../SPEC.md).
+The first ROM, in its sixth build. It is here to be looked at: does it read as land made of cubes, is it good to build with, and does the goat seem alive? The goal, to fill the world with goats, is not in it yet. The rules, and the plan, are in [`../SPEC.md`](../SPEC.md).
 
 ![A brick house by the pond](shots/house.png)
 
@@ -22,6 +22,7 @@ Needs `dasm`, Python 3 and, to play, Stella. In Stella the arrow keys are the st
 | Stick | Moves the cursor a cube at a time. Right is down the right-hand edge, down is down the left-hand edge. Off an edge is the next screen, and the world goes on round every edge |
 | Fire | Puts down the material shown at the bottom left, or digs if it says PICK. Keep tapping to go up, or down |
 | The pick, at the bottom of a hole right through | Goes on to the under side. So does fire held and a push down, whatever is in hand |
+| Fire on the goat, with a material in hand | Calls it. It follows you, over the edges of the screen too, and the bottom line says GOAT. Again tells it to stay |
 | Fire held, with left or right | Chooses the material, or the pick |
 | Fire held, with up or down | Lifts the cursor off the ground, to build in the air. It stays at that level until you bring it back to the ground or change screen |
 | SELECT, a tap | Turns the view a quarter, to see behind things |
@@ -43,11 +44,15 @@ The eight materials, each with a texture of its own:
 | Water | Dark, with a wave here and there |
 | Sand | A fine chequer |
 
-**The goat.** It starts by the pond and does as it likes. It eats grass, which leaves dirt. It climbs or drops one cube in a step and never two, and it keeps out of the water. So you cannot order it about, but you can build for it:
+**The goat.** It starts by the pond and does as it likes. It eats grass, which leaves dirt. It climbs or drops one cube in a step and never two, and it keeps out of the water. Touch it and it follows you until you touch it again, but it still goes only where the land lets it. So you build for it:
 
 - a wall two high is a fence, and a pit two deep is a trap;
 - one cube, or a row of them each one higher, is a stair;
 - a row across the water, level with the bank, is a bridge.
+
+**Taking it with you.** Call it, wait until it is beside you, and go over the edge. It comes if there is somewhere for it to stand. If it cannot come it gives a low bleat and stays where it was.
+
+**Grass** grows back on bare dirt that has grass beside it, one column at a time, every ten to twenty seconds.
 
 You cannot build where it stands. Dig under it and it drops. It waits for you while you are on another screen, the sheet or the map.
 
@@ -69,7 +74,7 @@ The cursor is a blinking cube of what you are about to put down, or a blinking h
 
 ## What to look at
 
-1. **The goat.** Can you find it, on grass above all? Does it seem alive? Is it too quick or too slow? Try to shut it in, then lead it over the pond.
+1. **The goat.** Can you find it, on grass above all? Does it seem alive? Is it too quick or too slow? Try to shut it in, then call it, lead it over the pond and take it to the next screen. Is it plain when it is coming and when it is not?
 2. **The textures.** Can you tell the eight apart without reading the name?
 3. **Holes.** Dig a pit, then one right through. Do they read as holes?
 4. **Going through.** Do you know where you are when you come out? Is the desert enough of a sign?
@@ -105,7 +110,7 @@ This also makes building quick. A cube covers six triangles, so when one changes
 | `src/rooms/map.inc` | The world map |
 | `src/ramcode.inc` | The line of sight and the shadows, which run inside the cartridge's RAM |
 | `src/cart_fixed.inc` | Putting a triangle in the picture, and the routine that draws the picture |
-| `src/rooms/goat.inc` | What the goat does, and the sounds |
+| `src/rooms/goat.inc` | What the goat does, how the grass grows, and the sounds |
 | `src/rooms/seed.inc` | Clears the world at the start and on RESET |
 | `tests/test_look.py` | Plays the cartridge beside the model. The goat goes where chance takes it, so the model checks that each step and meal is one it may make |
 

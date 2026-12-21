@@ -136,3 +136,20 @@ From Michael's goats the model worked out a whole game, in `BRIEF.md`: a herd th
 **Came back.** A table of six names in `BRIEF.md`. A better search found that Over & Under, which the model had put forward, is already a game on Steam and on itch.io. And his "fill the world" is a clearer goal than the size of the herd after some years, so it is in `SPEC.md` as another way for the game to end.
 
 **Open.** The name, and which end.
+
+## 2026-12-21, session 1 continued: the goat comes along
+
+**Said.** Michael agreed to "fill the world with goats" as the goal, and to the next step: the goat comes with you and grass grows back.
+
+**Came back.** A sixth build. Fire on the goat calls it, and fire again tells it to stay. It follows you over the edge of the screen if there is room for it there. Bare dirt beside grass turns green again. The specification has the goal and the new rules.
+
+**Decided on the way, by the model.** A goat that always followed could never be left behind, and the goal needs goats left behind. So it is called and told to stay. The button was free for this, since fire on the goat did nothing but make a noise.
+
+**How it got there.** The console has no memory free, so everything new is in bits the goat was not using. Its state had three bits spare: one says it is following, one that something was in its way, and one number means it is on its way over an edge. Grass keeps nothing at all. Now and then the cartridge picks a place by chance and looks whether it is dirt beside grass.
+
+**Mistakes, found by the tests.**
+
+- Grass came back far too slowly, 1 column in 80 seconds. The place and the column beside it came from the same bits of the same number, so most pairs never came up.
+- The bridge test had been passing by luck. It waited for the goat to wander on to the planks, and with new chances it did not. A look at four long walks showed the goat wanders as widely as before. The test now calls the goat and leads it over.
+
+**Open.** Whether calling the goat is fun, or too easy. The name.

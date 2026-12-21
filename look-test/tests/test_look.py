@@ -3,7 +3,7 @@ tools/blocks.py.
 
     python3 tests/test_look.py [part...]      (from look-test/, after make)
 
-Parts: build, turn, walk, sheet, world, through, ink, goat1 to goat3, pen, bridge, long1 to long3. `make test` runs them side by side. A screen's
+Parts: build, turn, walk, sheet, world, through, ink, goat1 to goat3, pen, bridge, follow, stay, grow, long1 to long3. `make test` runs them side by side. A screen's
 picture must be the model's dot for dot, and every frame 262 lines.
 """
 import os, random, sys
@@ -37,11 +37,11 @@ class Cubes:
         self.r = []
         self.world = {}                 # the columns of the screens that have been made
         self.made = set()
-        self.steps = []; self.meals = 0; self.falls = 0
+        self.steps = []; self.meals = 0; self.falls = 0; self.grown = []; self.comes = []; self.here = None; self.with_goat = goat
         self.lab.frames(12)
         if not goat: self.lab.m.ram[self.lab.sym["GOS"] & 0x7F] = 63       # it waits, far away
         self.settle()
-        if goat: self.was = self.goat(); self.lab.after = self.watch
+        self.was = self.goat(); self.lab.after = self.watch
 
     def z(self, n): return self.lab.z(n)
 
@@ -76,9 +76,37 @@ class Cubes:
         x, y = [(x, y), (y, 7 - x), (7 - x, 7 - y), (7 - y, x)][t]
         return (s % 8 * 8 + x, s // 8 * 8 + y), self.z("GOZ"), self.z("GOM") & 7
 
+    def ram(self):
+        """The screen shown, as the cartridge keeps it: 256 bytes, 4 a column, two cubes a byte."""
+        s = self.z("SY") * 8 + self.z("SX")
+        return s, bytes(self.lab.m.e3ram[2 + s // 4][s % 4 * 256:s % 4 * 256 + 256])
+
+    def grass(self):
+        """What the cartridge has changed in the world: where dirt has become grass, may it?"""
+        s, now = self.ram()
+        if self.here and self.here[0] == s and self.here[1] != now:
+            for n in range(64):
+                a, b = self.here[1][n * 4:n * 4 + 4], now[n * 4:n * 4 + 4]
+                if a == b: continue
+                at = s % 8 * 8 + n % 8, s // 8 * 8 + n // 8; c = self.cube(*at)
+                new = [b[z // 2] >> z % 2 * 4 & 15 for z in range(8)]
+                if new == c: continue                               # what the test, or the goat, has just done
+                z = next(z for z in range(8) if new[z] != c[z])
+                by = [(at[0] + i, at[1] + j) for i, j in ((1, 0), (-1, 0), (0, 1), (0, -1)) if (at[0] + i) // 8 == s % 8 and (at[1] + j) // 8 == s // 8]
+                ok = c[z] == B.DIRT and new[z] == B.GRASS and B.height(c) == z + 1 and any(B.top_of(self.cube(*q)) == B.GRASS for q in by) \
+                    and not (self.z("GOK") < 128 and self.goat()[0] == at)
+                c[z] = new[z]; self.grown.append(at)
+                if not ok or new != c: self.r.append((False, f"the world changed at {at}: {c} is now {new}"))
+        self.here = s, now
+
     def watch(self):
-        """After every frame: has it done something it may not?"""
-        if self.z("LN") < 64: return
+        """After every frame: has the goat done something it may not? Has the grass?"""
+        if self.z("LN") < 64 or self.z("FS") < 1: self.here = None; self.look0 = None; return
+        if self.with_goat: self.watch_goat()
+        self.grass()
+
+    def watch_goat(self):
+        if self.goat()[2] == 7: return                              # on its way over an edge
         (at, z, m), (at0, z0, m0) = self.goat(), self.was
         self.was = at, z, m
         if m0 == 2 and m == 6:                                      # it has eaten
@@ -87,6 +115,11 @@ class Cubes:
             self.world[at][z - 1] = B.DIRT; self.meals += 1
         if (at, z) == (at0, z0): return
         c, c0 = self.cube(*at), self.cube(*at0)
+        if m0 == 7 or (at[0] // 8, at[1] // 8) != (at0[0] // 8, at0[1] // 8):       # it has come over an edge
+            ok = abs(z - z0) <= 2 and not c[z] and c[z - 1] not in (B.AIR, B.WATER)
+            self.comes.append((at0, at))
+            if not ok: self.r.append((False, f"it may not come from {at0} level {z0} to {at} level {z}: {c}"))
+            return
         if at == at0:
             self.falls += 1; ok = z == z0 - 1 and not c[z]
         else:
@@ -125,7 +158,7 @@ class Cubes:
     def got(self):
         """The picture with the cursor's cube blinked off."""
         for _ in range(60):
-            if not self.z("SHOWN") and not self.z("HN") and not self.z("SN") and not (self.z("GOR") and self.z("GOK") < 128) and self.z("FS") >= (16, 96, 64)[self.z("VMODE")]: break
+            if not self.z("SHOWN") and not self.z("HN") and not self.z("SN") and not self.z("GOR") and self.z("FS") >= (16, 96, 64)[self.z("VMODE")]: break
             self.lab.frame()
         return {p for p in self.lab.picture() if p[1] < B.ROWS}
 
@@ -154,9 +187,15 @@ class Cubes:
         z = self.z("CZ"); at = self.at(self.z("CX"), self.z("CY")); x = self.cube(*at)
         t = self.z("TOOL")
         assert t == m
-        if self.lab.after and self.goat()[0] == at and z == (self.goat()[1] if t else 0): pass        # the goat is in the way
+        if self.with_goat and self.goat()[0] == at and z == (self.goat()[1] if t else 0): pass        # the goat is in the way
         elif t == 0 or x[z] in (0, B.WATER): self.put(*at, z, t)
         self.tap()
+
+    def build(self, m):
+        """Fire, unless the goat stands there: that would call it."""
+        self.settle()
+        if self.goat()[0] == self.at(self.z("CX"), self.z("CY")): self.lab.frames(6)
+        else: self.change(m)
 
     def tap(self):
         self.lab.press(fire=True)
@@ -350,7 +389,7 @@ def pen():
             for a, b in ((1, 0), (-1, 0), (0, 1), (0, -1)):
                 if not (0 <= i + a < 8 and 0 <= j + b < 8): continue
                 c.go(i + a, j + b); c.settle(); c.tool(B.BRICK)
-                while B.height(c.cube(*c.at(i + a, j + b))) < z + high: c.settle(); c.change(B.BRICK)
+                while B.height(c.cube(*c.at(i + a, j + b))) < z + high and len(c.steps) == n0: c.build(B.BRICK)
                 if len(c.steps) != n0: break
             else: return i, j
         return None
@@ -360,7 +399,8 @@ def pen():
     c.check(len(c.steps) == n, "it is still there 15 seconds later"); c.same("the pen")
     i, j = p; z = c.z("GOZ")
     c.go(i, j); c.settle(); c.tool(B.STONE); c.check(c.z("CZ") == z, "the cursor is where the goat is")
-    c.change(B.STONE); c.same("nothing is built where it stands")
+    c.change(B.STONE); c.same("nothing is built where it stands"); c.check(c.z("GOM") & 32, "it is called instead")
+    c.change(B.STONE); c.check(not c.z("GOM") & 32, "and again, and it is not")
     c.tool(0); c.change(0); c.lab.frames(120)
     c.check(c.z("GOZ") == z - 1 and c.falls == 1, "dig under it and it drops a level"); c.same("in a pit")
     while c.z("CZ"): c.settle(); c.change(0)
@@ -380,6 +420,121 @@ def pen():
     return c.done()
 
 
+def call(c, on=True):
+    """Touch the goat, so that it follows, or stops following."""
+    if not c.z("TOOL"): c.tool(B.WOOD)
+    for _ in range(80):
+        c.settle(); p = c.z("GOP"); c.go(p & 7, p >> 4)
+        if c.z("GOP") == p and c.z("CZ") == c.z("GOZ"):
+            c.tap()
+            if bool(c.z("GOM") & 32) == on: return True
+        if bool(c.z("GOM") & 32) == on: return True
+    return False
+
+
+def far(c):
+    """How many steps the goat is from the cursor. 9: its ground is over a level higher or lower."""
+    if abs(B.height(c.cube(*c.at(c.z("CX"), c.z("CY")))) - c.z("GOZ")) > 1: return 9
+    return abs((c.z("GOP") & 7) - c.z("CX")) + abs((c.z("GOP") >> 4) - c.z("CY"))
+
+
+def follow():
+    """Called, it comes; it crosses the edges with you, in all four ways; told to stay, it stays."""
+    c = Cubes(goat=True)
+    c.check(call(c), "touched, it follows"); c.lab.frames(4); c.check(c.text()[7:11] == "GOAT", f"and the line of text says so: {c.text()!r}")
+    came = 0
+    for turn, d in enumerate("RURDLDRU"):
+        i = {"R": 7, "L": 0}.get(d); j = {"D": 7, "U": 0}.get(d)
+        for k in (7, 5, 3, 1):                                      # a place on that edge with dry ground on both sides
+            ci, cj = (i, k) if i is not None else (k, j)
+            x, y = c.at(ci, cj); dx, dy = {"R": (1, 0), "L": (-1, 0), "D": (0, 1), "U": (0, -1)}[d]
+            x2, y2 = c.at(ci - dx, cj - dy); nx, ny = (2 * x - x2) % 64, (2 * y - y2) % 64
+            a, b = c.cube(x, y), c.cube(nx, ny)
+            if B.WATER not in (B.top_of(a), B.top_of(b)) and abs(B.height(a) - B.height(b)) <= 1 and B.height(a) < 5: break
+        else: continue
+        c.go(ci, cj)
+        for _ in range(60):
+            if far(c) <= 1 and c.z("GOM") & 7 != 7: break
+            c.lab.frames(20)
+        if far(c) > 1: continue                                     # a cliff in the way
+        c.check(True, f"it has come to the {d} edge, at {c.goat()[0]}, after {len(c.steps)} steps")
+        c.lab.press(d); c.lab.frames(3); c.settle(); c.lab.frames(60)
+        g = c.z("GOS") & 63; here = c.z("SY") * 8 + c.z("SX")
+        c.check(g == here, f"over the {d} edge: it is at {c.goat()[0]}, you at {c.at(c.z('CX'), c.z('CY'))}"); came += g == here
+        c.same("there")
+        if turn == 2: c.lab.press(select=True); c.lab.frames(3); c.settle(); c.lab.frames(80); c.same("turned")
+        if g != here: break
+    c.check(came >= 4, f"it came over {came} edges")
+    c.check(call(c, False), "touched again, it stays"); c.lab.frames(4); c.check("GOAT" not in c.text(), c.text())
+    p = c.goat()[0]
+    c.go(7, c.z("CY")); c.lab.press("R"); c.lab.frames(3); c.settle(); c.lab.frames(60)
+    c.check(c.z("GOK") == 128 and c.goat()[0][0] // 8 == p[0] // 8, "you go on and it does not"); c.same("without it")
+    return c.done()
+
+
+def stay():
+    """What keeps it from coming: a fence, water on the other side, going too soon."""
+    c = Cubes(goat=True); call(c)
+    # going on again before it has come, and turning the view before it has
+    for how in ("back", "turn", "map"):
+        p = c.goat()[0]
+        c.go(7, 6)
+        for _ in range(60):
+            if far(c) <= 1: break
+            c.lab.frames(20)
+        c.lab.frame("R"); c.lab.frame()
+        while c.z("LN") < 64: c.lab.frame()                         # the first moment it can be done
+        c.check(c.z("GOM") & 7 == 7, f"{how}: it is on its way")
+        if how == "back":
+            c.lab.press("L")
+        elif how == "turn": c.lab.press(select=True)
+        else:
+            c.look(); c.same("the sheet, while it comes"); c.look(); c.same("the map"); c.look()
+        c.lab.frames(3); c.settle(); c.lab.frames(90); c.same("after that")
+        c.check(c.z("GOM") & 7 != 7, f"it is somewhere: {c.goat()}")
+        if how == "turn":
+            for _ in range(3): c.lab.press(select=True); c.lab.frames(3); c.settle()
+        if how == "map": break
+        c.check(c.goat()[0][0] // 8 == 4, "that is where it was")
+        while c.z("SX") != 4: c.go(0, 6); c.lab.press("L"); c.lab.frames(3); c.settle()
+        c.lab.frames(60); c.same("and back at its screen")
+        c.check(c.z("GOK") < 128, "with the goat")
+    c.check(c.goat()[0][0] // 8 == 5 and c.z("GOK") < 128, "looking at the map does not stop it")
+    # nowhere to stand on the other side: water all round where you come in
+    c.check(call(c, False), "it waits here"); c.go(0, 6); c.lab.press("L"); c.lab.frames(3); c.settle()
+    c.tool(B.WATER)
+    for i, j in ((7, 6), (7, 5), (7, 7), (6, 6)):
+        c.go(i, j)
+        if B.top_of(c.cube(*c.at(i, j))) != B.WATER: c.build(B.WATER)
+        c.check(B.top_of(c.cube(*c.at(i, j))) == B.WATER, f"water at {i},{j}")
+    c.go(7, 6); c.lab.press("R"); c.lab.frames(3); c.settle()
+    c.check(call(c), "called again"); c.go(0, 6)
+    for _ in range(60):
+        if far(c) <= 1: break
+        c.lab.frames(20)
+    c.check(far(c) <= 1, "it is beside you"); n = len(c.comes)
+    c.lab.frame("L"); c.lab.frame()
+    while c.z("LN") < 64: c.lab.frame()
+    c.check(c.z("GOM") & 7 == 7, "it tries to come"); c.lab.frames(60)
+    c.check(c.z("SX") == 4 and c.z("GOK") == 128 and c.goat()[0][0] // 8 == 5 and len(c.comes) == n, f"no room: it is still at {c.goat()[0]}")
+    c.same("without it")
+    return c.done()
+
+
+def grow():
+    """Grass comes back from beside, on a screen you are on, and never of itself."""
+    c = Cubes()
+    n = 0
+    c.tool(0)
+    for i, j in ((3, 7), (4, 7), (5, 7), (6, 7), (4, 6), (5, 6), (6, 6), (7, 6)):    # dig the grass off: dirt is under it
+        c.go(i, j); c.settle(); c.change(0)
+    c.same("bare ground"); c.check(sum(B.top_of(c.cube(*c.at(i, j))) == B.DIRT for i in range(8) for j in range(8)) >= 7, "dirt")
+    c.go(0, 0); c.lab.frames(2400); a = len(c.grown); c.same(f"40 seconds later {a} are grass again")
+    c.look(); c.lab.frames(300); c.same("the sheet"); c.check(len(c.grown) == a, "nothing grows while the sheet is open")
+    c.look(); c.look(); c.lab.frames(2400); c.check(len(c.grown) > a > 0, f"and {len(c.grown)} after 80 seconds"); c.same("the cubes")
+    return c.done()
+
+
 def bridge():
     """Water stops it, a row across the water does not, and a stair takes it up a level at a time."""
     c = Cubes(goat=True)
@@ -387,15 +542,17 @@ def bridge():
     row = [(i, 3) for i in range(7)]                                # over the pond, from bank to bank
     for i, j in row:
         c.go(i, j); c.settle()
-        while B.height(c.cube(*c.at(i, j))) < 3 or B.top_of(c.cube(*c.at(i, j))) == B.WATER: c.settle(); c.change(B.WOOD)
+        while B.height(c.cube(*c.at(i, j))) < 3 or B.top_of(c.cube(*c.at(i, j))) == B.WATER: c.build(B.WOOD)
     c.same("a row of wood across the pond")
     c.check(all(c.cube(*b[2])[b[3] - 1] != B.WATER for b in c.steps), "it never walks on water")
     on = lambda: [b for b in c.steps if c.cube(*b[2])[b[3] - 1] == B.WOOD]
-    c.go(7, 7)
-    for _ in range(60):
-        if len({b[2] for b in on()}) >= 4: break
-        c.lab.frames(60)
-    c.check(len({b[2] for b in on()}) >= 4, f"it goes out on the row: {len({b[2] for b in on()})} of its columns so far")
+    c.check(call(c), "called")
+    for i in (0, 2, 4, 6):                                          # lead it over, two columns at a time
+        c.go(i, 3)
+        for _ in range(60):
+            if far(c) <= 1: break
+            c.lab.frames(10)
+    c.check(len({b[2] for b in on()}) >= 4, f"led over the row, it walked on {len({b[2] for b in on()})} of its columns")
     c.same("the goat on the way")
     return c.done()
 
@@ -428,7 +585,7 @@ def long(seed, goat=False):
 
 
 if __name__ == "__main__":
-    parts = sys.argv[1:] or ["build", "turn", "walk", "sheet", "world", "through", "ink", "goat1", "goat2", "goat3", "pen", "bridge", "long1", "long2", "long3"]
+    parts = sys.argv[1:] or ["build", "turn", "walk", "sheet", "world", "through", "ink", "goat1", "goat2", "goat3", "pen", "bridge", "follow", "stay", "grow", "long1", "long2", "long3"]
     r = []
     for p in parts: r += [(ok, f"{p}: {t}") for ok, t in globals()[p]()]
     report(r)

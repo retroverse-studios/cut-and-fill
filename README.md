@@ -4,7 +4,7 @@ A game of goats and cubes for the **Atari 2600**, seen from above one corner. Yo
 
 **[Play the look test in your browser](https://cut-and-fill.retroverse.studio/)**
 
-**Status, 2026-12-21:** a look test, in its fifth build. You can walk right round the world, dig, fall through to the under side, build with eight materials, lift the cursor to build in the air, and turn the view to see behind things. SELECT held down shows the same place flat, as a plan and two side cuts, and then a map of the whole world. The first goat lives by the pond: it wanders, eats grass, climbs single steps and stays behind a wall two high. There is no goal in it yet. [`SPEC.md`](SPEC.md) says what is built and what is only planned.
+**Status, 2026-12-21:** a look test, in its sixth build. You can walk right round the world, dig, fall through to the under side, build with eight materials, lift the cursor to build in the air, and turn the view to see behind things. SELECT held down shows the same place flat, as a plan and two side cuts, and then a map of the whole world. The first goat lives by the pond: it wanders, eats grass, climbs single steps and stays behind a wall two high. Tap fire on it and it follows you, from screen to screen, until you tell it to stay. The grass it has eaten grows back. The goal is to fill the world with goats, and that part is not built yet. [`SPEC.md`](SPEC.md) says what is built and what is only planned.
 
 ![The first screen: grass, a pond and a tree](look-test/shots/start.png)
 ![The goat, with bare ground behind it where it has eaten](look-test/shots/goat.png)

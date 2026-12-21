@@ -33,12 +33,12 @@
 </div></header>
 
 <main class="wrap doc-wrap has-toc">
-  <nav class="toc" aria-label="Contents"><ol><li class="l2"><a href="#in-a-few-words">In a few words</a></li><li class="l2"><a href="#why-anyone-would-play">Why anyone would play</a></li><li class="l2"><a href="#the-world">The world</a></li><li class="l2"><a href="#one-goat">One goat</a></li><li class="l2"><a href="#the-herd-proposed">The herd (proposed)</a></li><li class="l2"><a href="#the-year-proposed">The year (proposed)</a></li><li class="l2"><a href="#the-hunter-proposed">The hunter (proposed)</a></li><li class="l2"><a href="#the-end-proposed">The end (proposed)</a></li><li class="l2"><a href="#the-order-to-build-it-in">The order to build it in</a></li><li class="l2"><a href="#what-the-cartridge-has-left">What the cartridge has left</a></li><li class="l2"><a href="#questions">Questions</a></li></ol></nav>
+  <nav class="toc" aria-label="Contents"><ol><li class="l2"><a href="#in-a-few-words">In a few words</a></li><li class="l2"><a href="#why-anyone-would-play">Why anyone would play</a></li><li class="l2"><a href="#the-world">The world</a></li><li class="l2"><a href="#one-goat">One goat</a></li><li class="l2"><a href="#the-herd-proposed">The herd (proposed)</a></li><li class="l2"><a href="#the-year-proposed">The year (proposed)</a></li><li class="l2"><a href="#the-hunter-proposed">The hunter (proposed)</a></li><li class="l2"><a href="#the-goal-fill-the-world-with-goats">The goal: fill the world with goats</a></li><li class="l2"><a href="#the-order-to-build-it-in">The order to build it in</a></li><li class="l2"><a href="#what-the-cartridge-has-left">What the cartridge has left</a></li><li class="l2"><a href="#questions">Questions</a></li></ol></nav>
   <article class="doc">
-<p>What the game is, rule by rule. Each rule says whether it is <strong>built</strong> (it is in the look test and its tests check it) or <strong>proposed</strong> (nobody has agreed to it or tried it, and its numbers are guesses). The idea of a goat farmer, and of one goat whose size stands for the herd, is Michael's. On 2026-12-21 he said yes to the goat. The rest was worked out from it by a generative AI model.</p>
+<p>What the game is, rule by rule. Each rule says whether it is <strong>built</strong> (it is in the look test and its tests check it) or <strong>proposed</strong> (nobody has agreed to it or tried it, and its numbers are guesses). The idea of a goat farmer, and of one goat whose size stands for the herd, is Michael's. On 2026-12-21 he said yes to the goat, and to the goal of filling the world with goats, which is his too. The rest was worked out from it by a generative AI model.</p>
 <p><a href="brief.html">The brief</a> says how the idea came about, and <a href="look-test.html">the look test's guide</a> how to play what there is.</p>
 <h2 id="in-a-few-words">In a few words</h2>
-<p>You look after a herd of goats in a world made of cubes. Goats eat the grass bare and must move on. You cannot order them about. You dig and build, and they go where the land lets them. When winter comes to one side of the world, it is summer on the other, and you have to find or dig a way through. Your score is the herd you have at the end.</p>
+<p>You look after a herd of goats in a world made of cubes. Goats eat the grass bare and must move on. You can call the goat or tell it to stay, but it goes only where the land lets it, and you shape the land. <strong>The goal is to fill the world with goats</strong>: make each screen a place where a goat can live, leave one there, and take the rest on. When winter comes to one side of the world, it is summer on the other, and you have to find or dig a way through.</p>
 <h2 id="why-anyone-would-play">Why anyone would play</h2>
 <ul>
 <li><strong>Grass runs out.</strong> So the next screen matters, and the world is there for a reason.</li>
@@ -63,8 +63,12 @@
 <td>Built</td>
 </tr>
 <tr>
-<td>Dirt becomes grass again, slowly, if a column beside it has grass on top and nothing stands on it</td>
-<td>Proposed</td>
+<td>Dirt becomes grass again, slowly, if a column beside it has grass on top and nothing stands on it. In a test, 3 of 8 bare columns were green again after 40 seconds</td>
+<td>Built</td>
+</tr>
+<tr>
+<td>Grass grows only on the screen you are on, and not while the sheet or the map is open</td>
+<td>Built</td>
 </tr>
 <tr>
 <td>What you put down is what you dug up: each material has a count</td>
@@ -111,11 +115,46 @@
 <td>Built, not tested</td>
 </tr>
 <tr>
-<td>It does not leave its screen</td>
-<td>Built, until the next rule replaces it</td>
+<td>It does not leave its screen by itself</td>
+<td>Built</td>
+</tr>
+</tbody>
+</table>
+<h3 id="calling-it">Calling it</h3>
+<table>
+<thead>
+<tr>
+<th>Rule</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fire on the goat, with a material in hand, calls it. Fire on it again tells it to stay. It bleats, high for coming and low for staying, and the line of text says GOAT while it follows</td>
+<td>Built</td>
 </tr>
 <tr>
-<td>If it is within two columns of the edge you leave by, it comes with you</td>
+<td>Called, it makes for the cursor by the shortest way, and tries another now and then. It does not plan a way round a long wall or a pond</td>
+<td>Built</td>
+</tr>
+<tr>
+<td>Beside you it stops, and may eat</td>
+<td>Built</td>
+</tr>
+<tr>
+<td>If it is following, beside you, and within a level of your ground when you go over an edge, it comes too</td>
+<td>Built</td>
+</tr>
+<tr>
+<td>It needs a place to stand where you come in, or in one of the four columns round that, no more than two levels up or down. If there is none it bleats lower still and stays where it was</td>
+<td>Built</td>
+</tr>
+<tr>
+<td>If you go on again before it has come, it stays where it was</td>
+<td>Built</td>
+</tr>
+<tr>
+<td>It goes through a hole with you</td>
 <td>Proposed</td>
 </tr>
 </tbody>
@@ -187,26 +226,26 @@
 <li>So a wall that keeps the goats in keeps the hunter out. A gap or a stair left by mistake does not.</li>
 <li>It takes one goat and goes.</li>
 </ul>
-<h2 id="the-end-proposed">The end (proposed)</h2>
-<p>After five years the game says how big the herd is, how many screens you found and how much grass is left. You can go on for as long as you like.</p>
-<h3 id="another-end-fill-the-world-proposed">Another end: fill the world (proposed)</h3>
-<p>This comes from Michael's reading of the name: we try to fill the world with goats. A screen that has grass, water and a safe place can keep a goat for good. When the herd has grown enough you leave one there and take the rest on. The map shows which screens have one, and you have won when every screen does, on both sides.</p>
+<h2 id="the-goal-fill-the-world-with-goats">The goal: fill the world with goats</h2>
+<p>Michael's reading of the name, and agreed on 2026-12-21. None of it is built yet, and the details are proposals.</p>
+<p>A screen that has grass, water and a safe place can keep a goat for good. When the herd has grown enough you tell one to stay there and take the rest on. The map shows which screens have one, and you have won when every screen does, on both sides.</p>
 <ul>
 <li>The goal is plain, and the map shows how far you have come.</li>
 <li>It suits the machine: there is never more than one goat on a screen, and a goat left behind needs only a few bytes.</li>
 <li>What you built stays in use. A bad pen loses its goat later, and the map says so.</li>
 <li>Open: whether all 64 screens is too many. A small game could ask for 16.</li>
+<li>Set aside: a game of five years, scored by the size of the herd at the end.</li>
 </ul>
 <h2 id="the-order-to-build-it-in">The order to build it in</h2>
 <ol type="1">
 <li>A goat that wanders, eats and climbs. <strong>Done 2026-12-21.</strong></li>
-<li>It comes with you to the next screen, and grass grows back. This is the first time there is a reason to go anywhere.</li>
-<li>The herd's number and its three sizes.</li>
+<li>It comes when called, over the edges too, and grass grows back. <strong>Done 2026-12-21.</strong></li>
+<li>The herd's number and its three sizes. A goat can be left to live on a screen, and the map shows it. This is the first time there is a goal.</li>
 <li>Seasons on two sides, and going through together.</li>
 <li>The hunter.</li>
 <li>A title, levels and an end.</li>
 </ol>
-<p>After each step, play it and decide again. If step 2 is no fun, the later ones will not save it.</p>
+<p>After each step, play it and decide again. If leading a goat about is no fun, the later steps will not save it.</p>
 <h2 id="what-the-cartridge-has-left">What the cartridge has left</h2>
 <table>
 <tbody>
@@ -224,15 +263,15 @@
 </tr>
 <tr>
 <td>Time</td>
-<td>One goat costs a new screen about 8 frames. A second creature on the screen has not been tried</td>
+<td>One goat costs a new screen about 8 frames. Its longest turn, or the grass's, takes 41 ticks of the timer of the 47 set aside. A second creature on the screen has not been tried</td>
 </tr>
 </tbody>
 </table>
 <h2 id="questions">Questions</h2>
 <ol type="1">
 <li>Can you find the goat on grass? It is the hardest place to see it.</li>
-<li>Is it better that the goat follows you, or that you have to lead it with grass and walls?</li>
-<li>Is twenty minutes the right length?</li>
+<li>Is calling the goat right, or should you have to lead it with grass and walls alone?</li>
+<li>How many screens should a game ask you to fill?</li>
 <li>The name: see <a href="brief.html#the-name">the brief</a>.</li>
 </ol>
 
