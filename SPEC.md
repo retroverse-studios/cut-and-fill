@@ -88,6 +88,20 @@ This is Michael's list of 2026-12-21 worked into rules. He agreed to the main on
 - **The map shows where you have been and which screens have a goat.**
 - **A settled goat opens the way to its screen.** From the map you can go only to screens with a goat. The rest you walk to. This takes the place of a key or a portal, and gives each goat a use. At present the map takes you anywhere, for testing.
 
+## The strip above the picture (proposed)
+
+![Today's screen on the left, with the strip on the right, on both sides of the world](look-test/shots/mock-profile.png)
+
+This is a mock-up. The land is the game's own; the strip is not on the cartridge yet. Michael asked for a side view above the cubes, so that you can tell which world you are in while the cubes stay the right way up.
+
+- **It is a side cut through both worlds**, along the row the cursor is on. The upper side is always on top, in green, and the desert always hangs beneath it, in gold.
+- **A small figure shows where you are.** On the upper side it stands. Underneath it hangs head down.
+- A hole right through is a gap in both. A ditch, a hill or a wall shows too.
+- **Fire held turns the strip into the menu**, with each material and how many you have. Also Michael's idea.
+- The line of text stays, since it costs only ten TV lines. The strip says which side you are on, so the words OVER and UNDER can go, and the count goes there.
+
+It fits in the height of a TV picture. Its cost is time: about 30 more TV lines to draw is about a quarter less time to think in, so a new screen would open more slowly. The way round it to try first is to leave the strip black until the new screen is drawn.
+
 ## The herd (proposed)
 
 - **One goat on the screen is the whole herd.** It is drawn in three sizes: a small one for 1 to 3, the one in the look test for 4 to 9, and a large one for 10 or more. The number is on the line of text.

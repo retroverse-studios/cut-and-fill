@@ -171,3 +171,15 @@ From Michael's goats the model worked out a whole game, in `BRIEF.md`: a herd th
 **Tried.** A picture of the under side turned upside down, `look-test/shots/mock-upside-down.png`. The land stops looking like ground and looks like the inside corner of a box. The model's advice is to turn the picture over for a moment as you fall through, then have it the right way up.
 
 **Open.** Which way up the under side is.
+
+## 2026-12-21, session 1 continued: a side view above the picture
+
+**Said.** Michael agreed that the upside-down picture is hard to understand. Could the top few lines be a flat side view, so that the cubes keep their usual look and the side view tells you that you are underneath? Or would that take too much of the screen? If space is tight, the line of text could go, and fire held could bring up a menu.
+
+**Came back.** Mock-ups. Three were drawn:
+
+1. A small side view in the black corner under the cubes, which costs no TV lines. Too small to read.
+2. A strip above the picture, with both worlds solid. Two lumps, with nothing to say which was which.
+3. The same strip as wide as the picture, green over gold, with a figure that stands on top or hangs beneath. This one reads. It is in `SPEC.md` as a proposal.
+
+**Open.** Whether to build it.
