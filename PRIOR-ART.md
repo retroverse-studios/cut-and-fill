@@ -38,4 +38,4 @@ These were found with a web search on 2026-12-21 and have not been played for th
 
 ## The methods and the tools
 
-The picture of 96 by 80 dots is the lab kit's, from this studio's B3/S23. It stands on ways of drawing many sprites in a row that the 2600 scene's programmers worked out. Those people are the experts. People wrote the tools this is built and run with: the [dasm](https://dasm-assembler.github.io/) assembler and the [Stella](https://stella-emu.github.io/) emulator.
+The picture of 96 by 80 dots is the lab kit's, from this studio's B3/S23. It stands on ways of drawing many sprites in a row that the 2600 scene's programmers worked out. Those people are the experts. People wrote the tools this is built and run with: the [dasm](https://dasm-assembler.github.io/) assembler and the [Stella](https://stella-emu.github.io/) emulator. The web page plays the game in Christian Speckner's [6502.ts](https://github.com/6502ts/6502.ts).

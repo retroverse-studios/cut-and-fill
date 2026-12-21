@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cut &amp; Fill, a brief · Cut &amp; Fill</title>
+<meta name="description" content="The idea behind Cut &amp; Fill, what has been tried, and what is still open.">
+<meta property="og:title" content="Cut &amp; Fill, a brief · Cut &amp; Fill">
+<meta property="og:type" content="article">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Tektur:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="page-brief">
+
+<div class="top"><div class="wrap">
+  <a class="brand" href="./">Cut &amp; Fill</a>
+  <nav>
+    <a href="./#play">Play</a>
+    <a href="look-test.html">Guide</a>
+    <a href="brief.html">Brief</a>
+    <a href="journal.html">Journal</a>
+  </nav>
+</div></div>
+
+<header class="doc-head"><div class="wrap">
+  <h1>Cut &amp; Fill, a brief</h1>
+  
+</div></header>
+
+<main class="wrap doc-wrap has-toc">
+  <nav class="toc" aria-label="Contents"><ol><li class="l2"><a href="#what-michael-asked-for">What Michael asked for</a></li><li class="l2"><a href="#what-michael-has-said-since-2026-12-21">What Michael has said since, 2026-12-21</a></li><li class="l2"><a href="#a-world-with-two-sides">A world with two sides</a></li><li class="l2"><a href="#can-it-be-done">Can it be done?</a></li><li class="l2"><a href="#what-the-old-games-teach">What the old games teach</a></li><li class="l2"><a href="#the-name">The name</a></li><li class="l2"><a href="#what-could-make-it-a-game">What could make it a game</a></li><li class="l2"><a href="#known-limits">Known limits</a></li><li class="l2"><a href="#questions">Questions</a></li><li class="l2"><a href="#it-is-not-someone-elses-game">It is not someone else's game</a></li></ol></nav>
+  <article class="doc">
+<p>A block-building game for the Atari 2600: a world of cubes you dig up and put down. It stands beside <a href="https://github.com/retroverse-studios/lot-and-block">Lot &amp; Block</a>, the city builder. That one is a map seen from straight above. This one has height.</p>
+<p><strong>Status, 2026-12-21:</strong> the look test plays, in its fourth build. What Michael has asked for and said is in the first two sections. Everything else here is a proposal.</p>
+<h2 id="what-michael-asked-for">What Michael asked for</h2>
+<ul>
+<li>A block-building game for the 2600, after Minecraft.</li>
+<li>To look at Lot &amp; Block, and at the old Atari games that gave a view in three dimensions, such as <em>Q*bert</em>.</li>
+<li>Many screens. See if it can be done in one, then four, then 64 or more: a full world.</li>
+<li>A name related to Lot &amp; Block. His list: Stack &amp; Block, Block &amp; Stack, Brick &amp; Mortar.</li>
+</ul>
+<h2 id="what-michael-has-said-since-2026-12-21">What Michael has said since, 2026-12-21</h2>
+<table>
+<thead>
+<tr>
+<th>He said</th>
+<th>What was done</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Moving the cursor works, and he likes turning the view</td>
+<td>Kept as they are</td>
+</tr>
+<tr>
+<td>Depth reads well, but height does not: a tower or a hole is hard to see</td>
+<td>Tall things now cast a shadow. The sheet shows the same place flat</td>
+</tr>
+<tr>
+<td>Offer a view from the top and one from the side, beside the 3D one, his favourite</td>
+<td>The sheet: a plan with each column's height as a number, and two side cuts through the cursor. You can build on it</td>
+</tr>
+<tr>
+<td>Do we need a map of the whole world?</td>
+<td>Yes. All 64 screens at a dot a column, with what you have built. Fire goes to a screen</td>
+</tr>
+<tr>
+<td>Every second line might give a kind of colour</td>
+<td>It was built twice, with two inks and with three. He found it made things harder to see, so it is gone: git has it, at 0cc530e</td>
+</tr>
+<tr>
+<td>A limit on depth and height is fine</td>
+<td>8 levels, as before: see Known limits</td>
+</tr>
+<tr>
+<td>Is the world flat or round? The one with two sides works: a 3D <em>Flatland</em></td>
+<td>It has two sides, and you can dig through: see below</td>
+</tr>
+<tr>
+<td>A globe would imply a void in the middle, or strange tunnels, or blocks that change size with depth</td>
+<td>Agreed: no globe</td>
+</tr>
+<tr>
+<td>With more detail in the blocks, a hole should show better, as the absence of any colour</td>
+<td>The sky is black, and so is the inside of a narrow pit</td>
+</tr>
+<tr>
+<td>One colour, and a different texture for each material: dots, dashes, x's, upright lines</td>
+<td>Done. Green on the upper side, gold underneath</td>
+</tr>
+<tr>
+<td>Are there animals, or fire?</td>
+<td>Not yet: see What could make it a game</td>
+</tr>
+</tbody>
+</table>
+<h2 id="a-world-with-two-sides">A world with two sides</h2>
+<p>Take the 64 screens as a sheet of paper and fold it in half. Rows 1 to 4 are the upper side and the other four lie face down beneath them, each screen under its partner. The line of text says which you are on: <code>E4 OVER</code> has <code>E4 UNDER</code> below it.</p>
+<ul>
+<li><strong>The two sides share their lowest cube.</strong> Dig it out and the hole goes right through, taking with it whatever stood over it on the other side. Tap the pick again, or push down, and you come out there. Any cube stops the hole up again.</li>
+<li><strong>The edges join.</strong> East meets west. Walk off the south or the north edge and you go over the rim to the other side.</li>
+<li><strong>The under side is a desert</strong>, with pillars of stone where the upper side has trees, so you can tell at once where you are.</li>
+<li><strong>It costs no memory.</strong> The world is still 64 screens, 32 a side.</li>
+</ul>
+<p>Turned down: a globe, where digging comes out far across the map. As Michael says, it needs a void or odd tunnels in the middle, and a player would have to remember which places are opposite.</p>
+<p>Not decided: whether the under side should play differently, and whether water should pour through a hole.</p>
+<h2 id="can-it-be-done">Can it be done?</h2>
+<p>Yes, at 64 screens. The three steps turned out to be one. The cartridge opens out one screen at a time, and the rest of the world waits in the cartridge's memory. So a second screen costs only its 256 bytes. One screen and 64 run the same code.</p>
+<table>
+<tbody>
+<tr>
+<td>A screen</td>
+<td>8 by 8 columns, 8 cubes high: 512 cubes</td>
+</tr>
+<tr>
+<td>Materials</td>
+<td>8: grass, dirt, stone, wood, leaves, brick, water, sand. Room in the world's memory for 15</td>
+</tr>
+<tr>
+<td>The world</td>
+<td>8 by 8 screens: 64 by 64 columns, 32,768 cubes</td>
+</tr>
+<tr>
+<td>A cube</td>
+<td>12 dots wide and 12 tall, one of 8 materials</td>
+</tr>
+<tr>
+<td>Memory for the world</td>
+<td>16K, half a byte a cube</td>
+</tr>
+<tr>
+<td>Cartridge</td>
+<td>3E: 32K of ROM, about 18K of it used, and 19K of its RAM</td>
+</tr>
+<tr>
+<td>Opening a new screen</td>
+<td>about 48 frames, four fifths of a second</td>
+</tr>
+<tr>
+<td>Opening the sheet, and the map</td>
+<td>two thirds of a second, and about two seconds</td>
+</tr>
+<tr>
+<td>Changing one cube</td>
+<td>a frame or two</td>
+</tr>
+</tbody>
+</table>
+<p>A cartridge of this kind can hold 32K of RAM, so the world could grow to about 110 screens. Past that, only the changes could be kept.</p>
+<h2 id="what-the-old-games-teach">What the old games teach</h2>
+<p><em>Q*bert</em> draws its cubes as lit tops with darker sides, and that is enough for the eye. <em>Crystal Castles</em> and <em>Congo Bongo</em> also set a small figure on a solid place seen at a slant. In each, the picture stays still and the figure moves. That suits this machine: the look test draws a screen once, then redraws only the cube that changed.</p>
+<h2 id="the-name">The name</h2>
+<p><strong>Cut &amp; Fill</strong> is the proposal. It is the earthmover's term for digging soil from one place and using it to build up another. That is the whole game, and it could be its main rule: what you put down is what you dug up. It also sits with the surveyor's terms Lot &amp; Block and Stake &amp; Claim.</p>
+<ul>
+<li><strong>Brick &amp; Mortar</strong> is the best of Michael's list, but people also say it of shops, and the player mostly digs and piles.</li>
+<li><strong>Stack &amp; Block</strong> and <strong>Block &amp; Stack</strong> say what you do, but repeat the Block of Lot &amp; Block and are easy to mix up with it.</li>
+<li><strong>Block &amp; Tackle</strong> is another real term, for lifting gear. It would suit a game about cranes.</li>
+</ul>
+<p>A quick web search on 2026-12-21 found no game called Cut &amp; Fill. It was not a full check, and AtariAge was not searched.</p>
+<h2 id="what-could-make-it-a-game">What could make it a game</h2>
+<ol type="1">
+<li><strong>What you dig is what you have.</strong> Each material has a count. Bricks and planks are made: sand and stone become brick, wood becomes planks.</li>
+<li><strong>Water that moves.</strong> Dig a channel from the sea and it fills. Then a dam, a moat or a canal is something you build because it does something.</li>
+<li><strong>Day and night.</strong> The picture's colour is one number, so dusk costs nothing to draw. What comes at night is open.</li>
+<li><strong>Things to find.</strong> Ore low in the ground, something buried on a far screen.</li>
+<li><strong>Fire.</strong> A material that flickers, spreads through wood and leaves and stops at water, stone or a gap you dig. The rule is a small cellular automaton, as in Firebreak in the <a href="https://github.com/retroverse-studios/hands-on-ca-lab">Hands-on CA Lab</a>.</li>
+<li><strong>Animals.</strong> A creature one cube in size that moves a cube at a time. The cursor already does this, so a few on a screen look possible. Not tried.</li>
+</ol>
+<p>2, 5 and 6 are one idea: cubes that do things by themselves, by looking at their neighbours. A world that carries on around you, and that you shape by digging and building, would be this game's own.</p>
+<p>Proposed order: 1, then 2, then 5, then 6. Only the screen you are on would be alive.</p>
+<h3 id="someone-to-meet">Someone to meet</h3>
+<p>Michael wants it to feel like an open world that you are building, with things in it to interact with: some sort of NPC. Ideas so far, none agreed and none tried:</p>
+<ul>
+<li><strong>Settlers.</strong> Someone wanders in and wants something you can build: a roof, water close by, a wall, a bridge. Build it and they stay, and another comes. You answer by digging and building, so it needs no menus. What they want fits on the line of text.</li>
+<li><strong>Those underneath.</strong> The under side has its own people. Drop a block down a hole and something else may come back up. Some mornings there is a hole you did not dig.</li>
+<li><strong>Animals with one habit each.</strong> A goat climbs one step but not two, so a wall two high is a fence. A mole digs. A beaver dams running water.</li>
+</ul>
+<p>A creature could be one more kind of cube. It would then be drawn, kept in the world and seen on the map by what is there already. A screen you are not on would stand still, and catch up a little when you come back.</p>
+<p>First test proposed: one animal that walks about a screen, climbs one step and not two. It would show whether a moving cube reads as something alive.</p>
+<h3 id="a-reason-to-play-the-goatherd">A reason to play: the goatherd</h3>
+<p>Michael asked whether you could be a farmer of goats, with the size of the goat standing for the number in your herd. This is that idea worked out. It is a proposal; nothing is built.</p>
+<p><strong>You have a herd, and it must eat.</strong> The herd is one goat on the screen. It grows bigger as the herd does, and shrinks if you lose some. The goat wanders by itself.</p>
+<ul>
+<li>Goats eat grass, and grass eaten becomes dirt. It grows back slowly. So you cannot stay where you are, and the open world has a purpose: the next pasture.</li>
+<li>A goat climbs one step but not two. That makes every block matter: two high is a fence, one high is a stair, a row across water is a bridge.</li>
+<li><strong>The two sides have opposite seasons.</strong> When it is winter on top the grass stops growing, and it is summer underneath. Find or dig a way through and take the herd down. In spring, bring it back.</li>
+<li>Something hunts at night. A pen with a wall two high keeps it out, unless you left a gap.</li>
+</ul>
+<p>The score is the size of the herd after some number of years, or you go on for as long as you like. It is building with a purpose, as in Save Mary and The Sentinel, and it owes little to Minecraft: no crafting, no mining for ore, no monsters to fight.</p>
+<p>What it needs, in order: a goat that walks and climbs; grass that is eaten and grows; the herd's size; seasons; a hunter.</p>
+<p>Open: whether seasons on two sides are plain enough to a new player, and whether the goat follows you, or has to be led by leaving it only one way to go.</p>
+<h2 id="known-limits">Known limits</h2>
+<ul>
+<li><strong>One colour.</strong> Materials are told apart by texture alone.</li>
+<li><strong>Height.</strong> 8 levels. Grass is three cubes thick, so from there you can dig 2 and build 5. On the highest cliffs you can dig 5 and build 2. Below the lowest cube is the under side.</li>
+<li><strong>Tall things at the back are cut off</strong> by the top of the picture. In the back corner only one cube above the grass is seen whole; in the front half, all five. Turning the view brings the back to the front, and the sheet shows everything.</li>
+<li><strong>A pit one cube wide is a small black patch</strong> in the 3D view. A wider one is plainer, and the side cuts show either at once.</li>
+<li><strong>It may not run from a Harmony.</strong> That cartridge's manual gives 3E files 4K of RAM, and this one uses 19K. Whether an UnoCart or a PlusCart gives more is not known yet; the kit's <code>tests/3e/HARDWARE.md</code> has a file that shows it. The world in RAM would have to shrink to fit 4K, by keeping only the changes.</li>
+<li><strong>The map draws an unvisited screen as it was made</strong>, so a hole dug through from the other side shows there only after a visit.</li>
+<li><strong>A world is lost when the power goes off</strong>, as in Lot &amp; Block.</li>
+</ul>
+<h2 id="questions">Questions</h2>
+<ol type="1">
+<li>Do the textures tell the materials apart? And do the sheet and the shadows settle the trouble with height? (<code>look-test/README.md</code> lists what to look at.)</li>
+<li>The name.</li>
+<li>A place to make things in peace, or a place with dangers and a goal?</li>
+<li>Is there a figure who walks, or only a cursor? A figure would be a sprite, and it would make the place feel bigger.</li>
+<li>What is the under side for?</li>
+<li>Should it run from a Harmony, at the cost of remembering fewer changes?</li>
+</ol>
+<h2 id="it-is-not-someone-elses-game">It is not someone else's game</h2>
+<p>Cut &amp; Fill takes a kind of game, building with cubes, and no name, creature, picture, sound, text or recipe from Minecraft or any other. <a href="prior-art.html"><code>PRIOR-ART.md</code></a> credits what it learns from.</p>
+
+  </article>
+</main>
+
+<footer><div class="wrap">
+  <p>Cut &amp; Fill is a <a href="https://2600.retroverse.studio/">RetroVerse Studios</a> game for the Atari 2600, made with the help of generative AI models: <a href="ai-use.html">how</a>.
+  This page is made from <code>BRIEF.md</code> in the <a href="https://github.com/retroverse-studios/cut-and-fill">repository</a>.
+  Atari and Atari 2600 are trademarks of their owner, which has no part in this.</p>
+</div></footer>
+</body>
+</html>

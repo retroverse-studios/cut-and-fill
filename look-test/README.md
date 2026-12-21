@@ -13,6 +13,8 @@ make -j9 test   check it against the model (about a minute)
 sh tools/scene_shots.sh     make the pictures in shots/
 ```
 
+It also plays [in the browser](https://cut-and-fill.retroverse.studio/#play), with buttons for the console's switches.
+
 Needs `dasm`, Python 3 and, to play, Stella. In Stella the arrow keys are the stick, the space bar is fire, F1 is SELECT and F2 is RESET (on a Mac laptop, hold Fn too).
 
 | Control | What it does |

@@ -10,3 +10,6 @@ __pycache__/
 
 # the full record of each session, kept on Michael's machine
 journal-raw/
+
+# the web player's build tools
+site/player-src/node_modules/

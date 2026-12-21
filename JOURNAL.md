@@ -95,3 +95,14 @@ On flat or round, the model proposed a world with two sides instead of a globe; 
 From Michael's goats the model worked out a whole game, in `BRIEF.md`: a herd that eats its pasture bare, climbs one step and not two, and winters on the other side of the world.
 
 **Open.** Is that the game?
+
+## 2026-12-21, session 1 continued: in public
+
+**Asked.** Michael: "push it". Then: should there be a first landing page? He had already set up the address, cut-and-fill.retroverse.studio.
+
+**Came back.** A public repository, and a page that plays the look test. The page has two sides, like the world: green at the top, then a slice through the real land with a hole in it, then gold. Its pictures are drawn by the game's own model. In the title, CUT is dug out of the land and FILL is built up in a pond.
+
+**Mistakes.**
+
+- FILL was first piled up on the grass in brick, and could not be read. In the pond it can.
+- The page's emulator showed the solid picture as light and dark bars, because it did not blend one frame into the next enough. It blends more now, and there is a button for the steady picture.

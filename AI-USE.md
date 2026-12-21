@@ -4,13 +4,14 @@ Some people in the Atari 2600 scene would rather not play or support games made 
 
 ## Where the project is
 
-A look test: one cartridge that draws a world of cubes and lets you build in it. There is no manual, web page or painting yet.
+A look test: one cartridge that draws a world of cubes and lets you build in it. It plays on a [web page](https://cut-and-fill.retroverse.studio/). There is no manual or painting yet.
 
 ## What generative AI models did
 
 - **Design.** Wrote the brief, the prior-art list and the README, chose the size of a cube, a screen and the world, and proposed the name Cut & Fill.
 - **Code.** Wrote the 6507 assembly of the look test, and the Python model of the world and the view that makes its tables.
 - **Pictures in the game.** The patterns of the eight materials, the colours, and the shape of the land, all written as sums.
+- **Web page.** Wrote the page and its words, and the script that draws its pictures from the game's own cubes.
 - **Sound.** Chose the numbers of the three sounds.
 - **Tests.** Wrote the tests described below.
 
@@ -24,7 +25,7 @@ I am a long-time watcher of the 2600 scene who makes things with AI. I am not an
 
 ## What AI did not make
 
-The games this one learns from, credited with their makers in [`PRIOR-ART.md`](PRIOR-ART.md), and the ways of drawing on this machine that the 2600 scene's programmers worked out. The [dasm](https://dasm-assembler.github.io/) assembler and the [Stella](https://stella-emu.github.io/) emulator. The lab kit under the look test is this studio's own, made the same way as this game.
+The games this one learns from, credited with their makers in [`PRIOR-ART.md`](PRIOR-ART.md), and the ways of drawing on this machine that the 2600 scene's programmers worked out. The [dasm](https://dasm-assembler.github.io/) assembler and the [Stella](https://stella-emu.github.io/) emulator. The web page plays the game in [6502.ts](https://github.com/6502ts/6502.ts) by Christian Speckner. The lab kit under the look test is this studio's own, made the same way as this game.
 
 ## How the work is checked
 
@@ -32,7 +33,7 @@ The games this one learns from, credited with their makers in [`PRIOR-ART.md`](P
 - I check the work by playing it. I do not review the code line by line; the automated checks below do that job.
 - A script plays the look test in a cycle-exact model of the 6507: it builds towers, digs shafts, bridges a gap, turns the view, walks off every edge from every corner, builds and digs on the flat sheet, travels by the world map, falls through the world and climbs back, and makes 240 random moves. Each time, the picture must match a model written in Python, dot for dot, and every frame must be 262 TV lines.
 
-Mistakes may remain. If you find one, please open an issue or send a pull request.
+Mistakes may remain. If you find one, please [open an issue](https://github.com/retroverse-studios/cut-and-fill/issues) or send a pull request.
 
 ## The project history
 

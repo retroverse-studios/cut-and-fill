@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Journal · Cut &amp; Fill</title>
+<meta name="description" content="What was asked, what came back, what was turned down and why, in the order it happened. Newest at the bottom. Where Michael's words are in quotation marks, only spelling and slips are changed.…">
+<meta property="og:title" content="Journal · Cut &amp; Fill">
+<meta property="og:type" content="article">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Tektur:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="page-journal">
+
+<div class="top"><div class="wrap">
+  <a class="brand" href="./">Cut &amp; Fill</a>
+  <nav>
+    <a href="./#play">Play</a>
+    <a href="look-test.html">Guide</a>
+    <a href="brief.html">Brief</a>
+    <a href="journal.html">Journal</a>
+  </nav>
+</div></div>
+
+<header class="doc-head"><div class="wrap">
+  <h1>Journal</h1>
+  
+</div></header>
+
+<main class="wrap doc-wrap has-toc">
+  <nav class="toc" aria-label="Contents"><ol><li class="l2"><a href="#2026-12-21-session-1-is-it-possible">2026-12-21, session 1: is it possible?</a></li><li class="l2"><a href="#2026-12-21-session-1-continued-height-colour-and-a-map">2026-12-21, session 1 continued: height, colour and a map</a></li><li class="l2"><a href="#2026-12-21-session-1-continued-a-world-with-two-sides">2026-12-21, session 1 continued: a world with two sides</a></li><li class="l2"><a href="#2026-12-21-session-1-continued-back-to-one-colour">2026-12-21, session 1 continued: back to one colour</a></li><li class="l2"><a href="#2026-12-21-session-1-continued-someone-to-meet">2026-12-21, session 1 continued: someone to meet</a></li><li class="l2"><a href="#2026-12-21-session-1-continued-a-reason-to-play">2026-12-21, session 1 continued: a reason to play</a></li><li class="l2"><a href="#2026-12-21-session-1-continued-in-public">2026-12-21, session 1 continued: in public</a></li></ol></nav>
+  <article class="doc">
+<p>What was asked, what came back, what was turned down and why, in the order it happened. Newest at the bottom. Where Michael's words are in quotation marks, only spelling and slips are changed. "The model" is the generative AI model in the session. This is the raw material for a <code>MAKING-OF.md</code> later. The full record of each session is kept on Michael's machine in <code>journal-raw/</code>, which is not in git.</p>
+<h2 id="2026-12-21-session-1-is-it-possible">2026-12-21, session 1: is it possible?</h2>
+<p><strong>Asked.</strong> "I want to create a Minecraft clone for the Atari 2600. So some world block building game." Look at Lot &amp; Block, and at old Atari games with a 3D view: Q*bert, "a weird 3D pyramid". "I like a multiple screen version, perhaps initial 4, but be good to expand into a full world." See if it can be done in one screen, then four, then 64 or more. And a good name: Stack &amp; Block, Block &amp; Stack, Brick &amp; Mortar.</p>
+<p><strong>Came back.</strong> A look test that plays, with all 64 screens; a brief; and a proposed name, Cut &amp; Fill.</p>
+<p><strong>How it got there.</strong></p>
+<ol type="1">
+<li>Four sizes of cube were drawn in Python at the 2600's dot shape. Even the first sketch read as land made of cubes. The 12-dot cube was kept: the 8-dot one was too small to tell materials apart, and the 16-dot one left a screen of only 6 by 6.</li>
+<li>The materials were drawn again with more detail, and got worse: the picture turned to noise. What makes a cube is a nearly solid top, a half-lit left wall and a dark right wall, so every material now keeps to that and differs only in small ways.</li>
+<li>The view falls into triangles, each showing half of one face of one cube. So the program follows a line of sight for each triangle, and changing a cube redraws six triangles and not the screen.</li>
+<li>One, four and 64 screens turned out to be the same program, so the look test went straight to 64.</li>
+</ol>
+<p><strong>Mistakes, found by the tests.</strong></p>
+<ul>
+<li>A screen first took a full second to draw. Wiping the picture, skipping the sky and starting each line of sight at the highest cube brought it to two thirds.</li>
+<li>The frame in which a screen opened was 4 lines too long, which would make a television jump. Three more overruns of a line turned up in the random play. All fixed.</li>
+<li>A short cut for triangles that fit in one byte of the picture was used on the wrong strips, and every screen came out wrong until the test said so.</li>
+<li>The drawing code did not fit in the part of the cartridge that is always in reach. The routine that follows lines of sight is now copied into the cartridge's RAM and run there.</li>
+</ul>
+<p><strong>Decided.</strong> Nothing yet: the name, the look and what kind of game it is are for Michael.</p>
+<p><strong>Open.</strong> The questions in <code>BRIEF.md</code>.</p>
+<h2 id="2026-12-21-session-1-continued-height-colour-and-a-map">2026-12-21, session 1 continued: height, colour and a map</h2>
+<p><strong>Asked.</strong> Michael had played it. "Moving the cursor works, I like the flip option so I can see the screen from the other side." Then: is a map of the world needed? It is "hard to see height perception", so offer a view from the top and one from the side as well, "combined with the 3-D projection (my favourite)", or other ways to show a hole or a tower. Is 2 or 3 deep and 2 or 3 high right? Is the world flat or round, so that digging deep takes you to the other side, or is that too hard to build or to understand? And an idea: the beam goes left to right, so using every second line "may be able to have pseudo colour or something". He also asked whether the project is in git with a journal and an AI-use page. It is.</p>
+<p><strong>Came back.</strong> A second build, with four things added.</p>
+<ul>
+<li><strong>Shadows.</strong> The sun is low on the left, so a tower darkens the ground beside it.</li>
+<li><strong>Two inks</strong>, from his idea. Rows are green and orange in turn. A material that lights only the green rows is green, only the orange ones orange, and both is sand or stone. It costs the console no time while it draws, because the faces were already kept as tables: there are now more tables.</li>
+<li><strong>The sheet</strong>, opened by holding SELECT: a plan with heights as numbers, and two side cuts through the cursor. Building works there too.</li>
+<li><strong>The world map</strong>, by holding SELECT again: a dot a column, with what has been built on it. Fire goes to a screen.</li>
+</ul>
+<p>On flat or round, the model proposed a world with two sides instead of a globe; the reasons are in <code>BRIEF.md</code>.</p>
+<p><strong>Mistakes.</strong></p>
+<ul>
+<li>The new variables grew into the space the processor's stack uses, and the game broke in odd ways. The tests caught it. Four bytes were saved by unpacking a column on top of itself.</li>
+<li>The picture's first line started late, so every frame was a line too long, until a few instructions were moved out of the way.</li>
+<li>On the sheet, moving the cursor while it was blinked off left the side cuts showing the old place.</li>
+<li>One time in a comment was a guess written as a measurement. It was then measured, and corrected.</li>
+</ul>
+<p><strong>Open.</strong> Two inks or one; whether height now reads well enough; flat, two-sided or round; the name.</p>
+<h2 id="2026-12-21-session-1-continued-a-world-with-two-sides">2026-12-21, session 1 continued: a world with two sides</h2>
+<p><strong>Asked.</strong> Michael: "Two sided world works, kinda 3-D version of Flatland." A globe, he pointed out, would need a void in the middle to fall into, or a strange set of tunnels, and by the physics each block further down would have to change size. And with more detail in the blocks, a hole, "absence of any colour", should be more obvious.</p>
+<p><strong>Came back.</strong> A third build.</p>
+<ul>
+<li><strong>The fold.</strong> The model had said a second side needs no memory because both sides share the same cubes. That was wrong: there would be no air underneath to build in. What does work is Michael's earlier remark about a grid mirrored in halves. The 64 screens are folded, 32 over and 32 under, joined at the lowest cube. All the edges now join up as well.</li>
+<li><strong>The hole.</strong> A black sky was not enough, because the walls of a pit still filled it with dots. Now the walls of a narrow pit are left black.</li>
+<li><strong>A third ink, blue</strong>, so that water is water. Three inks also need fewer tables than two did, since a triangle comes every three rows.</li>
+<li><strong>The under side is a desert</strong>, with stone pillars where trees would be. That was the model's idea, so that you can tell the sides apart.</li>
+</ul>
+<p><strong>Mistakes.</strong></p>
+<ul>
+<li>The claim about memory, above.</li>
+<li>The new flat view wrote its eight rows over two bytes it was still using. The tests caught it.</li>
+<li>Breaking through the floor did too much in one frame, and the picture would have jumped. It is now done over two.</li>
+<li>An old fault came to light with the new land: grass four cubes high was drawn as wood on the map.</li>
+</ul>
+<p><strong>Found.</strong> The Harmony's manual gives 3E files 4K of RAM. This cartridge uses 19K, so it may not run from one.</p>
+<p><strong>Open.</strong> What the under side is for; whether to fit a Harmony; three inks or one; the name.</p>
+<h2 id="2026-12-21-session-1-continued-back-to-one-colour">2026-12-21, session 1 continued: back to one colour</h2>
+<p><strong>Asked.</strong> Michael had seen the three inks: "Sadly the multicolour seem to make it harder." He suggested one colour and different textures, such as dots, dashes, x's and vertical lines. He also asked how many block types there are, and whether the world has animals or fire, "just curious of the direction the game is going".</p>
+<p><strong>Came back.</strong> A fourth build. The three inks are gone. Each of the eight materials has a texture, and the three faces of a cube keep their three levels of brightness. With one colour to spend, each side of the world has its own: green over, gold under. Mock-ups were compared first; textures alone, without the levels of brightness, looked flat.</p>
+<p><strong>Learned.</strong> The colour rows cost more than they gave. They drew lines across every cube, at the same spacing on all of them, and the eye followed the lines and not the cubes. The black hole, which was hard to find in three inks, is plain in one.</p>
+<p><strong>Open.</strong> The direction. Proposed: blocks you must dig before you can place, then water that flows, fire that spreads, and animals.</p>
+<h2 id="2026-12-21-session-1-continued-someone-to-meet">2026-12-21, session 1 continued: someone to meet</h2>
+<p><strong>Asked.</strong> Michael is exploring: it should feel like "an open world you are building", but it needs things to interact with, "some sort of NPC concept". He also asked whether the work is being committed often, with a journal, and pushed to GitHub.</p>
+<p><strong>Came back.</strong> Three ideas, written up in <code>BRIEF.md</code> under Someone to meet: settlers who want things built, people on the under side, and animals with one habit each. Nothing was built. The work is committed at each step on this Mac; it is not on GitHub yet.</p>
+<h2 id="2026-12-21-session-1-continued-a-reason-to-play">2026-12-21, session 1 continued: a reason to play</h2>
+<p><strong>Asked.</strong> Michael: "you could be a farmer of goats or something, the size could represent the number in your herd". He has never played Minecraft and is not sure what the attraction is, "but there needs to be a reason to play the game". He does not want a clone, and does want to acknowledge the inspiration. Were there other builder games on the Atari or other old computers?</p>
+<p><strong>Came back.</strong> A look at older builders, now credited in <code>PRIOR-ART.md</code>. In the ones that lasted, building is a way to do something else: get out of the water, look down on an enemy, keep an island fed. The nearest is on this same machine: Save Mary.</p>
+<p>From Michael's goats the model worked out a whole game, in <code>BRIEF.md</code>: a herd that eats its pasture bare, climbs one step and not two, and winters on the other side of the world.</p>
+<p><strong>Open.</strong> Is that the game?</p>
+<h2 id="2026-12-21-session-1-continued-in-public">2026-12-21, session 1 continued: in public</h2>
+<p><strong>Asked.</strong> Michael: "push it". Then: should there be a first landing page? He had already set up the address, cut-and-fill.retroverse.studio.</p>
+<p><strong>Came back.</strong> A public repository, and a page that plays the look test. The page has two sides, like the world: green at the top, then a slice through the real land with a hole in it, then gold. Its pictures are drawn by the game's own model. In the title, CUT is dug out of the land and FILL is built up in a pond.</p>
+<p><strong>Mistakes.</strong></p>
+<ul>
+<li>FILL was first piled up on the grass in brick, and could not be read. In the pond it can.</li>
+<li>The page's emulator showed the solid picture as light and dark bars, because it did not blend one frame into the next enough. It blends more now, and there is a button for the steady picture.</li>
+</ul>
+
+  </article>
+</main>
+
+<footer><div class="wrap">
+  <p>Cut &amp; Fill is a <a href="https://2600.retroverse.studio/">RetroVerse Studios</a> game for the Atari 2600, made with the help of generative AI models: <a href="ai-use.html">how</a>.
+  This page is made from <code>JOURNAL.md</code> in the <a href="https://github.com/retroverse-studios/cut-and-fill">repository</a>.
+  Atari and Atari 2600 are trademarks of their owner, which has no part in this.</p>
+</div></footer>
+</body>
+</html>

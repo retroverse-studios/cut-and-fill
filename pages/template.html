@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{plainTitle}} · Cut &amp; Fill</title>
+<meta name="description" content="{{description}}">
+<meta property="og:title" content="{{plainTitle}} · Cut &amp; Fill">
+<meta property="og:type" content="article">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Tektur:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="page-{{name}}">
+
+<div class="top"><div class="wrap">
+  <a class="brand" href="./">Cut &amp; Fill</a>
+  <nav>
+    <a href="./#play">Play</a>
+    <a href="look-test.html">Guide</a>
+    <a href="brief.html">Brief</a>
+    <a href="journal.html">Journal</a>
+  </nav>
+</div></div>
+
+<header class="doc-head"><div class="wrap">
+  <h1>{{title}}</h1>
+  {{pdf}}
+</div></header>
+
+<main class="wrap doc-wrap{{tocClass}}">
+  {{toc}}
+  <article class="doc">
+{{content}}
+  </article>
+</main>
+
+<footer><div class="wrap">
+  <p>Cut &amp; Fill is a <a href="https://2600.retroverse.studio/">RetroVerse Studios</a> game for the Atari 2600, made with the help of generative AI models: <a href="ai-use.html">how</a>.
+  This page is made from <code>{{from}}</code> in the <a href="{{repo}}">repository</a>.
+  Atari and Atari 2600 are trademarks of their owner, which has no part in this.</p>
+</div></footer>
+</body>
+</html>

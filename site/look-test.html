@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The look test · Cut &amp; Fill</title>
+<meta name="description" content="How to play the Cut &amp; Fill look test, what to look at, and how a 6507 draws a world of cubes.">
+<meta property="og:title" content="The look test · Cut &amp; Fill">
+<meta property="og:type" content="article">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Tektur:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="page-look-test">
+
+<div class="top"><div class="wrap">
+  <a class="brand" href="./">Cut &amp; Fill</a>
+  <nav>
+    <a href="./#play">Play</a>
+    <a href="look-test.html">Guide</a>
+    <a href="brief.html">Brief</a>
+    <a href="journal.html">Journal</a>
+  </nav>
+</div></div>
+
+<header class="doc-head"><div class="wrap">
+  <h1>The look test</h1>
+  
+</div></header>
+
+<main class="wrap doc-wrap has-toc">
+  <nav class="toc" aria-label="Contents"><ol><li class="l2"><a href="#play-it">Play it</a></li><li class="l2"><a href="#what-to-look-at">What to look at</a></li><li class="l2"><a href="#how-it-is-drawn">How it is drawn</a></li></ol></nav>
+  <article class="doc">
+<p>The first ROM. It is here to be looked at: does it read as land made of cubes, and is it good to build with? Nothing runs out and there is no goal.</p>
+<p><img src="assets/pages/look-test-shots-house.png" alt="A brick house by the pond" /></p>
+<h2 id="play-it">Play it</h2>
+<pre><code>make            build build/lookcubes.bin
+make run        play it in Stella
+make -j9 test   check it against the model (about a minute)
+sh tools/scene_shots.sh     make the pictures in shots/</code></pre>
+<p>It also plays <a href="https://cut-and-fill.retroverse.studio/#play">in the browser</a>, with buttons for the console's switches.</p>
+<p>Needs <code>dasm</code>, Python 3 and, to play, Stella. In Stella the arrow keys are the stick, the space bar is fire, F1 is SELECT and F2 is RESET (on a Mac laptop, hold Fn too).</p>
+<table>
+<thead>
+<tr>
+<th>Control</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Stick</td>
+<td>Moves the cursor a cube at a time. Right is down the right-hand edge, down is down the left-hand edge. Off an edge is the next screen, and the world goes on round every edge</td>
+</tr>
+<tr>
+<td>Fire</td>
+<td>Puts down the material shown at the bottom left, or digs if it says PICK. Keep tapping to go up, or down</td>
+</tr>
+<tr>
+<td>The pick, at the bottom of a hole right through</td>
+<td>Goes on to the under side. So does fire held and a push down, whatever is in hand</td>
+</tr>
+<tr>
+<td>Fire held, with left or right</td>
+<td>Chooses the material, or the pick</td>
+</tr>
+<tr>
+<td>Fire held, with up or down</td>
+<td>Lifts the cursor off the ground, to build in the air. It stays at that level until you bring it back to the ground or change screen</td>
+</tr>
+<tr>
+<td>SELECT, a tap</td>
+<td>Turns the view a quarter, to see behind things</td>
+</tr>
+<tr>
+<td>SELECT, held</td>
+<td>The next way of looking: the cubes, the sheet, the world map, and round again</td>
+</tr>
+<tr>
+<td>TV type switch</td>
+<td>Colour: green on the upper side, gold underneath. Black and white: white</td>
+</tr>
+<tr>
+<td>RESET</td>
+<td>Makes the whole land new again</td>
+</tr>
+<tr>
+<td>Left difficulty switch</td>
+<td>B: solid, with a flicker. A: steady, with a dark line under each row and a comb at the left edge</td>
+</tr>
+</tbody>
+</table>
+<p>The eight materials, each with a texture of its own:</p>
+<table>
+<thead>
+<tr>
+<th>Material</th>
+<th>Texture on top</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Grass</td>
+<td>Solid, with dark specks</td>
+</tr>
+<tr>
+<td>Dirt</td>
+<td>Dots</td>
+</tr>
+<tr>
+<td>Stone</td>
+<td>Plain slabs with a dark edge</td>
+</tr>
+<tr>
+<td>Wood</td>
+<td>Upright lines</td>
+</tr>
+<tr>
+<td>Leaves</td>
+<td>Small x's</td>
+</tr>
+<tr>
+<td>Brick</td>
+<td>Rows of dashes</td>
+</tr>
+<tr>
+<td>Water</td>
+<td>Dark, with a wave here and there</td>
+</tr>
+<tr>
+<td>Sand</td>
+<td>A fine chequer</td>
+</tr>
+</tbody>
+</table>
+<p><strong>The sheet.</strong> On the left, the place from straight above, each column with its height as a number. On the right, two side cuts through the cursor: the upper one along the way right and left move it, the lower one along the way up and down do. Everything works here as it does on the cubes.</p>
+<p><img src="assets/pages/look-test-shots-sheet.png" alt="A plan with heights, and two side cuts" /></p>
+<p><strong>The world map.</strong> All 64 screens, a dot a column. The upper half is the upper side and the lower half the under side, as if the map had been unfolded: the partner of a place is as far below the middle as the place is above it. The stick moves the frame and fire goes there.</p>
+<p><img src="assets/pages/look-test-shots-map.png" alt="The world map" /></p>
+<p><strong>The under side.</strong> Dig three cubes down from the grass and you see black: the hole goes right through. Tap once more and you are underneath, in a desert.</p>
+<p><img src="assets/pages/look-test-shots-under.png" alt="The under side" /></p>
+<p>The cursor is a blinking cube of what you are about to put down, or a blinking hole for the pick. The bottom line shows the material, the screen (A1 to H4, OVER or UNDER), the cursor's level and the corner you are looking from.</p>
+<h2 id="what-to-look-at">What to look at</h2>
+<ol type="1">
+<li><strong>The textures.</strong> Can you tell the eight apart without reading the name?</li>
+<li><strong>Holes.</strong> Dig a pit, then one right through. Do they read as holes?</li>
+<li><strong>Going through.</strong> Do you know where you are when you come out? Is the desert enough of a sign?</li>
+<li><strong>The sheet.</strong> Are the numbers any use, or do the side cuts do the whole job?</li>
+<li><strong>SELECT, tapped and held.</strong> Is it easy to get the one you want?</li>
+<li><strong>The cursor.</strong> Grass blinking on grass is still faint. It may need a frame round it.</li>
+<li><strong>The wait at an edge.</strong> Four fifths of a second, drawn left to right. The next screen could be made ready while you stand still.</li>
+</ol>
+<p><img src="assets/pages/look-test-shots-hole.png" alt="A stone tower, a hole right through by the pond, and a pit in front" /></p>
+<h2 id="how-it-is-drawn">How it is drawn</h2>
+<p>A cube seen from above a corner has the outline of a hexagon, so the whole picture falls into triangles: 16 strips across, and in each a triangle every three rows. Each triangle shows half of one face of one cube, or sky. To find out which, the program starts at the eye and steps into the world a cube at a time until it meets something solid. That takes up to 24 steps, and the 6507 does about 300 triangles for a screen.</p>
+<p>This also makes building quick. A cube covers six triangles, so when one changes only those six are drawn again. A tunnel, a bridge or an overhang needs no special case.</p>
+<p><strong>Shadows.</strong> When the triangle is the top of a cube, the program looks towards the sun, up a level and along a column at a time, and if it meets a cube the top is drawn from a darker set. After a change it also draws again the tops the shadow may fall on, a stair of pairs of triangles running down to the right.</p>
+<p><strong>Pits.</strong> When the triangle is part of a wall and there is ground again two or three columns in front of it, the wall is inside a narrow pit, and it is left black. After a change the walls behind it are looked at again too.</p>
+<p><strong>One colour.</strong> Tops are the brightest, left walls about half as bright and right walls nearly dark, whatever the material. Rows of different colours were tried and taken out: they broke up the shapes.</p>
+<p><strong>Two sides.</strong> Column x, y of the 64 has x, 63 - y beneath it. Each keeps its own eight cubes, and when the lowest changes the cartridge changes it in the other as well. If the other side has never been seen there is nothing to change yet; it asks when it is made.</p>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>What</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>tools/blocks.py</code></td>
+<td>The model: the land, the lines of sight, the materials and colours. Makes the cartridge's tables</td>
+</tr>
+<tr>
+<td><code>src/rooms/view.inc</code></td>
+<td>Building, turning, going through, opening out a screen</td>
+</tr>
+<tr>
+<td><code>src/rooms/input.inc</code></td>
+<td>The controls</td>
+</tr>
+<tr>
+<td><code>src/rooms/flat.inc</code></td>
+<td>The sheet, the line of text, and the console's switches</td>
+</tr>
+<tr>
+<td><code>src/rooms/map.inc</code></td>
+<td>The world map</td>
+</tr>
+<tr>
+<td><code>src/ramcode.inc</code></td>
+<td>The line of sight and the shadows, which run inside the cartridge's RAM</td>
+</tr>
+<tr>
+<td><code>src/cart_fixed.inc</code></td>
+<td>Putting a triangle in the picture, and the routine that draws the picture</td>
+</tr>
+<tr>
+<td><code>src/rooms/seed.inc</code></td>
+<td>Clears the world at the start and on RESET</td>
+</tr>
+<tr>
+<td><code>tests/test_look.py</code></td>
+<td>Plays the cartridge beside the model</td>
+</tr>
+</tbody>
+</table>
+<p>It is built on the lab kit, copied into <a href="https://github.com/retroverse-studios/cut-and-fill/tree/main/kit"><code>../kit/</code></a>. The cartridge is 32K of ROM in the 3E format, and uses 19K of its RAM: 1K for the picture, 1K for the screen being shown, 16K for the world and 1K to remember which screens have been made.</p>
+
+  </article>
+</main>
+
+<footer><div class="wrap">
+  <p>Cut &amp; Fill is a <a href="https://2600.retroverse.studio/">RetroVerse Studios</a> game for the Atari 2600, made with the help of generative AI models: <a href="ai-use.html">how</a>.
+  This page is made from <code>look-test/README.md</code> in the <a href="https://github.com/retroverse-studios/cut-and-fill">repository</a>.
+  Atari and Atari 2600 are trademarks of their owner, which has no part in this.</p>
+</div></footer>
+</body>
+</html>

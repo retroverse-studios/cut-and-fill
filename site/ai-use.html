@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How AI was used to make Cut &amp; Fill · Cut &amp; Fill</title>
+<meta name="description" content="Some people in the Atari 2600 scene would rather not play or support games made with AI. This page is here so they can decide with the facts in front of them. It will be updated as the game is built.">
+<meta property="og:title" content="How AI was used to make Cut &amp; Fill · Cut &amp; Fill">
+<meta property="og:type" content="article">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Tektur:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="page-ai-use">
+
+<div class="top"><div class="wrap">
+  <a class="brand" href="./">Cut &amp; Fill</a>
+  <nav>
+    <a href="./#play">Play</a>
+    <a href="look-test.html">Guide</a>
+    <a href="brief.html">Brief</a>
+    <a href="journal.html">Journal</a>
+  </nav>
+</div></div>
+
+<header class="doc-head"><div class="wrap">
+  <h1>How AI was used to make Cut &amp; Fill</h1>
+  
+</div></header>
+
+<main class="wrap doc-wrap">
+  
+  <article class="doc">
+<p>Some people in the Atari 2600 scene would rather not play or support games made with AI. This page is here so they can decide with the facts in front of them. It will be updated as the game is built.</p>
+<h2 id="where-the-project-is">Where the project is</h2>
+<p>A look test: one cartridge that draws a world of cubes and lets you build in it. It plays on a <a href="https://cut-and-fill.retroverse.studio/">web page</a>. There is no manual or painting yet.</p>
+<h2 id="what-generative-ai-models-did">What generative AI models did</h2>
+<ul>
+<li><strong>Design.</strong> Wrote the brief, the prior-art list and the README, chose the size of a cube, a screen and the world, and proposed the name Cut &amp; Fill.</li>
+<li><strong>Code.</strong> Wrote the 6507 assembly of the look test, and the Python model of the world and the view that makes its tables.</li>
+<li><strong>Pictures in the game.</strong> The patterns of the eight materials, the colours, and the shape of the land, all written as sums.</li>
+<li><strong>Web page.</strong> Wrote the page and its words, and the script that draws its pictures from the game's own cubes.</li>
+<li><strong>Sound.</strong> Chose the numbers of the three sounds.</li>
+<li><strong>Tests.</strong> Wrote the tests described below.</li>
+</ul>
+<p>More than one model may be used as the work goes on.</p>
+<h2 id="what-i-did">What I did</h2>
+<p>I brought the idea: a block-building game for the 2600, seen in three dimensions as some of the old games were, on many screens that grow into a full world, and a sister to Lot &amp; Block. After playing the first build I asked for a map of the world and for flat views, from the top and from the side, because heights and holes were hard to read. I also suggested using every second TV line to get more colour, which was tried with two and with three; I found it made the cubes harder to read, and asked for one colour with a different texture for each material. I asked whether the world is flat or round, and chose the one with two sides. I also said that a hole should show as the absence of any colour.</p>
+<p>I am a long-time watcher of the 2600 scene who makes things with AI. I am not an expert on this machine. The people credited in <a href="prior-art.html"><code>PRIOR-ART.md</code></a> are.</p>
+<h2 id="what-ai-did-not-make">What AI did not make</h2>
+<p>The games this one learns from, credited with their makers in <a href="prior-art.html"><code>PRIOR-ART.md</code></a>, and the ways of drawing on this machine that the 2600 scene's programmers worked out. The <a href="https://dasm-assembler.github.io/">dasm</a> assembler and the <a href="https://stella-emu.github.io/">Stella</a> emulator. The web page plays the game in <a href="https://github.com/6502ts/6502.ts">6502.ts</a> by Christian Speckner. The lab kit under the look test is this studio's own, made the same way as this game.</p>
+<h2 id="how-the-work-is-checked">How the work is checked</h2>
+<ul>
+<li>I play the builds: in Stella, in the browser, and from a Harmony cartridge on a real Atari 2600, early in the build and again when a game is finished. I also have an UnoCart and a Wi-Fi cartridge and plan to test on those. I played the first look test on 2026-12-21: moving the cursor works, I like turning the view, and it was hard to see how high or deep something was. The shadows, the flat views and the map were made because of that.</li>
+<li>I check the work by playing it. I do not review the code line by line; the automated checks below do that job.</li>
+<li>A script plays the look test in a cycle-exact model of the 6507: it builds towers, digs shafts, bridges a gap, turns the view, walks off every edge from every corner, builds and digs on the flat sheet, travels by the world map, falls through the world and climbs back, and makes 240 random moves. Each time, the picture must match a model written in Python, dot for dot, and every frame must be 262 TV lines.</li>
+</ul>
+<p>Mistakes may remain. If you find one, please <a href="https://github.com/retroverse-studios/cut-and-fill/issues">open an issue</a> or send a pull request.</p>
+<h2 id="the-project-history">The project history</h2>
+<p>The commits carry a co-author line that names the model which helped. Treat the whole of <em>Cut &amp; Fill</em> as made with AI help.</p>
+<p>More of this kind of work is at <a href="https://2600.retroverse.studio/">2600.retroverse.studio</a> and <a href="https://worlds.retroverse.studio/">worlds.retroverse.studio</a>, and the way of working is the subject of the book <a href="https://michael-borck.github.io/design-the-game-direct-ai/"><em>Design the Game, Direct the AI</em></a>.</p>
+
+  </article>
+</main>
+
+<footer><div class="wrap">
+  <p>Cut &amp; Fill is a <a href="https://2600.retroverse.studio/">RetroVerse Studios</a> game for the Atari 2600, made with the help of generative AI models: <a href="ai-use.html">how</a>.
+  This page is made from <code>AI-USE.md</code> in the <a href="https://github.com/retroverse-studios/cut-and-fill">repository</a>.
+  Atari and Atari 2600 are trademarks of their owner, which has no part in this.</p>
+</div></footer>
+</body>
+</html>

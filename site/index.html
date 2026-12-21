@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cut &amp; Fill: a block-building game for the Atari 2600</title>
+<meta name="description" content="A world of cubes to dig up and build with on the Atari 2600. Dig right through it and you come out underneath. An early look test plays in the browser.">
+<meta property="og:title" content="Cut &amp; Fill: Atari 2600">
+<meta property="og:description" content="A world of cubes to dig up and build with. Dig right through it and you come out underneath. An early look test plays in the browser.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://cut-and-fill.retroverse.studio/assets/house.png">
+<meta property="og:url" content="https://cut-and-fill.retroverse.studio/">
+<link rel="canonical" href="https://cut-and-fill.retroverse.studio/">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Tektur:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="hero"><div class="wrap">
+  <h1 class="unseen">Cut &amp; Fill</h1>
+  <img class="px" src="assets/title.png" width="896" height="520" alt="A square of green land made of cubes. The word CUT is dug out of it in black, and the word FILL is built up in a pond.">
+  <div class="say">
+    <p class="lede">A block-building game for the Atari 2600. Dig the land up a cube at a time, build with it, and come out on the other side.</p>
+    <p class="state">This is an early look test. You can dig, build and explore, but there is no goal yet. The name is a working title.</p>
+  </div>
+</div></header>
+
+<main>
+<div class="wrap">
+
+<section id="play">
+  <h2>Play the look test</h2>
+  <p>It runs here in a 2600 emulator. Move the cursor with the arrow keys and press Space to put a cube down. If the picture flickers too much for you, use the steady one.</p>
+  <div class="screen" id="screen" tabindex="0" aria-label="The game screen. Click it, then use the arrow keys and Space.">
+    <canvas id="tv"></canvas>
+    <div class="cover" id="cover">
+      <button class="btn go" id="power" type="button">Switch on</button>
+      <span class="small" id="status">Click the screen to use the keys.</span>
+    </div>
+  </div>
+  <div class="switches" role="group" aria-label="Console switches">
+    <button class="btn" id="select" type="button" disabled>SELECT</button>
+    <button class="btn" id="reset" type="button" disabled>RESET</button>
+    <button class="btn" id="colour" type="button" disabled>Black and white</button>
+    <button class="btn" id="steady" type="button" disabled>Steady picture</button>
+    <button class="btn" id="sound" type="button">Sound on</button>
+  </div>
+  <dl class="keys">
+    <div><dt>Arrows</dt><dd>Move the cursor. Off the edge is the next screen.</dd></div>
+    <div><dt>Space</dt><dd>Put a cube down, or dig one out when it says PICK.</dd></div>
+    <div><dt>Space + ← →</dt><dd>Choose what to build with, or the pick.</dd></div>
+    <div><dt>Space + ↑ ↓</dt><dd>Lift the cursor to build in the air, or bring it down.</dd></div>
+    <div><dt>SELECT, tap</dt><dd>Turn the view a quarter, to see behind things.</dd></div>
+    <div><dt>SELECT, hold</dt><dd>See the place flat, then the map of the world.</dd></div>
+  </dl>
+  <p class="small"><a href="cut-and-fill.bin" download>Download the ROM</a> (32K, cartridge type 3E) to play in Stella. It uses 19K of cartridge RAM, more than a Harmony's manual allows for this type, so it may not run from one. <a href="look-test.html">The full guide</a> has every control. A gamepad works here too. On a phone, drag on the left half of the picture to move, and touch the right half for fire.</p>
+</section>
+
+<section>
+  <h2>Eight materials, one colour</h2>
+  <p>Each material has a texture of its own, and the three faces of a cube keep three levels of brightness. Extra colours were tried twice. They made the cubes harder to see, so they came out.</p>
+  <div class="mats">
+    <figure><img class="px" src="assets/mat-grass.png" width="144" height="132" alt="" loading="lazy"><figcaption>Grass</figcaption></figure>
+    <figure><img class="px" src="assets/mat-dirt.png" width="144" height="132" alt="" loading="lazy"><figcaption>Dirt</figcaption></figure>
+    <figure><img class="px" src="assets/mat-stone.png" width="144" height="132" alt="" loading="lazy"><figcaption>Stone</figcaption></figure>
+    <figure><img class="px" src="assets/mat-wood.png" width="144" height="132" alt="" loading="lazy"><figcaption>Wood</figcaption></figure>
+    <figure><img class="px" src="assets/mat-leaf.png" width="144" height="132" alt="" loading="lazy"><figcaption>Leaves</figcaption></figure>
+    <figure><img class="px" src="assets/mat-brick.png" width="144" height="132" alt="" loading="lazy"><figcaption>Brick</figcaption></figure>
+    <figure><img class="px" src="assets/mat-water.png" width="144" height="132" alt="" loading="lazy"><figcaption>Water</figcaption></figure>
+    <figure><img class="px" src="assets/mat-sand.png" width="144" height="132" alt="" loading="lazy"><figcaption>Sand</figcaption></figure>
+  </div>
+</section>
+
+<section>
+  <h2>Three ways to look</h2>
+  <p>The cubes are the main view. A tower or a pit can be hard to judge from one corner, so the same place can be seen flat, and you can build there too. The map shows all 64 screens with what you have built on them.</p>
+  <div class="pair">
+    <figure><img class="px shot" src="assets/sheet.png" width="640" height="424" alt="A plan of one screen with a number for the height of each column, and two side cuts beside it" loading="lazy"><figcaption>The sheet: a plan with heights, and two cuts through the cursor.</figcaption></figure>
+    <figure><img class="px shot" src="assets/map.png" width="640" height="424" alt="A square map of the world, with land and seas in different textures" loading="lazy"><figcaption>The world: a dot for each column of cubes.</figcaption></figure>
+  </div>
+</section>
+
+</div>
+
+<div class="slice">
+  <div class="wrap"><p class="over">Over: grass, trees and lakes</p></div>
+  <img class="px" src="assets/cut.png" width="1024" height="240" alt="The world cut through from west to east. Green land with trees and water on top, gold desert hanging upside down beneath it, and one hole that goes right through.">
+  <div class="wrap"><p class="below">Under: a desert, with pillars of stone</p></div>
+</div>
+
+<div class="under"><div class="wrap">
+
+<section>
+  <div class="beside">
+    <div>
+      <h2>The other side</h2>
+      <p>The world is not round. It is flat, with a side above and a side below, and the two share their lowest cube. The picture above is a slice of the real one.</p>
+      <p>Dig down through the grass until you see black. That is a hole right through. Dig once more and you are underneath, in a gold desert, with 32 more screens to walk across.</p>
+    </div>
+    <img class="px shot" src="assets/under.png" width="640" height="424" alt="The under side: a gold desert of cubes with stone pillars" loading="lazy">
+  </div>
+</section>
+
+<section>
+  <h2>What it might become</h2>
+  <p>It needs a reason to play, and that is not settled. One idea is that you keep goats. The herd eats the grass bare, so you have to find it more. A goat climbs one step but not two, so two cubes make a fence, one makes a stair and a row makes a bridge. When winter comes on top, you dig a way through and take the herd to the summer underneath.</p>
+  <p>None of that is built. <a href="brief.html">The brief</a> has this idea and the others, and <a href="journal.html">the journal</a> records what was tried and what was thrown away.</p>
+</section>
+
+<section>
+  <h2>What inspired it</h2>
+  <p>Minecraft is where the idea began. The way a cube looks on this machine comes from Q*bert. The nearest relative is another 2600 game, Tod Frye's Save Mary, where you stack blocks so that Mary can climb out of a flood.</p>
+  <p><a href="prior-art.html">The full list of credits</a> names each game, who made it and what was learned from it. Cut &amp; Fill uses no code, names, pictures or sounds from any of them.</p>
+</section>
+
+<section>
+  <h2>How it is made</h2>
+  <p>Cut &amp; Fill is made with the help of generative AI models, under the direction of Michael Borck. The models wrote the brief, the 6507 assembly, the tests and this page. Michael brought the idea, decides what the game is, and checks the work by playing it. <a href="ai-use.html">How AI is used</a> says which parts the models made and how the work is checked.</p>
+  <p>The browser player is <a href="https://github.com/6502ts/6502.ts">6502.ts</a> by Christian Speckner, MIT licence. The code is on <a href="https://github.com/retroverse-studios/cut-and-fill">GitHub</a> under the MIT licence, and the documents and pictures are CC BY-NC-SA 4.0.</p>
+</section>
+
+</div>
+
+<footer><div class="wrap">
+  <p>Cut &amp; Fill is a <a href="https://2600.retroverse.studio/">RetroVerse Studios</a> game for the Atari 2600, and a sister to <a href="https://lot-and-block.retroverse.studio/">Lot &amp; Block</a>.
+  See also <a href="https://worlds.retroverse.studio/">Cartridge Worlds</a> and the book <a href="https://michael-borck.github.io/design-the-game-direct-ai/"><em>Design the Game, Direct the AI</em></a>.
+  Atari, Atari 2600, Minecraft, Q*bert and Save Mary are trademarks of their owners, which have no part in this.</p>
+</div></footer>
+</div>
+</main>
+
+<script src="player/player.js"></script>
+<script>
+(function () {
+  'use strict';
+  var screen = document.getElementById('screen');
+  var cover = document.getElementById('cover');
+  var power = document.getElementById('power');
+  var note = document.getElementById('status');
+  var select = document.getElementById('select');
+  var reset = document.getElementById('reset');
+  var colour = document.getElementById('colour');
+  var sound = document.getElementById('sound');
+  var steady = document.getElementById('steady');
+  if (!window.CutFillPlayer) {           // the player's script did not arrive
+    power.disabled = true;
+    note.textContent = 'The player did not load. Reload the page to try again.';
+    return;
+  }
+  var player = window.CutFillPlayer.mount({
+    canvas: document.getElementById('tv'),
+    rom: 'cut-and-fill.bin',
+    worker: 'player/worker.js',
+    keys: screen
+  });
+  power.addEventListener('click', function () {
+    power.disabled = true;
+    note.textContent = 'Loading...';
+    player.start().then(function () {
+      cover.hidden = true;
+      select.disabled = reset.disabled = colour.disabled = steady.disabled = false;
+      screen.focus();
+    }).catch(function (e) {
+      power.disabled = false;
+      note.textContent = 'The emulator could not start: ' + e.message;
+    });
+  });
+  // SELECT and RESET are held while the button is down, as on the console,
+  // and for a tenth of a second at least: the game reads them once a frame.
+  function hold(button, press) {
+    var since = 0, isDown = false;
+    function down(e) { e.preventDefault(); if (!isDown) { isDown = true; since = Date.now(); press(true); } }
+    function up() {
+      if (!isDown) return;
+      isDown = false;
+      setTimeout(function () { press(false); }, Math.max(0, 100 - (Date.now() - since)));
+      screen.focus();
+    }
+    button.addEventListener('pointerdown', down);
+    button.addEventListener('pointerup', up);
+    button.addEventListener('pointerleave', up);
+    button.addEventListener('keydown', function (e) { if (e.key === ' ' || e.key === 'Enter') down(e); });
+    button.addEventListener('keyup', up);
+  }
+  hold(select, function (on) { player.select(on); });
+  hold(reset, function (on) { player.reset(on); });
+  // The TV type switch: green and gold, or white.
+  var flipped = false;
+  colour.addEventListener('click', function () {
+    flipped = !flipped;
+    player.colour(flipped);
+    colour.textContent = flipped ? 'Colour' : 'Black and white';
+    screen.focus();
+  });
+  // The left difficulty switch: solid with a flicker, or steady with dark lines.
+  var isSteady = false;
+  steady.addEventListener('click', function () {
+    isSteady = !isSteady;
+    player.steady(isSteady);
+    steady.textContent = isSteady ? 'Solid picture' : 'Steady picture';
+    screen.focus();
+  });
+  var soundOn = true;
+  sound.addEventListener('click', function () {
+    soundOn = !soundOn;
+    player.sound(soundOn);
+    sound.textContent = soundOn ? 'Sound on' : 'Sound off';
+    screen.focus();
+  });
+  // The arrow keys and Space must not scroll the page while the game has them.
+  screen.addEventListener('keydown', function (e) {
+    if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', ' '].indexOf(e.key) !== -1) e.preventDefault();
+  });
+  window.addEventListener('resize', function () { player.resize(); });
+  // ?on switches on without a click, for checking the page.
+  if (/[?&]on\b/.test(location.search)) power.click();
+})();
+</script>
+</body>
+</html>

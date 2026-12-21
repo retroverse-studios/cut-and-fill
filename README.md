@@ -2,12 +2,18 @@
 
 A block-building game for the **Atari 2600**, seen from above one corner. You dig cubes out of the land and put cubes down, one at a time, and walk from screen to screen across a world of 64. The world has two sides: dig right through it and you come out underneath. No ARM chip in the cartridge: the console's own processor draws every cube. *Cut & Fill* is a working title.
 
+**[Play the look test in your browser](https://cut-and-fill.retroverse.studio/)**
+
 **Status, 2026-12-21:** a first look test. You can walk right round the world, dig, fall through to the under side, build with eight materials, lift the cursor to build in the air, and turn the view to see behind things. SELECT held down shows the same place flat, as a plan and two side cuts, and then a map of the whole world. There is no game in it yet: nothing runs out and nothing is asked of you.
 
 ![The first screen: grass, a pond and a tree](look-test/shots/start.png)
 ![The same screen with a brick house built on it by joystick](look-test/shots/house.png)
 ![The under side, a desert with pillars of stone](look-test/shots/under.png)
 ![The world map](look-test/shots/map.png)
+
+## The web page
+
+The page is in [`site/`](site/) and is published when `main` is pushed. `sh tools/site.sh` brings it up to date: the ROM, the pictures drawn from the game's own cubes by [`tools/site_art.py`](tools/site_art.py), and the pages made from these documents by the studio's [landing kit](https://github.com/retroverse-studios/landing-kit). `sh tools/site.sh check` says what is out of date.
 
 ## Read
 
