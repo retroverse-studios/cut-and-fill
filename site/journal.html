@@ -21,6 +21,7 @@
   <nav>
     <a href="./#play">Play</a>
     <a href="look-test.html">Guide</a>
+    <a href="spec.html">The plan</a>
     <a href="brief.html">Brief</a>
     <a href="journal.html">Journal</a>
   </nav>
@@ -32,7 +33,7 @@
 </div></header>
 
 <main class="wrap doc-wrap has-toc">
-  <nav class="toc" aria-label="Contents"><ol><li class="l2"><a href="#2026-12-21-session-1-is-it-possible">2026-12-21, session 1: is it possible?</a></li><li class="l2"><a href="#2026-12-21-session-1-continued-height-colour-and-a-map">2026-12-21, session 1 continued: height, colour and a map</a></li><li class="l2"><a href="#2026-12-21-session-1-continued-a-world-with-two-sides">2026-12-21, session 1 continued: a world with two sides</a></li><li class="l2"><a href="#2026-12-21-session-1-continued-back-to-one-colour">2026-12-21, session 1 continued: back to one colour</a></li><li class="l2"><a href="#2026-12-21-session-1-continued-someone-to-meet">2026-12-21, session 1 continued: someone to meet</a></li><li class="l2"><a href="#2026-12-21-session-1-continued-a-reason-to-play">2026-12-21, session 1 continued: a reason to play</a></li><li class="l2"><a href="#2026-12-21-session-1-continued-in-public">2026-12-21, session 1 continued: in public</a></li></ol></nav>
+  <nav class="toc" aria-label="Contents"><ol><li class="l2"><a href="#2026-12-21-session-1-is-it-possible">2026-12-21, session 1: is it possible?</a></li><li class="l2"><a href="#2026-12-21-session-1-continued-height-colour-and-a-map">2026-12-21, session 1 continued: height, colour and a map</a></li><li class="l2"><a href="#2026-12-21-session-1-continued-a-world-with-two-sides">2026-12-21, session 1 continued: a world with two sides</a></li><li class="l2"><a href="#2026-12-21-session-1-continued-back-to-one-colour">2026-12-21, session 1 continued: back to one colour</a></li><li class="l2"><a href="#2026-12-21-session-1-continued-someone-to-meet">2026-12-21, session 1 continued: someone to meet</a></li><li class="l2"><a href="#2026-12-21-session-1-continued-a-reason-to-play">2026-12-21, session 1 continued: a reason to play</a></li><li class="l2"><a href="#2026-12-21-session-1-continued-in-public">2026-12-21, session 1 continued: in public</a></li><li class="l2"><a href="#2026-12-21-session-1-continued-the-first-goat">2026-12-21, session 1 continued: the first goat</a></li></ol></nav>
   <article class="doc">
 <p>What was asked, what came back, what was turned down and why, in the order it happened. Newest at the bottom. Where Michael's words are in quotation marks, only spelling and slips are changed. "The model" is the generative AI model in the session. This is the raw material for a <code>MAKING-OF.md</code> later. The full record of each session is kept on Michael's machine in <code>journal-raw/</code>, which is not in git.</p>
 <h2 id="2026-12-21-session-1-is-it-possible">2026-12-21, session 1: is it possible?</h2>
@@ -111,6 +112,23 @@
 <li>FILL was first piled up on the grass in brick, and could not be read. In the pond it can.</li>
 <li>The page's emulator showed the solid picture as light and dark bars, because it did not blend one frame into the next enough. It blends more now, and there is a button for the steady picture.</li>
 </ul>
+<h2 id="2026-12-21-session-1-continued-the-first-goat">2026-12-21, session 1 continued: the first goat</h2>
+<p><strong>Asked.</strong> Would he like the first goat built? Michael: "On the whole goat thing, yes", and make sure it is documented: the journal, a specification, the commit messages and the README. And: is Cut &amp; Fill still the best name, "perhaps goat-herder or something else"?</p>
+<p><strong>Came back.</strong> A fifth build, with one goat that wanders, eats grass and climbs one step but not two. A specification, <code>SPEC.md</code>, which marks every rule as built or only proposed. And three names to think about, in <code>BRIEF.md</code>.</p>
+<p><strong>How it got there.</strong></p>
+<ol type="1">
+<li>The goat was drawn first in the Python model, at 12 dots by 11. On dirt it was a goat at once. On grass it was lost, bright on bright. A dark goat was plain on grass and lost on dirt. So it is dark on bright ground and bright on dark ground.</li>
+<li>Both sprites are taken up by the picture, so the goat had to be part of the picture. It is mixed in as each triangle is worked out, and the same line of sight that finds the cubes says whether the goat is hidden.</li>
+<li>The console's memory was nearly full, with 3 bytes free. The goat needed 13. Ten were found in the kit's multiply, which this cartridge does not use.</li>
+</ol>
+<p><strong>Mistakes, found by the tests.</strong></p>
+<ul>
+<li>The light and dark pictures were the wrong way round.</li>
+<li>The right half of the goat was a row out, from a carry lost in an addition.</li>
+<li>A triangle with the goat in it took longer than the time set aside, and the frame ran over. Setting aside more for every triangle made a new screen a third slower, so now only the two strips the goat is in get the longer time.</li>
+</ul>
+<p><strong>Found.</strong> At least two games are called Goat Herder already.</p>
+<p><strong>Open.</strong> The name. Whether the goat can be seen well enough on grass. Whether it should follow you or be led.</p>
 
   </article>
 </main>

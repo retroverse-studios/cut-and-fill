@@ -1,12 +1,13 @@
 # Cut & Fill
 
-A block-building game for the **Atari 2600**, seen from above one corner. You dig cubes out of the land and put cubes down, one at a time, and walk from screen to screen across a world of 64. The world has two sides: dig right through it and you come out underneath. No ARM chip in the cartridge: the console's own processor draws every cube. *Cut & Fill* is a working title.
+A game of goats and cubes for the **Atari 2600**, seen from above one corner. You look after a herd that eats the grass bare and climbs one step but never two, and you shape the land for it. You dig cubes out of the land and put cubes down, one at a time, and walk from screen to screen across a world of 64. The world has two sides: dig right through it and you come out underneath. No ARM chip in the cartridge: the console's own processor draws every cube. *Cut & Fill* is a working title.
 
 **[Play the look test in your browser](https://cut-and-fill.retroverse.studio/)**
 
-**Status, 2026-12-21:** a first look test. You can walk right round the world, dig, fall through to the under side, build with eight materials, lift the cursor to build in the air, and turn the view to see behind things. SELECT held down shows the same place flat, as a plan and two side cuts, and then a map of the whole world. There is no game in it yet: nothing runs out and nothing is asked of you.
+**Status, 2026-12-21:** a look test, in its fifth build. You can walk right round the world, dig, fall through to the under side, build with eight materials, lift the cursor to build in the air, and turn the view to see behind things. SELECT held down shows the same place flat, as a plan and two side cuts, and then a map of the whole world. The first goat lives by the pond: it wanders, eats grass, climbs single steps and stays behind a wall two high. There is no goal in it yet. [`SPEC.md`](SPEC.md) says what is built and what is only planned.
 
 ![The first screen: grass, a pond and a tree](look-test/shots/start.png)
+![The goat, with bare ground behind it where it has eaten](look-test/shots/goat.png)
 ![The same screen with a brick house built on it by joystick](look-test/shots/house.png)
 ![The under side, a desert with pillars of stone](look-test/shots/under.png)
 ![The world map](look-test/shots/map.png)
@@ -19,6 +20,7 @@ The page is in [`site/`](site/) and is published when `main` is pushed. `sh tool
 
 | File | What |
 | --- | --- |
+| [`SPEC.md`](SPEC.md) | The game, rule by rule: what is built, what is proposed, and in what order |
 | [`BRIEF.md`](BRIEF.md) | The idea, what the look test found, the name, and the open questions |
 | [`look-test/README.md`](look-test/README.md) | How to build and play it, what to look at, and how the drawing works |
 | [`PRIOR-ART.md`](PRIOR-ART.md) | The games this one learns from, and their makers |

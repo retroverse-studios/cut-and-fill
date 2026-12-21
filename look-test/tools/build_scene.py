@@ -25,7 +25,14 @@ def frame(self, stick="", fire=False, reset=False, select=False):
 
 
 T.Lab2.frame = frame
-c = T.Cubes()
+c = T.Cubes(goat=True)          # the presses must suit a world with the goat in it
+
+
+def clear(i, j):
+    """Wait while the goat is in the way."""
+    while (c.z("GOP") & 7, c.z("GOP") >> 4) == (i, j): c.lab.frames(4)
+
+
 c.lab.frames(80)
 marks = [c.lab.n]
 if os.environ.get("SCENE") in ("hole", "under"):   # a tower, a pit two deep, and a hole right through
@@ -34,7 +41,7 @@ if os.environ.get("SCENE") in ("hole", "under"):   # a tower, a pit two deep, an
     c.tool(0)
     for i, j, n in ((6, 6, 2), (4, 6, 3), (4, 5, 3)):
         c.go(i, j)
-        for _ in range(n): c.change(0)
+        for _ in range(n): clear(i, j); c.settle(); c.change(0)
     if os.environ["SCENE"] == "under":
         c.lab.press(fire=True); c.lab.frames(3); c.settle(); c.go(7, 7)
     else: c.go(0, 7)
@@ -48,7 +55,7 @@ def put(i, j, upto, m):
     c.go(i, j); c.tool(m)
     n = 0
     while c.z("CZ") <= upto and n < 8:
-        z = c.z("CZ"); c.tap(); n += 1
+        z = c.z("CZ"); clear(i, j); c.settle(); c.tap(); n += 1
         if c.z("CZ") == z: break
 
 

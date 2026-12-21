@@ -11,6 +11,7 @@ shoot() {       # name, ROM, frame, presses
 }
 last() { tr ' ' '\n' < "$1" | tail -1 | sed 's/.*-//'; }
 shoot start build/lookcubes.bin 110 "" &
+shoot goat build/lookcubes.bin 470 "" &
 shoot map build/open2.bin 296 "" &
 (python3 tools/build_scene.py > build/house.txt 2>/dev/null
  shoot house build/lookcubes.bin $(($(last build/house.txt) + 40)) "$(cat build/house.txt)") &

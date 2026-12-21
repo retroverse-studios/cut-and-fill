@@ -2,7 +2,7 @@
 
 A block-building game for the Atari 2600: a world of cubes you dig up and put down. It stands beside [Lot & Block](https://github.com/retroverse-studios/lot-and-block), the city builder. That one is a map seen from straight above. This one has height.
 
-**Status, 2026-12-21:** the look test plays, in its fourth build. What Michael has asked for and said is in the first two sections. Everything else here is a proposal.
+**Status, 2026-12-21:** the look test plays, in its fifth build, with one goat in it. The rules are in [`SPEC.md`](SPEC.md). What Michael has asked for and said is in the first two sections. Everything else here is a proposal.
 
 ## What Michael asked for
 
@@ -25,7 +25,10 @@ A block-building game for the Atari 2600: a world of cubes you dig up and put do
 | A globe would imply a void in the middle, or strange tunnels, or blocks that change size with depth | Agreed: no globe |
 | With more detail in the blocks, a hole should show better, as the absence of any colour | The sky is black, and so is the inside of a narrow pit |
 | One colour, and a different texture for each material: dots, dashes, x's, upright lines | Done. Green on the upper side, gold underneath |
-| Are there animals, or fire? | Not yet: see What could make it a game |
+| Are there animals, or fire? | A goat. No fire |
+| It should feel like an open world you are building, with things to interact with, some sort of NPC | The goat is the first |
+| You could be a farmer of goats, and the goat's size could stand for the number in the herd. There has to be a reason to play | He said yes to it: [`SPEC.md`](SPEC.md) |
+| It must not be a clone of Minecraft, but the inspiration should be acknowledged | See It is not someone else's game, and [`PRIOR-ART.md`](PRIOR-ART.md) |
 
 ## A world with two sides
 
@@ -51,8 +54,8 @@ Yes, at 64 screens. The three steps turned out to be one. The cartridge opens ou
 | The world | 8 by 8 screens: 64 by 64 columns, 32,768 cubes |
 | A cube | 12 dots wide and 12 tall, one of 8 materials |
 | Memory for the world | 16K, half a byte a cube |
-| Cartridge | 3E: 32K of ROM, about 18K of it used, and 19K of its RAM |
-| Opening a new screen | about 48 frames, four fifths of a second |
+| Cartridge | 3E: 32K of ROM, about 24K of it used, and 19K of its RAM |
+| Opening a new screen | about 56 frames, nearly a second |
 | Opening the sheet, and the map | two thirds of a second, and about two seconds |
 | Changing one cube | a frame or two |
 
@@ -64,13 +67,21 @@ A cartridge of this kind can hold 32K of RAM, so the world could grow to about 1
 
 ## The name
 
-**Cut & Fill** is the proposal. It is the earthmover's term for digging soil from one place and using it to build up another. That is the whole game, and it could be its main rule: what you put down is what you dug up. It also sits with the surveyor's terms Lot & Block and Stake & Claim.
+**Cut & Fill** was the first proposal, and is the working title. It is the earthmover's term for digging soil from one place and using it to build up another. That is the whole game, and it could be its main rule: what you put down is what you dug up. It also sits with the surveyor's terms Lot & Block and Stake & Claim.
 
 - **Brick & Mortar** is the best of Michael's list, but people also say it of shops, and the player mostly digs and piles.
 - **Stack & Block** and **Block & Stack** say what you do, but repeat the Block of Lot & Block and are easy to mix up with it.
 - **Block & Tackle** is another real term, for lifting gear. It would suit a game about cranes.
 
 A quick web search on 2026-12-21 found no game called Cut & Fill. It was not a full check, and AtariAge was not searched.
+
+**Now that there are goats**, Michael asks whether it is still the best name. It says what you do, digging and building, but not why, and nobody would guess a goat from it.
+
+- **Over & Under** is the model's proposal. The world has two sides, the line of text already says OVER and UNDER, and moving the herd from one to the other is the heart of the plan. It has the shape of Lot & Block and Stake & Claim. Against it: it is a common phrase, so it is harder to search for. One quick search found no Atari game with the name.
+- **Goat Herder** is plain and says it at once, but at least two games have it already, one on [itch.io](https://aletheia.itch.io/goat-herder) and one on [ModDB](https://www.moddb.com/games/goat-herder).
+- **Hoof & Hollow** has the goat and the hole in it. One quick search found no game with exactly this name.
+
+Not decided. Changing it means a new address and repository name, so it is easiest done early.
 
 ## What could make it a game
 
@@ -99,7 +110,7 @@ First test proposed: one animal that walks about a screen, climbs one step and n
 
 ### A reason to play: the goatherd
 
-Michael asked whether you could be a farmer of goats, with the size of the goat standing for the number in your herd. This is that idea worked out. It is a proposal; nothing is built.
+Michael asked whether you could be a farmer of goats, with the size of the goat standing for the number in your herd. This is that idea worked out. He has said yes to the goat, and the first one is built. [`SPEC.md`](SPEC.md) has the rules, and says which are built; it takes over from this section where they differ.
 
 **You have a herd, and it must eat.** The herd is one goat on the screen. It grows bigger as the herd does, and shrinks if you lose some. The goat wanders by itself.
 
@@ -110,7 +121,7 @@ Michael asked whether you could be a farmer of goats, with the size of the goat 
 
 The score is the size of the herd after some number of years, or you go on for as long as you like. It is building with a purpose, as in Save Mary and The Sentinel, and it owes little to Minecraft: no crafting, no mining for ore, no monsters to fight.
 
-What it needs, in order: a goat that walks and climbs; grass that is eaten and grows; the herd's size; seasons; a hunter.
+What it needs, in order: a goat that walks, climbs and eats (done); grass that grows back and a goat that comes with you; the herd's size; seasons; a hunter.
 
 Open: whether seasons on two sides are plain enough to a new player, and whether the goat follows you, or has to be led by leaving it only one way to go.
 
@@ -128,9 +139,9 @@ Open: whether seasons on two sides are plain enough to a new player, and whether
 
 1. Do the textures tell the materials apart? And do the sheet and the shadows settle the trouble with height? (`look-test/README.md` lists what to look at.)
 2. The name.
-3. A place to make things in peace, or a place with dangers and a goal?
+3. Is the goatherd's plan the right one after the first goat? `SPEC.md` has the next steps.
 4. Is there a figure who walks, or only a cursor? A figure would be a sprite, and it would make the place feel bigger.
-5. What is the under side for?
+5. Is the under side for wintering the herd, as `SPEC.md` has it?
 6. Should it run from a Harmony, at the cost of remembering fewer changes?
 
 ## It is not someone else's game

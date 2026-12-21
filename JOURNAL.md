@@ -106,3 +106,25 @@ From Michael's goats the model worked out a whole game, in `BRIEF.md`: a herd th
 
 - FILL was first piled up on the grass in brick, and could not be read. In the pond it can.
 - The page's emulator showed the solid picture as light and dark bars, because it did not blend one frame into the next enough. It blends more now, and there is a button for the steady picture.
+
+## 2026-12-21, session 1 continued: the first goat
+
+**Asked.** Would he like the first goat built? Michael: "On the whole goat thing, yes", and make sure it is documented: the journal, a specification, the commit messages and the README. And: is Cut & Fill still the best name, "perhaps goat-herder or something else"?
+
+**Came back.** A fifth build, with one goat that wanders, eats grass and climbs one step but not two. A specification, `SPEC.md`, which marks every rule as built or only proposed. And three names to think about, in `BRIEF.md`.
+
+**How it got there.**
+
+1. The goat was drawn first in the Python model, at 12 dots by 11. On dirt it was a goat at once. On grass it was lost, bright on bright. A dark goat was plain on grass and lost on dirt. So it is dark on bright ground and bright on dark ground.
+2. Both sprites are taken up by the picture, so the goat had to be part of the picture. It is mixed in as each triangle is worked out, and the same line of sight that finds the cubes says whether the goat is hidden.
+3. The console's memory was nearly full, with 3 bytes free. The goat needed 13. Ten were found in the kit's multiply, which this cartridge does not use.
+
+**Mistakes, found by the tests.**
+
+- The light and dark pictures were the wrong way round.
+- The right half of the goat was a row out, from a carry lost in an addition.
+- A triangle with the goat in it took longer than the time set aside, and the frame ran over. Setting aside more for every triangle made a new screen a third slower, so now only the two strips the goat is in get the longer time.
+
+**Found.** At least two games are called Goat Herder already.
+
+**Open.** The name. Whether the goat can be seen well enough on grass. Whether it should follow you or be led.

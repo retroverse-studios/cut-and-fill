@@ -1,6 +1,6 @@
 """The web page's pictures, drawn with the game's own cubes and textures.
 
-    python3 tools/site_art.py        writes site/assets/{title,cut}.png and mat-*.png
+    python3 tools/site_art.py        writes site/assets/{title,cut,goat-close}.png and mat-*.png
 
 The land, the textures, the shadows and the black pits all come from the look
 test's model, look-test/tools/blocks.py. Only the size of the scene differs:
@@ -100,8 +100,15 @@ def material(m):
     return scene(col)
 
 
+def close_up():
+    """The goat, cut out of its screenshot and made three times as big."""
+    im = Image.open(os.path.join(HERE, "..", "look-test", "shots", "goat.png")).convert("RGB").crop((332, 128, 512, 247))
+    im.resize((540, 357), 0).save(os.path.join(OUT, "goat-close.png"), optimize=True)
+
+
 if __name__ == "__main__":
     os.makedirs(OUT, exist_ok=True)
+    close_up()
     save("title.png", title(), GREEN, dot=(4, 4), pad=1)
     save("cut.png", cut_through(), [GREEN, GOLD], box=(0, 0, 256, 60), dot=(4, 4))
     for m in range(1, 9):

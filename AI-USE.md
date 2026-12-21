@@ -4,13 +4,13 @@ Some people in the Atari 2600 scene would rather not play or support games made 
 
 ## Where the project is
 
-A look test: one cartridge that draws a world of cubes and lets you build in it. It plays on a [web page](https://cut-and-fill.retroverse.studio/). There is no manual or painting yet.
+A look test: one cartridge that draws a world of cubes with a goat in it, and lets you build. It plays on a [web page](https://cut-and-fill.retroverse.studio/). There is no manual or painting yet.
 
 ## What generative AI models did
 
-- **Design.** Wrote the brief, the prior-art list and the README, chose the size of a cube, a screen and the world, and proposed the name Cut & Fill.
+- **Design.** Wrote the brief, the specification, the prior-art list and the README, worked out the game from the idea of a goat farmer, chose the size of a cube, a screen and the world, and proposed the name Cut & Fill.
 - **Code.** Wrote the 6507 assembly of the look test, and the Python model of the world and the view that makes its tables.
-- **Pictures in the game.** The patterns of the eight materials, the colours, and the shape of the land, all written as sums.
+- **Pictures in the game.** The patterns of the eight materials, the colours, and the shape of the land, all written as sums. The goat's three pictures, drawn dot by dot.
 - **Web page.** Wrote the page and its words, and the script that draws its pictures from the game's own cubes.
 - **Sound.** Chose the numbers of the three sounds.
 - **Tests.** Wrote the tests described below.
@@ -19,7 +19,7 @@ More than one model may be used as the work goes on.
 
 ## What I did
 
-I brought the idea: a block-building game for the 2600, seen in three dimensions as some of the old games were, on many screens that grow into a full world, and a sister to Lot & Block. After playing the first build I asked for a map of the world and for flat views, from the top and from the side, because heights and holes were hard to read. I also suggested using every second TV line to get more colour, which was tried with two and with three; I found it made the cubes harder to read, and asked for one colour with a different texture for each material. I asked whether the world is flat or round, and chose the one with two sides. I also said that a hole should show as the absence of any colour.
+I brought the idea: a block-building game for the 2600, seen in three dimensions as some of the old games were, on many screens that grow into a full world, and a sister to Lot & Block. After playing the first build I asked for a map of the world and for flat views, from the top and from the side, because heights and holes were hard to read. I also suggested using every second TV line to get more colour, which was tried with two and with three; I found it made the cubes harder to read, and asked for one colour with a different texture for each material. I asked whether the world is flat or round, and chose the one with two sides. I also said that a hole should show as the absence of any colour. I wanted an open world with something in it to interact with and a reason to play, and had the idea that you are a farmer of goats, with the size of the goat standing for the number in the herd. I asked that it not be a clone of Minecraft, and that the games it learns from be named.
 
 I am a long-time watcher of the 2600 scene who makes things with AI. I am not an expert on this machine. The people credited in [`PRIOR-ART.md`](PRIOR-ART.md) are.
 
@@ -31,7 +31,7 @@ The games this one learns from, credited with their makers in [`PRIOR-ART.md`](P
 
 - I play the builds: in Stella, in the browser, and from a Harmony cartridge on a real Atari 2600, early in the build and again when a game is finished. I also have an UnoCart and a Wi-Fi cartridge and plan to test on those. I played the first look test on 2026-12-21: moving the cursor works, I like turning the view, and it was hard to see how high or deep something was. The shadows, the flat views and the map were made because of that.
 - I check the work by playing it. I do not review the code line by line; the automated checks below do that job.
-- A script plays the look test in a cycle-exact model of the 6507: it builds towers, digs shafts, bridges a gap, turns the view, walks off every edge from every corner, builds and digs on the flat sheet, travels by the world map, falls through the world and climbs back, and makes 240 random moves. Each time, the picture must match a model written in Python, dot for dot, and every frame must be 262 TV lines.
+- A script plays the look test in a cycle-exact model of the 6507: it builds towers, digs shafts, bridges a gap, turns the view, walks off every edge from every corner, builds and digs on the flat sheet, travels by the world map, falls through the world and climbs back, pens the goat in, digs under it, leaves it to wander, and makes 360 random moves. Every step and meal of the goat is checked against its rules. Each time, the picture must match a model written in Python, dot for dot, and every frame must be 262 TV lines.
 
 Mistakes may remain. If you find one, please [open an issue](https://github.com/retroverse-studios/cut-and-fill/issues) or send a pull request.
 

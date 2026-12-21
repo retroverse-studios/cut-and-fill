@@ -1,6 +1,6 @@
 # The look test
 
-The first ROM. It is here to be looked at: does it read as land made of cubes, and is it good to build with? Nothing runs out and there is no goal.
+The first ROM, in its fifth build. It is here to be looked at: does it read as land made of cubes, is it good to build with, and does the goat seem alive? There is no goal yet. The rules, and the plan, are in [`../SPEC.md`](../SPEC.md).
 
 ![A brick house by the pond](shots/house.png)
 
@@ -9,7 +9,7 @@ The first ROM. It is here to be looked at: does it read as land made of cubes, a
 ```
 make            build build/lookcubes.bin
 make run        play it in Stella
-make -j9 test   check it against the model (about a minute)
+make -j8 test   check it against the model (about a minute)
 sh tools/scene_shots.sh     make the pictures in shots/
 ```
 
@@ -43,6 +43,16 @@ The eight materials, each with a texture of its own:
 | Water | Dark, with a wave here and there |
 | Sand | A fine chequer |
 
+**The goat.** It starts by the pond and does as it likes. It eats grass, which leaves dirt. It climbs or drops one cube in a step and never two, and it keeps out of the water. So you cannot order it about, but you can build for it:
+
+- a wall two high is a fence, and a pit two deep is a trap;
+- one cube, or a row of them each one higher, is a stair;
+- a row across the water, level with the bank, is a bridge.
+
+You cannot build where it stands. Dig under it and it drops. It waits for you while you are on another screen, the sheet or the map.
+
+![The goat, with bare ground behind it where it has eaten](shots/goat.png)
+
 **The sheet.** On the left, the place from straight above, each column with its height as a number. On the right, two side cuts through the cursor: the upper one along the way right and left move it, the lower one along the way up and down do. Everything works here as it does on the cubes.
 
 ![A plan with heights, and two side cuts](shots/sheet.png)
@@ -59,13 +69,14 @@ The cursor is a blinking cube of what you are about to put down, or a blinking h
 
 ## What to look at
 
-1. **The textures.** Can you tell the eight apart without reading the name?
-2. **Holes.** Dig a pit, then one right through. Do they read as holes?
-3. **Going through.** Do you know where you are when you come out? Is the desert enough of a sign?
-4. **The sheet.** Are the numbers any use, or do the side cuts do the whole job?
-5. **SELECT, tapped and held.** Is it easy to get the one you want?
-6. **The cursor.** Grass blinking on grass is still faint. It may need a frame round it.
-7. **The wait at an edge.** Four fifths of a second, drawn left to right. The next screen could be made ready while you stand still.
+1. **The goat.** Can you find it, on grass above all? Does it seem alive? Is it too quick or too slow? Try to shut it in, then lead it over the pond.
+2. **The textures.** Can you tell the eight apart without reading the name?
+3. **Holes.** Dig a pit, then one right through. Do they read as holes?
+4. **Going through.** Do you know where you are when you come out? Is the desert enough of a sign?
+5. **The sheet.** Are the numbers any use, or do the side cuts do the whole job?
+6. **SELECT, tapped and held.** Is it easy to get the one you want?
+7. **The cursor.** Grass blinking on grass is still faint. It may need a frame round it.
+8. **The wait at an edge.** Nearly a second, drawn left to right. The next screen could be made ready while you stand still.
 
 ![A stone tower, a hole right through by the pond, and a pit in front](shots/hole.png)
 
@@ -78,6 +89,8 @@ This also makes building quick. A cube covers six triangles, so when one changes
 **Shadows.** When the triangle is the top of a cube, the program looks towards the sun, up a level and along a column at a time, and if it meets a cube the top is drawn from a darker set. After a change it also draws again the tops the shadow may fall on, a stair of pairs of triangles running down to the right.
 
 **Pits.** When the triangle is part of a wall and there is ground again two or three columns in front of it, the wall is inside a narrow pit, and it is left black. After a change the walls behind it are looked at again too.
+
+**The goat.** The two sprites are busy drawing the picture, so the goat is part of it. It fills the outline of one cube, which is six triangles. When one of those is drawn, the line of sight says what is behind, and whether that is nearer the eye than the goat. If it is not, the goat's dots are mixed in before anything goes to the screen. So walls and trees hide it, and it never flickers when something near it is drawn again. Its place, its level and what it is doing take 13 bytes. It has its turn when nothing else is being drawn and the cursor is blinked off.
 
 **One colour.** Tops are the brightest, left walls about half as bright and right walls nearly dark, whatever the material. Rows of different colours were tried and taken out: they broke up the shapes.
 
@@ -92,7 +105,8 @@ This also makes building quick. A cube covers six triangles, so when one changes
 | `src/rooms/map.inc` | The world map |
 | `src/ramcode.inc` | The line of sight and the shadows, which run inside the cartridge's RAM |
 | `src/cart_fixed.inc` | Putting a triangle in the picture, and the routine that draws the picture |
+| `src/rooms/goat.inc` | What the goat does, and the sounds |
 | `src/rooms/seed.inc` | Clears the world at the start and on RESET |
-| `tests/test_look.py` | Plays the cartridge beside the model |
+| `tests/test_look.py` | Plays the cartridge beside the model. The goat goes where chance takes it, so the model checks that each step and meal is one it may make |
 
 It is built on the lab kit, copied into [`../kit/`](../kit/). The cartridge is 32K of ROM in the 3E format, and uses 19K of its RAM: 1K for the picture, 1K for the screen being shown, 16K for the world and 1K to remember which screens have been made.

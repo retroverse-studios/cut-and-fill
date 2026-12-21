@@ -3,7 +3,7 @@ tools/blocks.py.
 
     python3 tests/test_look.py [part...]      (from look-test/, after make)
 
-Parts: build, turn, walk, sheet, world, through, ink, goat1 to goat3, pen, long1 to long3. `make test` runs them side by side. A screen's
+Parts: build, turn, walk, sheet, world, through, ink, goat1 to goat3, pen, bridge, long1 to long3. `make test` runs them side by side. A screen's
 picture must be the model's dot for dot, and every frame 262 lines.
 """
 import os, random, sys
@@ -380,6 +380,26 @@ def pen():
     return c.done()
 
 
+def bridge():
+    """Water stops it, a row across the water does not, and a stair takes it up a level at a time."""
+    c = Cubes(goat=True)
+    c.tool(B.WOOD)
+    row = [(i, 3) for i in range(7)]                                # over the pond, from bank to bank
+    for i, j in row:
+        c.go(i, j); c.settle()
+        while B.height(c.cube(*c.at(i, j))) < 3 or B.top_of(c.cube(*c.at(i, j))) == B.WATER: c.settle(); c.change(B.WOOD)
+    c.same("a row of wood across the pond")
+    c.check(all(c.cube(*b[2])[b[3] - 1] != B.WATER for b in c.steps), "it never walks on water")
+    on = lambda: [b for b in c.steps if c.cube(*b[2])[b[3] - 1] == B.WOOD]
+    c.go(7, 7)
+    for _ in range(60):
+        if len({b[2] for b in on()}) >= 4: break
+        c.lab.frames(60)
+    c.check(len({b[2] for b in on()}) >= 4, f"it goes out on the row: {len({b[2] for b in on()})} of its columns so far")
+    c.same("the goat on the way")
+    return c.done()
+
+
 def long1(): return long(2600)
 def long2(): return long(1977)
 
@@ -408,7 +428,7 @@ def long(seed, goat=False):
 
 
 if __name__ == "__main__":
-    parts = sys.argv[1:] or ["build", "turn", "walk", "sheet", "world", "through", "ink", "goat1", "goat2", "goat3", "pen", "long1", "long2", "long3"]
+    parts = sys.argv[1:] or ["build", "turn", "walk", "sheet", "world", "through", "ink", "goat1", "goat2", "goat3", "pen", "bridge", "long1", "long2", "long3"]
     r = []
     for p in parts: r += [(ok, f"{p}: {t}") for ok, t in globals()[p]()]
     report(r)

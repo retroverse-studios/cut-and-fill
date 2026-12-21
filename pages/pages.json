@@ -2,6 +2,7 @@
   "repo": "https://github.com/retroverse-studios/cut-and-fill",
   "pages": [
     { "from": "look-test/README.md", "to": "look-test.html", "toc": 2, "description": "How to play the Cut & Fill look test, what to look at, and how a 6507 draws a world of cubes." },
+    { "from": "SPEC.md", "to": "spec.html", "toc": 2, "description": "The goatherd game, rule by rule: what is built, what is only proposed, and the order to build it in." },
     { "from": "BRIEF.md", "to": "brief.html", "toc": 2, "description": "The idea behind Cut & Fill, what has been tried, and what is still open." },
     { "from": "PRIOR-ART.md", "to": "prior-art.html", "toc": 2 },
     { "from": "JOURNAL.md", "to": "journal.html", "toc": 2 },

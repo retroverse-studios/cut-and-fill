@@ -21,6 +21,7 @@
   <nav>
     <a href="./#play">Play</a>
     <a href="look-test.html">Guide</a>
+    <a href="spec.html">The plan</a>
     <a href="brief.html">Brief</a>
     <a href="journal.html">Journal</a>
   </nav>
@@ -34,12 +35,12 @@
 <main class="wrap doc-wrap has-toc">
   <nav class="toc" aria-label="Contents"><ol><li class="l2"><a href="#play-it">Play it</a></li><li class="l2"><a href="#what-to-look-at">What to look at</a></li><li class="l2"><a href="#how-it-is-drawn">How it is drawn</a></li></ol></nav>
   <article class="doc">
-<p>The first ROM. It is here to be looked at: does it read as land made of cubes, and is it good to build with? Nothing runs out and there is no goal.</p>
+<p>The first ROM, in its fifth build. It is here to be looked at: does it read as land made of cubes, is it good to build with, and does the goat seem alive? There is no goal yet. The rules, and the plan, are in <a href="spec.html"><code>../SPEC.md</code></a>.</p>
 <p><img src="assets/pages/look-test-shots-house.png" alt="A brick house by the pond" /></p>
 <h2 id="play-it">Play it</h2>
 <pre><code>make            build build/lookcubes.bin
 make run        play it in Stella
-make -j9 test   check it against the model (about a minute)
+make -j8 test   check it against the model (about a minute)
 sh tools/scene_shots.sh     make the pictures in shots/</code></pre>
 <p>It also plays <a href="https://cut-and-fill.retroverse.studio/#play">in the browser</a>, with buttons for the console's switches.</p>
 <p>Needs <code>dasm</code>, Python 3 and, to play, Stella. In Stella the arrow keys are the stick, the space bar is fire, F1 is SELECT and F2 is RESET (on a Mac laptop, hold Fn too).</p>
@@ -136,6 +137,14 @@ sh tools/scene_shots.sh     make the pictures in shots/</code></pre>
 </tr>
 </tbody>
 </table>
+<p><strong>The goat.</strong> It starts by the pond and does as it likes. It eats grass, which leaves dirt. It climbs or drops one cube in a step and never two, and it keeps out of the water. So you cannot order it about, but you can build for it:</p>
+<ul>
+<li>a wall two high is a fence, and a pit two deep is a trap;</li>
+<li>one cube, or a row of them each one higher, is a stair;</li>
+<li>a row across the water, level with the bank, is a bridge.</li>
+</ul>
+<p>You cannot build where it stands. Dig under it and it drops. It waits for you while you are on another screen, the sheet or the map.</p>
+<p><img src="assets/pages/look-test-shots-goat.png" alt="The goat, with bare ground behind it where it has eaten" /></p>
 <p><strong>The sheet.</strong> On the left, the place from straight above, each column with its height as a number. On the right, two side cuts through the cursor: the upper one along the way right and left move it, the lower one along the way up and down do. Everything works here as it does on the cubes.</p>
 <p><img src="assets/pages/look-test-shots-sheet.png" alt="A plan with heights, and two side cuts" /></p>
 <p><strong>The world map.</strong> All 64 screens, a dot a column. The upper half is the upper side and the lower half the under side, as if the map had been unfolded: the partner of a place is as far below the middle as the place is above it. The stick moves the frame and fire goes there.</p>
@@ -145,13 +154,14 @@ sh tools/scene_shots.sh     make the pictures in shots/</code></pre>
 <p>The cursor is a blinking cube of what you are about to put down, or a blinking hole for the pick. The bottom line shows the material, the screen (A1 to H4, OVER or UNDER), the cursor's level and the corner you are looking from.</p>
 <h2 id="what-to-look-at">What to look at</h2>
 <ol type="1">
+<li><strong>The goat.</strong> Can you find it, on grass above all? Does it seem alive? Is it too quick or too slow? Try to shut it in, then lead it over the pond.</li>
 <li><strong>The textures.</strong> Can you tell the eight apart without reading the name?</li>
 <li><strong>Holes.</strong> Dig a pit, then one right through. Do they read as holes?</li>
 <li><strong>Going through.</strong> Do you know where you are when you come out? Is the desert enough of a sign?</li>
 <li><strong>The sheet.</strong> Are the numbers any use, or do the side cuts do the whole job?</li>
 <li><strong>SELECT, tapped and held.</strong> Is it easy to get the one you want?</li>
 <li><strong>The cursor.</strong> Grass blinking on grass is still faint. It may need a frame round it.</li>
-<li><strong>The wait at an edge.</strong> Four fifths of a second, drawn left to right. The next screen could be made ready while you stand still.</li>
+<li><strong>The wait at an edge.</strong> Nearly a second, drawn left to right. The next screen could be made ready while you stand still.</li>
 </ol>
 <p><img src="assets/pages/look-test-shots-hole.png" alt="A stone tower, a hole right through by the pond, and a pit in front" /></p>
 <h2 id="how-it-is-drawn">How it is drawn</h2>
@@ -159,6 +169,7 @@ sh tools/scene_shots.sh     make the pictures in shots/</code></pre>
 <p>This also makes building quick. A cube covers six triangles, so when one changes only those six are drawn again. A tunnel, a bridge or an overhang needs no special case.</p>
 <p><strong>Shadows.</strong> When the triangle is the top of a cube, the program looks towards the sun, up a level and along a column at a time, and if it meets a cube the top is drawn from a darker set. After a change it also draws again the tops the shadow may fall on, a stair of pairs of triangles running down to the right.</p>
 <p><strong>Pits.</strong> When the triangle is part of a wall and there is ground again two or three columns in front of it, the wall is inside a narrow pit, and it is left black. After a change the walls behind it are looked at again too.</p>
+<p><strong>The goat.</strong> The two sprites are busy drawing the picture, so the goat is part of it. It fills the outline of one cube, which is six triangles. When one of those is drawn, the line of sight says what is behind, and whether that is nearer the eye than the goat. If it is not, the goat's dots are mixed in before anything goes to the screen. So walls and trees hide it, and it never flickers when something near it is drawn again. Its place, its level and what it is doing take 13 bytes. It has its turn when nothing else is being drawn and the cursor is blinked off.</p>
 <p><strong>One colour.</strong> Tops are the brightest, left walls about half as bright and right walls nearly dark, whatever the material. Rows of different colours were tried and taken out: they broke up the shapes.</p>
 <p><strong>Two sides.</strong> Column x, y of the 64 has x, 63 - y beneath it. Each keeps its own eight cubes, and when the lowest changes the cartridge changes it in the other as well. If the other side has never been seen there is nothing to change yet; it asks when it is made.</p>
 <table>
@@ -198,12 +209,16 @@ sh tools/scene_shots.sh     make the pictures in shots/</code></pre>
 <td>Putting a triangle in the picture, and the routine that draws the picture</td>
 </tr>
 <tr>
+<td><code>src/rooms/goat.inc</code></td>
+<td>What the goat does, and the sounds</td>
+</tr>
+<tr>
 <td><code>src/rooms/seed.inc</code></td>
 <td>Clears the world at the start and on RESET</td>
 </tr>
 <tr>
 <td><code>tests/test_look.py</code></td>
-<td>Plays the cartridge beside the model</td>
+<td>Plays the cartridge beside the model. The goat goes where chance takes it, so the model checks that each step and meal is one it may make</td>
 </tr>
 </tbody>
 </table>
