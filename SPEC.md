@@ -73,15 +73,18 @@ It fills the outline of one cube, 12 dots by 11, in three pictures: standing, st
 
 ## Making a home for a goat (proposed)
 
-This is Michael's list of 2026-12-21 worked into rules: cut wood in the forest, build fences, harvest grass for hay, dig for water, keep stock, see it all on the map, and have an easy way to travel. He has not agreed to the rules.
+This is Michael's list of 2026-12-21 worked into rules. He agreed to the main one the same day; the rest are proposals. His list: cut wood in the forest, build fences, harvest grass for hay, dig for water, keep stock, see it all on the map, and have an easy way to travel.
 
-**A goat will settle on a screen that has water it can reach, and grass it cannot.**
+**A goat will settle on a screen that has water it can reach, and grass it cannot.** Agreed.
 
 - **The fence is for the grass.** Grass grows only from grass beside it. If the goat eats the last of it, the screen stays bare. So you fence some off, and it keeps seeding the rest.
 - **What you put down, you dug up.** You start with nothing. A tree gives one or two wood and its leaves. The line of text shows how many you have of what is in your hand, and the sheet lists them all. There is no other display.
-- **Cutting grass gives hay**, and leaves dirt. Put down, hay is food. It is how a goat lives where nothing grows yet.
-- **Water runs into a hole dug beside water**, at its level or lower. So a ditch brings it from a pond to a pen. Some screens have a spring to find underground. Every other hole is dry, and still goes right through.
-- **The under side is the hard half.** It is desert: little grass, little water, stone for trees. You bring hay, turf and water down to it.
+- **Cutting grass gives hay**, and leaves dirt. Hay is food, and it has seed in it. Put down with water within two columns, it turns to grass after a while. With no water near, it stays hay until a goat eats it. So new hay needs a fence too.
+- **Water runs into a hole dug beside water**, at its level or lower. So a ditch brings it from a pond to a pen. A pond does not run dry.
+- **Water runs on over the edge of a screen** if the ditch goes on there. It moves only on the screen you are on, so it crosses when you do.
+- **Some screens have a spring** to find underground. Every other hole is dry, and still goes right through.
+- **Water in a hole right through is there on both sides**, since the two share their lowest cube. That is one way to bring water to the desert. You cannot go through that hole any more.
+- **The under side is the hard half.** It is desert: little grass, little water, stone for trees. You bring hay, dirt and water down to it, and it turns green along the water.
 - **The map shows where you have been and which screens have a goat.**
 - **A settled goat opens the way to its screen.** From the map you can go only to screens with a goat. The rest you walk to. This takes the place of a key or a portal, and gives each goat a use. At present the map takes you anywhere, for testing.
 

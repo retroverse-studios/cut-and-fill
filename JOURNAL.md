@@ -161,3 +161,13 @@ From Michael's goats the model worked out a whole game, in `BRIEF.md`: a herd th
 **Came back.** A set of proposed rules in `SPEC.md`, "Making a home for a goat". The main one: a goat settles where there is water it can reach and grass it cannot. The fence protects the grass, not the goat. And in place of a portal key, a settled goat opens the way to its screen on the map.
 
 **Open.** All of it, until he has said.
+
+## 2026-12-21, session 1 continued: hay, water and which way is up
+
+**Said.** Michael agreed to the main rule: water the goat can reach, grass it cannot. He asked: if you put hay on an empty place, will grass grow, or does it need water? Should gravity be flipped underneath, with the floor at the top of the screen? Do we wrap round at the last screen? Can water run from one screen to the next along a trench? And he likes the two worlds, green on top and desert beneath.
+
+**Came back.** Hay has seed in it, and turns to grass if water is near. Water runs along a ditch and on over the edge. Both are in `SPEC.md`, proposed. The edges were checked by walking the cartridge right round: east and west wrap on the same side, and north and south go over the rim to the other side and back.
+
+**Tried.** A picture of the under side turned upside down, `look-test/shots/mock-upside-down.png`. The land stops looking like ground and looks like the inside corner of a box. The model's advice is to turn the picture over for a moment as you fall through, then have it the right way up.
+
+**Open.** Which way up the under side is.
