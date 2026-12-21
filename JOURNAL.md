@@ -153,3 +153,11 @@ From Michael's goats the model worked out a whole game, in `BRIEF.md`: a herd th
 - The bridge test had been passing by luck. It waited for the goat to wander on to the planks, and with new chances it did not. A look at four long walks showed the goat wanders as widely as before. The test now calls the goat and leads it over.
 
 **Open.** Whether calling the goat is fun, or too easy. The name.
+
+## 2026-12-21, session 1 continued: what the building is for
+
+**Said.** Michael, after the sixth build: so we do not build towers, we build fences, and mine the forest for the wood? Do we need a display for the tools and the stock? Do we want fences because goats eat all the grass, or can we harvest grass for hay, and dig holes for water? Not every hole is water, and you can still dig through to the other side. Or skip that, and have a flat world of 64? Is there a map of where we have been and where the goats are? And an easy way to travel, perhaps by digging up a portal key?
+
+**Came back.** A set of proposed rules in `SPEC.md`, "Making a home for a goat". The main one: a goat settles where there is water it can reach and grass it cannot. The fence protects the grass, not the goat. And in place of a portal key, a settled goat opens the way to its screen on the map.
+
+**Open.** All of it, until he has said.

@@ -71,6 +71,20 @@ You look after a herd of goats in a world made of cubes. Goats eat the grass bar
 
 It fills the outline of one cube, 12 dots by 11, in three pictures: standing, stepping and grazing, each facing left and right. It is dark on ground with a bright top (grass, stone, wood) and bright on the rest, with an edge of the other shade round it. **Built.**
 
+## Making a home for a goat (proposed)
+
+This is Michael's list of 2026-12-21 worked into rules: cut wood in the forest, build fences, harvest grass for hay, dig for water, keep stock, see it all on the map, and have an easy way to travel. He has not agreed to the rules.
+
+**A goat will settle on a screen that has water it can reach, and grass it cannot.**
+
+- **The fence is for the grass.** Grass grows only from grass beside it. If the goat eats the last of it, the screen stays bare. So you fence some off, and it keeps seeding the rest.
+- **What you put down, you dug up.** You start with nothing. A tree gives one or two wood and its leaves. The line of text shows how many you have of what is in your hand, and the sheet lists them all. There is no other display.
+- **Cutting grass gives hay**, and leaves dirt. Put down, hay is food. It is how a goat lives where nothing grows yet.
+- **Water runs into a hole dug beside water**, at its level or lower. So a ditch brings it from a pond to a pen. Some screens have a spring to find underground. Every other hole is dry, and still goes right through.
+- **The under side is the hard half.** It is desert: little grass, little water, stone for trees. You bring hay, turf and water down to it.
+- **The map shows where you have been and which screens have a goat.**
+- **A settled goat opens the way to its screen.** From the map you can go only to screens with a goat. The rest you walk to. This takes the place of a key or a portal, and gives each goat a use. At present the map takes you anywhere, for testing.
+
 ## The herd (proposed)
 
 - **One goat on the screen is the whole herd.** It is drawn in three sizes: a small one for 1 to 3, the one in the look test for 4 to 9, and a large one for 10 or more. The number is on the line of text.
