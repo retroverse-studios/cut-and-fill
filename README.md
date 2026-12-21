@@ -1,0 +1,26 @@
+# Cut & Fill
+
+A block-building game for the **Atari 2600**, seen from above one corner. You dig cubes out of the land and put cubes down, one at a time, and walk from screen to screen across a world of 64. No ARM chip in the cartridge: the console's own processor draws every cube. *Cut & Fill* is a working title.
+
+**Status, 2026-12-21:** a first look test. You can walk the whole world, dig, build with eight materials, lift the cursor to build in the air, and turn the view to see behind things. There is no game in it yet: nothing runs out and nothing is asked of you.
+
+![The first screen: grass, a shore, the sea and a tree](look-test/shots/start.png)
+![The same screen with a brick house built on it by joystick](look-test/shots/house.png)
+
+## Read
+
+| File | What |
+| --- | --- |
+| [`BRIEF.md`](BRIEF.md) | The idea, what the look test found, the name, and the open questions |
+| [`look-test/README.md`](look-test/README.md) | How to build and play it, what to look at, and how the drawing works |
+| [`PRIOR-ART.md`](PRIOR-ART.md) | The games this one learns from, and their makers |
+| [`JOURNAL.md`](JOURNAL.md) | How it came about, step by step |
+| [`AI-USE.md`](AI-USE.md) | Which parts generative AI models made, what Michael did, and how the work is checked |
+
+## Who made this, and how
+
+I have followed the Atari 2600 scene for years, mostly from the edges, and I am not an expert on this machine. The people credited in [`PRIOR-ART.md`](PRIOR-ART.md) are. Generative AI models wrote the brief, the code, the tests and the pictures of the cubes, under my direction. [`AI-USE.md`](AI-USE.md) says which parts the models made and how the work is checked.
+
+## Licence
+
+Code under the MIT licence ([`LICENSE`](LICENSE)). Documents and pictures under CC BY-NC-SA 4.0 ([`LICENSE-DOCS`](LICENSE-DOCS)).
