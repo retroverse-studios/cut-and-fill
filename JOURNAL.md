@@ -79,3 +79,9 @@ On flat or round, the model proposed a world with two sides instead of a globe; 
 **Learned.** The colour rows cost more than they gave. They drew lines across every cube, at the same spacing on all of them, and the eye followed the lines and not the cubes. The black hole, which was hard to find in three inks, is plain in one.
 
 **Open.** The direction. Proposed: blocks you must dig before you can place, then water that flows, fire that spreads, and animals.
+
+## 2026-12-21, session 1 continued: someone to meet
+
+**Asked.** Michael is exploring: it should feel like "an open world you are building", but it needs things to interact with, "some sort of NPC concept". He also asked whether the work is being committed often, with a journal, and pushed to GitHub.
+
+**Came back.** Three ideas, written up in `BRIEF.md` under Someone to meet: settlers who want things built, people on the under side, and animals with one habit each. Nothing was built. The work is committed at each step on this Mac; it is not on GitHub yet.

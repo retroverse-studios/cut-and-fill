@@ -85,6 +85,18 @@ A quick web search on 2026-12-21 found no game called Cut & Fill. It was not a f
 
 Proposed order: 1, then 2, then 5, then 6. Only the screen you are on would be alive.
 
+### Someone to meet
+
+Michael wants it to feel like an open world that you are building, with things in it to interact with: some sort of NPC. Ideas so far, none agreed and none tried:
+
+- **Settlers.** Someone wanders in and wants something you can build: a roof, water close by, a wall, a bridge. Build it and they stay, and another comes. You answer by digging and building, so it needs no menus. What they want fits on the line of text.
+- **Those underneath.** The under side has its own people. Drop a block down a hole and something else may come back up. Some mornings there is a hole you did not dig.
+- **Animals with one habit each.** A goat climbs one step but not two, so a wall two high is a fence. A mole digs. A beaver dams running water.
+
+A creature could be one more kind of cube. It would then be drawn, kept in the world and seen on the map by what is there already. A screen you are not on would stand still, and catch up a little when you come back.
+
+First test proposed: one animal that walks about a screen, climbs one step and not two. It would show whether a moving cube reads as something alive.
+
 ## Known limits
 
 - **One colour.** Materials are told apart by texture alone.
