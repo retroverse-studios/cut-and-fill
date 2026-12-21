@@ -82,6 +82,15 @@ It fills the outline of one cube, 12 dots by 11, in three pictures: standing, st
 
 After five years the game says how big the herd is, how many screens you found and how much grass is left. You can go on for as long as you like.
 
+### Another end: fill the world (proposed)
+
+This comes from Michael's reading of the name: we try to fill the world with goats. A screen that has grass, water and a safe place can keep a goat for good. When the herd has grown enough you leave one there and take the rest on. The map shows which screens have one, and you have won when every screen does, on both sides.
+
+- The goal is plain, and the map shows how far you have come.
+- It suits the machine: there is never more than one goat on a screen, and a goat left behind needs only a few bytes.
+- What you built stays in use. A bad pen loses its goat later, and the map says so.
+- Open: whether all 64 screens is too many. A small game could ask for 16.
+
 ## The order to build it in
 
 1. A goat that wanders, eats and climbs. **Done 2026-12-21.**

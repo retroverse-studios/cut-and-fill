@@ -75,13 +75,18 @@ A cartridge of this kind can hold 32K of RAM, so the world could grow to about 1
 
 A quick web search on 2026-12-21 found no game called Cut & Fill. It was not a full check, and AtariAge was not searched.
 
-**Now that there are goats**, Michael asks whether it is still the best name. It says what you do, digging and building, but not why, and nobody would guess a goat from it.
+**Now that there are goats**, is it still the best name? Michael's own reading of it is that the goat *cuts* the grass, and we try to *fill* the world with goats. So the name says three things: the digging, the grazing and the goal. What it does not do is say "goat", and a line under the title can do that.
 
-- **Over & Under** is the model's proposal. The world has two sides, the line of text already says OVER and UNDER, and moving the herd from one to the other is the heart of the plan. It has the shape of Lot & Block and Stake & Claim. Against it: it is a common phrase, so it is harder to search for. One quick search found no Atari game with the name.
-- **Goat Herder** is plain and says it at once, but at least two games have it already, one on [itch.io](https://aletheia.itch.io/goat-herder) and one on [ModDB](https://www.moddb.com/games/goat-herder).
-- **Hoof & Hollow** has the goat and the hole in it. One quick search found no game with exactly this name.
+| Name | For | Against |
+| --- | --- | --- |
+| **Cut & Fill** | The three meanings above. The address and the repository have it already | Nobody would guess a goat from it |
+| **Hoof & Hollow** | The goat and the hole in the world. Michael likes it. Three quick searches found no game with exactly this name | Sounds like a gentler game than one with winters and a hunter |
+| **Over & Under** | The two sides, and the words are on the screen. Michael likes it | Taken: [one on Steam](https://store.steampowered.com/app/2478910) (2023) and at least [one](https://preamps.itch.io/over-and-under) [or two](https://pressselect.itch.io/weather) on itch.io. The first search missed them |
+| **Goat & Compass** | After the old English pub name, the [Goat and Compasses](https://www.worldwidewords.org/qa-goa1.htm). The game has a compass too: the line of text says which corner you look from. One quick search found no game with the name | Says nothing of digging or building |
+| **Nook & Nanny** | A play on nook and cranny: a nook you dig, a nanny goat. One quick search found no game with the name | A joke, and *nanny* makes people think of children |
+| **Goat Herder** | Says it at once | Taken at least twice, on [itch.io](https://aletheia.itch.io/goat-herder) and [ModDB](https://www.moddb.com/games/goat-herder) |
 
-Not decided. Changing it means a new address and repository name, so it is easiest done early.
+Not decided. The model's advice is to keep Cut & Fill, with Hoof & Hollow second. Whichever is chosen needs a proper check first.
 
 ## What could make it a game
 

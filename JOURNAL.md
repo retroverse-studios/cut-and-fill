@@ -128,3 +128,11 @@ From Michael's goats the model worked out a whole game, in `BRIEF.md`: a herd th
 **Found.** At least two games are called Goat Herder already.
 
 **Open.** The name. Whether the goat can be seen well enough on grass. Whether it should follow you or be led.
+
+## 2026-12-21, session 1 continued: what the name means
+
+**Said.** Michael had been thinking of Cut & Fill another way: "cut" as the goat cuts the grass, and we try to "fill" the world with goats. He also likes Hoof & Hollow and Over & Under, and asked for more ideas.
+
+**Came back.** A table of six names in `BRIEF.md`. A better search found that Over & Under, which the model had put forward, is already a game on Steam and on itch.io. And his "fill the world" is a clearer goal than the size of the herd after some years, so it is in `SPEC.md` as another way for the game to end.
+
+**Open.** The name, and which end.
