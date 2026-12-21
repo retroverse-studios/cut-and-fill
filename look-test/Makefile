@@ -27,8 +27,8 @@ $(ROM): $(SRC) $(TABLES)
 	dasm src/main.asm -Isrc -I$(KIT)/src -I$(GEN) -I$(DASM_INC) -f3 -v0 -o$@ -lbuild/$(NAME).lst -sbuild/$(NAME).sym
 	@size=$$(wc -c < $@); want=$$(( $(SLICES) * 2048 )); if [ $$size -ne $$want ]; then echo "FAIL: ROM is $$size bytes, not $$want"; exit 1; fi
 
-# The nine parts do not depend on each other: `make -j9 test` runs them at once.
-test: test-build test-turn test-walk test-sheet test-world test-through test-ink test-long1 test-long2
+# The parts do not depend on each other: `make -j8 test` runs them at once.
+test: test-build test-turn test-walk test-sheet test-world test-through test-ink test-goat1 test-goat2 test-goat3 test-pen test-long1 test-long2 test-long3
 test-%: $(ROM)
 	$(PY) tests/test_look.py $*
 

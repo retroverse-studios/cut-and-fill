@@ -37,3 +37,6 @@ SS      ds 1                    ; from this strip. On the sheet and the map: the
 SK      ds 1                    ; and this triangle. On the sheet: the level lit
 VMODE   ds 1                    ; 0 the cubes, 1 the sheet, 2 the world map
 SELN    ds 1                    ; frames SELECT has been held
+GOH     ds 1                    ; the triangle being drawn may show the goat: which part of its pictures. 0: no
+GOR     ds 1                    ; after its turn: places to draw again
+GORN    ds 1                    ; chance

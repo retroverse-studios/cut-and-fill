@@ -45,10 +45,12 @@ LookR   ldy TOPL
         tax
         dey
         bpl .l
-.sky    lda FS                  ; a screen is drawn on a wiped picture: sky is there
+.sky    lda GOH
+        bne .goat
+        lda FS                  ; a screen is drawn on a wiped picture: sky is there
         cmp #16
         bcc .none
-        lda #SKY
+.goat   lda #SKY
         jmp TilePut
 .none   jmp Restore
 .hRU    lda #20                 ; five rows a half face, in tools/blocks.py's order
@@ -74,6 +76,7 @@ LookR   ldy TOPL
 .top    sta HF                  ; a top is in shadow if, going up a level and one
         stx TMP                 ; column towards the sun at a time, there is a cube
         sty g1
+        jsr GoatSee
 .sun    dex
         iny
         cpy #8
@@ -88,7 +91,8 @@ LookR   ldy TOPL
         jmp .is
 .hit    sta HF
         txa
-.hit2   tax                     ; a wall. In a narrow pit, with ground again two or three
+.hit2   tax
+        jsr GoatSee             ; a wall. In a narrow pit, with ground again two or three
         lda HF                  ; columns in front of it, it is black: so a hole shows
         cmp #20
         bcs .right

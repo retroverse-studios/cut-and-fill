@@ -109,6 +109,72 @@ def look(solid, s, k):
     return None
 
 
+# ---------------------------------------------------------------- the goat
+# It fills the outline of one cube, 12 dots by 11, and faces right; facing left is its
+# mirror image. What is lit gets a dark edge a dot wide, so it shows on grass and on black.
+GOAT = {
+    "stand": """
+............
+......##....
+........#...
+.......####.
+.#.....##.#.
+..#######...
+..######....
+..######....
+..#.#.##....
+..#.#..#....
+............""",
+    "walk": """
+............
+......##....
+........#...
+.......####.
+#......##.#.
+.########...
+..######....
+..######....
+...##.#.#...
+..#..##.....
+............""",
+    "graze": """
+............
+............
+............
+.#..........
+..######....
+..#######...
+..######.##.
+..#.#..####.
+..#.#..#.##.
+..#.#..#....
+............"""}
+POSES = [(n, left) for left in (0, 1) for n in ("stand", "walk", "graze")]
+
+
+def goat_dots(pose):
+    """What is lit, and its dark edge: two sets of (0-11, 0-10)."""
+    name, left = POSES[pose]
+    lit = {(11 - x if left else x, y) for y, row in enumerate(GOAT[name].split()) for x, ch in enumerate(row) if ch == "#"}
+    near = {(x + a, y + b) for x, y in lit for a in (-1, 0, 1) for b in (-1, 0, 1)}
+    return lit, near - lit
+
+
+HEX = {TL: (0, 0), LU: (0, 3), LD: (0, 6), TR: (6, 0), RU: (6, 3), RD: (6, 6)}       # where each half face is in the outline
+
+
+def goat_tiles(pose, part):
+    """The goat cut into the six half faces of a cube, 5 rows each. part 0: all its dots, 1 the edge, 2 the rest."""
+    lit, edge = goat_dots(pose)
+    dots = (lit | edge, edge, lit)[part]
+    return [[sum(0x80 >> x for x, rr in rows_of(h) if rr == r and (HEX[h][0] + x, HEX[h][1] + r) in dots) for r in range(5)] for h in range(6)]
+
+
+def dark_on(m):
+    """The goat is dark on ground with a bright top, and bright on the rest."""
+    return m in (GRASS, STONE, WOOD)
+
+
 KS = range(7, 31)               # the triangles of a strip that are drawn: middle rows 1 to 70
 
 
@@ -123,8 +189,9 @@ def in_pit(solid, i, j, z, half):
     return half in (RU, RD) and (solid(i + 2, j, z) or solid(i + 3, j, z))
 
 
-def render(col):
-    """The set of lit dots of a screen. col[i][j] is 8 cubes, lowest first."""
+def render(col, goat=None):
+    """The set of lit dots of a screen. col[i][j] is 8 cubes, lowest first. goat is
+    (i, j, z, pose, dark): it stands in an empty place, and what is nearer the eye hides it."""
     solid = lambda i, j, z: 0 <= i < N and 0 <= j < N and col[i][j][z] != AIR
     out = set()
     for s in range(STRIPS):
@@ -139,6 +206,18 @@ def render(col):
             for r, bits in enumerate(SETS[st][col[i][j][z], h]):
                 if 0 <= top + r < ROWS:
                     out |= {(s * 6 + x, top + r) for x in range(6) if bits & (0x80 >> x)}
+    if goat:
+        there = lambda i, j, z: solid(i, j, z) or (i, j, z) == goat[:3]
+        for s in range(STRIPS):
+            for k in KS:
+                hit = look(there, s, k)
+                if hit is None or hit[:3] != goat[:3]: continue
+                top = triangle(s, k)[1] - 2
+                all_, off = goat_tiles(goat[3], 0)[hit[3]], goat_tiles(goat[3], 2 if goat[4] else 1)[hit[3]]
+                for r in range(5):
+                    if top + r >= ROWS: continue
+                    out |= {(s * 6 + x, top + r) for x in range(6) if all_[r] & (0x80 >> x)}
+                    out -= {(s * 6 + x, top + r) for x in range(6) if off[r] & (0x80 >> x)}
     return out
 
 
@@ -286,6 +365,16 @@ def tables(folder):
             for n, sh in enumerate(shifts):
                 table(f, f"Tile{st}L{n}", [b >> sh for b in flat_])
                 table(f, f"Tile{st}R{n}", [(b << (8 - sh)) & 0xFF for b in flat_])
+    for part in range(3):
+        with open(os.path.join(folder, f"goat{part}.inc"), "w") as f:
+            f.write("; made by tools/blocks.py. The goat's six pictures in half faces, as the cubes are. Byte 0 is not used.\n")
+            flat_ = [0] + [b for p in range(len(POSES)) for h in goat_tiles(p, part) for b in h]
+            for n, sh in enumerate(shifts):
+                table(f, f"Goat{part}L{n}", [b >> sh for b in flat_])
+                if n == 0: f.write(["MixOr   MIX ora", "MixEor  MIX eor", "        MIX eor"][part] + "\n")     # in the space left over: see main.asm
+                f.write("        ds 255 - [[* - 1] & $FF]\n")
+                table(f, f"Goat{part}R{n}", [(b << (8 - sh)) & 0xFF for b in flat_])
+                f.write("        ds 255 - [[* - 1] & $FF]\n")
     with open(os.path.join(folder, "flat.inc"), "w") as f:
         f.write("; made by tools/blocks.py. The materials seen flat: 4 rows each, the 4 dots twice over.\n")
         table(f, "FlatTab", [17 * sum(8 >> x for x in range(4) if flat(m, x, y)) for m in range(9) for y in range(4)])

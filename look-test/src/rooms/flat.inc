@@ -226,7 +226,10 @@ FlatFrame
         jsr Return
         jsr Return
         sta HMCLR
-.tick   inc BLINK               ; the cursor blinks, and a sound ends
+.tick   lda GOT
+        beq .blink
+        dec GOT
+.blink  inc BLINK               ; the cursor blinks, and a sound ends
         lda SND
         beq .out
         dec SND

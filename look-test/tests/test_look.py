@@ -3,7 +3,7 @@ tools/blocks.py.
 
     python3 tests/test_look.py [part...]      (from look-test/, after make)
 
-Parts: build, turn, walk, sheet, world, through, ink, long1, long2. `make test` runs them side by side. A screen's
+Parts: build, turn, walk, sheet, world, through, ink, goat1 to goat3, pen, long1 to long3. `make test` runs them side by side. A screen's
 picture must be the model's dot for dot, and every frame 262 lines.
 """
 import os, random, sys
@@ -20,23 +20,28 @@ import blocks as B                  # noqa: E402
 class Lab2(Lab):
     """The kit's Lab, with the console's TV type switch."""
     bw = False
+    after = None                        # called after every frame
 
     def frame(self, stick="", fire=False, reset=False, select=False):
         lines = self.run.frame(stick=stick, fire=fire, reset=reset, select=select, bw=self.bw)
         if lines != 262: self.bad_frames.append((self.n, lines))
         self.n += 1
+        if self.after: self.after()
 
 
 class Cubes:
     """The cartridge and the model, driven together."""
 
-    def __init__(self):
+    def __init__(self, goat=False):
         self.lab = Lab2(os.path.join(ROOT, "build", "lookcubes.bin"), os.path.join(ROOT, "build", "lookcubes.sym"))
         self.r = []
         self.world = {}                 # the columns of the screens that have been made
         self.made = set()
+        self.steps = []; self.meals = 0; self.falls = 0
         self.lab.frames(12)
+        if not goat: self.lab.m.ram[self.lab.sym["GOS"] & 0x7F] = 63       # it waits, far away
         self.settle()
+        if goat: self.was = self.goat(); self.lab.after = self.watch
 
     def z(self, n): return self.lab.z(n)
 
@@ -62,6 +67,34 @@ class Cubes:
                     if not c[0]: c = [0] * 8
                 self.world[x, y] = c
 
+    # The goat. The cartridge moves it by chance, so the model does not say what it will do; it says what it may.
+    def goat(self):
+        """Where it is: its column of the world as seen from the corner now, its level, and what it is at."""
+        p = self.z("GOP"); s = self.z("GOS") & 63
+        x, y = [(i, j) for i, j in [(p & 7, p >> 4)]][0]
+        t = self.z("TURN")
+        x, y = [(x, y), (y, 7 - x), (7 - x, 7 - y), (7 - y, x)][t]
+        return (s % 8 * 8 + x, s // 8 * 8 + y), self.z("GOZ"), self.z("GOM") & 7
+
+    def watch(self):
+        """After every frame: has it done something it may not?"""
+        if self.z("LN") < 64: return
+        (at, z, m), (at0, z0, m0) = self.goat(), self.was
+        self.was = at, z, m
+        if m0 == 2 and m == 6:                                      # it has eaten
+            c = self.cube(*at)
+            if c[z - 1] != B.GRASS: self.r.append((False, f"it ate {B.NAMES[c[z - 1]]} at {at}"))
+            self.world[at][z - 1] = B.DIRT; self.meals += 1
+        if (at, z) == (at0, z0): return
+        c, c0 = self.cube(*at), self.cube(*at0)
+        if at == at0:
+            self.falls += 1; ok = z == z0 - 1 and not c[z]
+        else:
+            near = abs(at[0] - at0[0]) + abs(at[1] - at0[1]) == 1 and at[0] // 8 == at0[0] // 8 and at[1] // 8 == at0[1] // 8
+            ok = near and abs(z - z0) <= 1 and not c[z] and c[z - 1] not in (B.AIR, B.WATER)
+            self.steps.append((at0, z0, at, z))
+        if not ok: self.r.append((False, f"it may not go from {at0} level {z0} to {at} level {z}: {c0} {c}"))
+
     def cube(self, x, y):
         """The model's column at x, y of the world."""
         return self.world.get((x, y)) or B.column(x, y)
@@ -82,12 +115,17 @@ class Cubes:
         if self.z("VMODE") == 2:
             return B.world_map(lambda x, y: B.top_of(self.cube(x, y)))
         col = [[self.cube(*self.at(i, j)) for j in range(8)] for i in range(8)]
-        return B.sheet(col, self.z("CX"), self.z("CY")) if self.z("VMODE") else B.render(col)
+        if self.z("VMODE"): return B.sheet(col, self.z("CX"), self.z("CY"))
+        goat = None
+        if self.z("GOS") & 63 == self.z("SY") * 8 + self.z("SX"):
+            i, j, z = self.z("GOP") & 7, self.z("GOP") >> 4, self.z("GOZ")
+            goat = i, j, z, self.z("GOF") // 30, self.z("GOS") > 127
+        return B.render(col, goat)
 
     def got(self):
         """The picture with the cursor's cube blinked off."""
         for _ in range(60):
-            if not self.z("SHOWN") and not self.z("HN") and not self.z("SN") and self.z("FS") >= (16, 96, 64)[self.z("VMODE")]: break
+            if not self.z("SHOWN") and not self.z("HN") and not self.z("SN") and not (self.z("GOR") and self.z("GOK") < 128) and self.z("FS") >= (16, 96, 64)[self.z("VMODE")]: break
             self.lab.frame()
         return {p for p in self.lab.picture() if p[1] < B.ROWS}
 
@@ -116,7 +154,8 @@ class Cubes:
         z = self.z("CZ"); at = self.at(self.z("CX"), self.z("CY")); x = self.cube(*at)
         t = self.z("TOOL")
         assert t == m
-        if t == 0 or x[z] in (0, B.WATER): self.put(*at, z, t)
+        if self.lab.after and self.goat()[0] == at and z == (self.goat()[1] if t else 0): pass        # the goat is in the way
+        elif t == 0 or x[z] in (0, B.WATER): self.put(*at, z, t)
         self.tap()
 
     def tap(self):
@@ -278,13 +317,79 @@ def ink():
     return c.done()
 
 
+def goat1(): return wander(1)
+def goat2(): return wander(2)
+def goat3(): return wander(3)
+
+
+def wander(seed):
+    """The goat, left to itself, and then with someone building round it."""
+    c = Cubes(goat=True); rnd = random.Random(seed)
+    c.lab.frames(seed * 7)
+    c.same("the goat by the pond")
+    for n in range(8):
+        c.lab.frames(150 + rnd.randrange(60)); c.same(f"the goat after {len(c.steps)} steps and {c.meals} meals, at {c.goat()[0]}")
+    c.check(len(c.steps) > 12 and c.meals > 2, "it walks and it eats")
+    c.tool(rnd.choice([B.BRICK, B.DIRT, B.SAND]))
+    for n in range(24):                                             # steps and walls for it, and turns of the view
+        c.go(rnd.randrange(8), rnd.randrange(8)); c.settle(); c.change(c.z("TOOL"))
+        if n % 6 == 5: c.lab.press(select=True); c.lab.frames(3); c.settle(); c.same(f"built round, and turned: {len(c.steps)} steps")
+    ups = sum(b[3] > b[1] for b in c.steps); c.lab.frames(300); c.same("after more of its own")
+    c.check(ups or seed == 1, f"it climbed {ups} times")
+    return c.done()
+
+
+def pen():
+    """What the goat may not cross, what it may, and digging and building where it stands."""
+    c = Cubes(goat=True)
+    # catch it: walls two high on the four sides of wherever it is, on ground that is level
+    def wall(high):
+        for _ in range(12):
+            (x, y), z, m = c.goat(); n0 = len(c.steps)
+            p = c.z("GOP"); i, j = p & 7, p >> 4
+            for a, b in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                if not (0 <= i + a < 8 and 0 <= j + b < 8): continue
+                c.go(i + a, j + b); c.settle(); c.tool(B.BRICK)
+                while B.height(c.cube(*c.at(i + a, j + b))) < z + high: c.settle(); c.change(B.BRICK)
+                if len(c.steps) != n0: break
+            else: return i, j
+        return None
+    p = wall(2)
+    c.check(p, f"walls two high round the goat, at {p}")
+    n = len(c.steps); c.lab.frames(900)
+    c.check(len(c.steps) == n, "it is still there 15 seconds later"); c.same("the pen")
+    i, j = p; z = c.z("GOZ")
+    c.go(i, j); c.settle(); c.tool(B.STONE); c.check(c.z("CZ") == z, "the cursor is where the goat is")
+    c.change(B.STONE); c.same("nothing is built where it stands")
+    c.tool(0); c.change(0); c.lab.frames(120)
+    c.check(c.z("GOZ") == z - 1 and c.falls == 1, "dig under it and it drops a level"); c.same("in a pit")
+    while c.z("CZ"): c.settle(); c.change(0)
+    c.check(c.cube(*c.at(i, j))[0], "level 0")
+    c.change(0); c.same("the lowest cube stays while it is there"); c.lab.frames(200); c.same("at the bottom")
+    c.check(c.z("GOZ") == 1, "it stands on it")
+    # and out again: fill the walls' tops down is not needed; it leaves by a stair of one
+    side = next((a, b) for a, b in ((1, 0), (-1, 0), (0, 1), (0, -1)) if 0 <= i + a < 8 and 0 <= j + b < 8)
+    c.go(i + side[0], j + side[1]); c.settle()
+    while c.z("CZ") > 1: c.settle(); c.change(0)
+    c.lab.frames(700); c.same("with a way out"); c.check(len(c.steps) > n, "it steps out of the pit through the gap")
+    # it waits where it was left
+    c.look(); at = c.goat(); c.lab.frames(400); c.same("the sheet"); c.check(c.goat()[:2] == at[:2], "it stands still while the sheet is open")
+    c.look(); c.look(); c.go(7, c.z("CY")); c.lab.press("R"); c.lab.frames(3); c.settle()
+    at = c.goat(); c.lab.frames(400); c.same("the next screen, without it"); c.check(c.goat() == at, "and while you are away")
+    c.lab.press("L"); c.lab.frames(3); c.settle(); c.same("back again")
+    return c.done()
+
+
 def long1(): return long(2600)
 def long2(): return long(1977)
 
 
-def long(seed):
+def long3(): return long(1982, goat=True)
+
+
+def long(seed, goat=False):
     """A long random play: every so often the picture must still be right."""
-    c = Cubes(); rnd = random.Random(seed)
+    c = Cubes(goat); rnd = random.Random(seed)
     for n in range(120):
         a = rnd.random()
         if a < .45: c.lab.press(rnd.choice("RDLU")); c.settle()
@@ -303,7 +408,7 @@ def long(seed):
 
 
 if __name__ == "__main__":
-    parts = sys.argv[1:] or ["build", "turn", "walk", "sheet", "world", "through", "ink", "long1", "long2"]
+    parts = sys.argv[1:] or ["build", "turn", "walk", "sheet", "world", "through", "ink", "goat1", "goat2", "goat3", "pen", "long1", "long2", "long3"]
     r = []
     for p in parts: r += [(ok, f"{p}: {t}") for ok, t in globals()[p]()]
     report(r)

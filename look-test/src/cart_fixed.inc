@@ -81,6 +81,7 @@ TilePut tay
         inx
         cpx #5
         bne .c
+        jsr GoatMix
         lda #RAM_PIC
         sta $3E
         ldx MSK
@@ -108,6 +109,7 @@ Restore lda curslice
         inx
         cpx #5
         bne .d
+        jsr GoatMix
         lda #RAM_PIC
         sta $3E
         ldx MSK
@@ -123,6 +125,38 @@ N       SET N + 1
         REPEND
         jmp Restore
 
+
+; GoatSee: the line of sight for a triangle the goat may be in has met a cube:
+; place X of SOL, level Y. If that is nearer the eye than the goat, the goat is
+; hidden there. Along the line the level goes down, and in a level X does.
+        SUBROUTINE
+GoatSee lda GOH
+        beq .out
+        cpy GOZ
+        bcc .out
+        bne .hid
+        cpx GOP
+        bcc .out
+.hid    lda #0
+        sta GOH
+.out    rts
+
+; GoatMix: the goat's part of this triangle, if any, over the half face at
+; TB0. Its dots and the edge round it are lit, and then one of the two put out.
+GoatMix ldy GOH
+        beq .out
+        lda #SL_GOATS
+        sta $3F
+        jsr MixOr
+        lda GOS
+        asl                     ; the carry: a dark goat with a lit edge
+        lda #SL_GOATS+2
+        sbc #0
+        sta $3F
+        jsr MixEor
+        lda #0
+        sta GOH
+        rts
 
 ; The steady picture: even columns on each row's top line, odd ones on its
 ; bottom line, as the kit's scanline kernel, whose comments explain it.

@@ -39,6 +39,17 @@ SeedWork
         lda #1
         sta RPT
         sta TOOL
+        sta GOT
+        sta GORN
+        lda #3 * 8 + 4 + $80    ; the goat, on grass by the pond
+        sta GOS
+        lda #$63
+        sta GOP
+        lda #3
+        sta GOZ
+        lda #0
+        sta GOF
+        sta GOM
     IFCONST OPEN_ON
         lda #OPEN_ON            ; only for pictures: see the Makefile
         sta VMODE

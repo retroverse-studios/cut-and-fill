@@ -6,9 +6,11 @@
 ; to the next way of looking: the cubes, the sheet, the world map. RESET
 ; makes the land new again.
 
-V_TRI_TICKS     = 17            ; one triangle: 15.3 at most, on a screen with something at the top level, and the calls round it
+V_TRI_TICKS     = 24            ; one triangle, with the goat in it
+V_FAR_TICKS     = 18            ; and in a strip where it is not
 V_LAST_TICKS    = 46            ; the last column, and the cursor put on the ground
 V_LAND_TICKS    = 21            ; and of one that is still as it was made: 19.0
+V_GOAT_TICKS    = 28            ; the goat's turn
 V_NEXT_TICKS    = 6             ; deciding what the cursor's cube does next
 V_ACT_TICKS     = 44            ; a cube put or taken: 38.8
 V_WIPE_TICKS    = 22            ; a quarter of the picture wiped: 20.4
@@ -170,7 +172,17 @@ ViewWork
 .cubes  lda FS
         cmp #16
         bcs .drawn
-.tri    TIME_LEFT V_TRI_TICKS
+.tri    lda FS                  ; only two strips can have the goat in them
+        sec
+        sbc GOST
+        cmp #2
+        lda #V_FAR_TICKS
+        bcs .far
+        lda #V_TRI_TICKS
+.far    sta TMP
+        lda INTIM
+        bmi .out2
+        cmp TMP
         bcc .out2
         ldx FS
         ldy FK
@@ -216,7 +228,24 @@ ViewWork
         cmp #64
         bcs .rest
 .again  jmp .units
-.rest   lda TD
+.rest   lda SHOWN               ; the goat's turn, when nothing else is going on
+        ora GOR
+        ora GOT
+        ora SN
+        ora ACT
+        bne .text
+        bit GOK
+        bmi .text
+        TIME_LEFT V_GOAT_TICKS
+        bcc .out
+        lda #1
+        jsr Goat
+        jsr LoadCol
+        lda #2
+        jsr Goat
+        jmp .units
+.out    rts
+.text   lda TD
         beq .out
         TIME_LEFT TEXT_TICKS+4
         bcc .out
@@ -224,7 +253,6 @@ ViewWork
         ldx #SL_FLAT
         jsr Far
         jmp .idle
-.out    rts
 
 ; ViewFlat: the work of the sheet and the map. Comes back for more while
 ; there is time.
@@ -397,25 +425,11 @@ ShadTri lda #0
 WallS   .byte 2, 2, 3, 3, -1, -1, -2, -2
 WallK   .byte -1, 0, -2, -1, -1, 0, -2, -1
 
-; SetTop: the highest level with anything on it, from COLS. Every line of
-; sight starts there and not in the empty air above.
-        SUBROUTINE
-SetTop  ldx #7
-        ldy #0
-        lda COLS
-.l      asl
-        bcs .is
-        pha
-        tya
-        clc
-        adc #17
-        tay
-        pla
-        dex
-        bne .l
-.is     stx TOPL
-        sty TOPOFF
-        rts
+; SetTop: something has changed, or a screen has opened: the highest level,
+; and where the goat is.
+SetTop  lda #0
+Goat    ldx #SL_GOAT            ; the goat's routine A
+        jmp Far
 
 ; FirstK: FK = the first triangle of strip X that is not sure to be sky.
         SUBROUTINE
@@ -455,6 +469,8 @@ ViewNext
         ldx CX
         sta CX
         stx CY
+        lda #4
+        jsr Goat
         inc TURN
         lda TURN
         and #3
@@ -487,27 +503,10 @@ ViewNext
         lda CX,x
         eor #7
         sta CX,x
-        lda #14                 ; a long low note
-        sta AUDC0
-        lda #30
-        sta AUDF0
-        sta SND
-        lda #6
-        sta AUDV0
-        jmp ViewFlip
-.cursor lda CX                  ; where the cursor's cube is in the picture
-        clc
-        adc #7
-        sec
-        sbc CY
-        sta VI
         lda #7
-        sec
-        sbc CZ
-        asl
-        adc CX
-        adc CY
-        sta VJ
+        jsr Goat
+        jmp ViewFlip
+.cursor jsr CurHex
         lda SHOWN
         beq .show
         lda VI
@@ -523,7 +522,17 @@ ViewNext
         sta SHOWN
         sta HM
         beq .six
-.show   lda BLINK
+.show   ldx GOR                 ; the goat has done something: draw it, and what it left
+        beq .blink
+        dec GOR
+        lda GOD-1,x
+        sta GS
+        lda GOOK-1,x
+        sta GK
+        lda #0
+        sta HM
+        beq .six
+.blink  lda BLINK
         and #$10
         bne .out
         lda VI
@@ -538,6 +547,22 @@ ViewNext
 .six    lda #6
         sta HN
 .out    rts
+
+; CurHex: where the cursor's cube is in the picture: VI its strip, VJ and A its top triangle.
+CurHex  lda CX
+        clc
+        adc #7
+        sec
+        sbc CY
+        sta VI
+        lda #7
+        sec
+        sbc CZ
+        asl
+        adc CX
+        adc CY
+        sta VJ
+        rts
 
 ; HexTri: the next of the six triangles of the cube at GS, GK.
         SUBROUTINE
@@ -566,7 +591,8 @@ DrawTri cpy #FIRST_K
         cpx STRIP
         beq .same
         jsr SetStrip
-.same   sty TMP                 ; its top row, as the kernel counts: 101 - 3k
+.same   sty g2
+        sty TMP                 ; its top row, as the kernel counts: 101 - 3k
         tya
         asl
         adc TMP
@@ -615,9 +641,26 @@ DrawTri cpy #FIRST_K
         jmp TilePut
 .hole   lda #SKY
         jmp TilePut
-.look   tax
-        jmp Look
 .no     rts
+.look   tax
+        lda g2                  ; is this triangle one of the goat's six?
+        sec
+        sbc GOK
+        cmp #3
+        bcs .far
+        ldy STRIP
+        cpy GOST
+        beq .half
+        dey
+        cpy GOST
+        bne .far
+        adc #2                  ; and the carry
+.half   tay
+        lda HexHalf,y
+        sec                     ; the pictures start at 1
+        adc GOF
+        sta GOH
+.far    jmp Look
 
 ; SetStrip: the pointers for strip X. Keeps X and Y.
         SUBROUTINE
@@ -919,6 +962,10 @@ Under   bit KEPT
 ; ViewBuild: fire was tapped.
         SUBROUTINE
 ViewBuild
+        lda #3
+        jsr Goat
+        tax
+        bne .no2                ; the goat is in the way
         jsr CtCursor
         ldx CZ
         ldy CT,x                ; what is there
@@ -951,21 +998,12 @@ ViewBuild
         ldx #1                  ; draw it again as it is now
         lda VMODE
         bne .flat
-        lda CX
-        clc
-        adc #7
-        sec
-        sbc CY
-        sta GS
-        sta SS
-        lda #7
-        sec
-        sbc CZ
-        asl
-        adc CX
-        adc CY
+        jsr CurHex
         sta GK
         sta SK
+        lda VI
+        sta GS
+        sta SS
         lda CZ                  ; and then what its shadow falls on, and the walls behind
         asl
         adc #8
@@ -979,22 +1017,7 @@ ViewBuild
         jsr Settle
         lda #$10                ; and leave it clear to see for a moment
         sta BLINK
-        lda #8                  ; a tap; the pick's is lower
-        sta AUDC0
-        ldx TOOL
-        lda #12
-        cpx #0
-        bne .f
-        lda #20
-.f      sta AUDF0
-        lda #4
-        bne .snd
+        lda #5
+        jmp Goat
 .no     lda #6
-        sta AUDC0
-        lda #24
-        sta AUDF0
-        lda #10
-.snd    sta SND
-        lda #6
-        sta AUDV0
-        rts
+        jmp Goat

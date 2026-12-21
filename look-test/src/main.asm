@@ -13,6 +13,8 @@ SL_TILES        = 3             ; the pictures of the cubes' faces, lit, and wit
 SL_FLAT         = 5             ; the flat views and the text
 SL_MAP          = 6             ; the world map
 SL_INPUT        = 7             ; the controls
+SL_GOAT         = 8             ; what the goat does
+SL_GOATS        = 9             ; its pictures: all its dots, then the edge round it, then the goat
 
 KIT_NO_MULTIPLY     = 1         ; parts of the kit this cartridge does not use
 KIT_NO_CELLS        = 1
@@ -32,7 +34,10 @@ TYP             = $F200         ; and a byte a cube: its material
 WOFFS           = $400          ; add to write
 
 AIR             = 0             ; the materials, as tools/blocks.py numbers them
+GRASS           = 1
+DIRT            = 2
 STONE           = 3
+WOOD            = 4
 WATER           = 7
 SKY             = 240           ; the first of the five empty rows in the tables of faces
 TEXT_ROW        = 74
@@ -63,6 +68,17 @@ TMP     ds 1
 TSL     ds 1                    ; the slice with the set of faces to use
 INK     ds 1                    ; the colour of the picture
 SHAREDZP_END
+; The goat. These lie over the kit's multiply, which this cartridge leaves out.
+GOP     = pSL                   ; its place on its screen: row x 16 + column, as seen from corner TURN
+GOZ     = pSL+1                 ; its level
+GOS     = pSL+2                 ; its screen, 0 to 63. Bit 7: it is drawn dark
+GOM     = pSL+3                 ; what it is at, and which way it goes: see rooms/goat.inc
+GOD     = pSL+4                 ; the strip to draw again after a move
+GOST    = GOD+1                 ; and the one it is in now
+GOOK    = pSL+6                 ; the top triangle, the same
+GOK     = GOOK+1                ; $80: it is not on this screen
+GOF     = mb                    ; its picture: 30 bytes each
+GOT     = t0                    ; frames until its next turn
         include "rooms/view_zp.inc"
 VIEWZP_END
         IF VIEWZP_END > $EE
@@ -71,6 +87,24 @@ VIEWZP_END
         ENDIF
         ECHO "zero page:", [$EE - VIEWZP_END]d, "bytes free"
 ZPEND   = VIEWZP_END
+
+; MIX: five rows of the goat, from the pages of the slice this is in, on to
+; the half face at TB0 and TB1. It fits in what a page of pictures leaves free.
+        MAC MIX
+        ldy GOH
+        ldx #0
+.l      lda TB0,x
+        {1} (tpL),y
+        sta TB0,x
+        lda TB1,x
+        {1} (tpR),y
+        sta TB1,x
+        iny
+        inx
+        cpx #5
+        bne .l
+        rts
+        ENDM
 
         seg code
 
@@ -113,8 +147,23 @@ ZPEND   = VIEWZP_END
         include "rooms/input.inc"
         ECHO "slice 7, the controls:", [$F800 - *]d, "bytes free"
 
-        org 8 * $800
+        org SL_GOAT * $800
         rorg $F000
-        ds (SLICES - 9) * $800, $FF
+        include "rooms/goat.inc"
+        ECHO "slice 8, the goat:", [$F800 - *]d, "bytes free"
+
+        org [SL_GOATS + 0] * $800
+        rorg $F000
+        include "goat0.inc"
+        org [SL_GOATS + 1] * $800
+        rorg $F000
+        include "goat1.inc"
+        org [SL_GOATS + 2] * $800
+        rorg $F000
+        include "goat2.inc"
+
+        org 12 * $800
+        rorg $F000
+        ds (SLICES - 13) * $800, $FF
 
         include "kit_fixed.inc"
