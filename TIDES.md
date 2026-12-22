@@ -1,6 +1,6 @@
 # The tide game
 
-A new direction for Cut & Fill, talked through on 2026-12-22. **None of it is in the cartridge.** The goatherd game in [`SPEC.md`](SPEC.md) is what the look test plays, and it stays as it is until this has been tried.
+A new direction for Cut & Fill, talked through on 2026-12-22. A [first test of it](#the-first-test) can be played. The goatherd game in [`SPEC.md`](SPEC.md) is what the look test plays, and it stays as it is.
 
 **Dig at low tide, hold at high tide, and win land back from the sea for your goats.**
 
@@ -44,16 +44,29 @@ Still pictures from [`look-test/tools/mock_tide.py`](look-test/tools/mock_tide.p
 
 - **A** is the look test's own drawing. Bare sea floor turns to noise, as its tops and its walls look alike.
 - **B** has the same size of cube with plain sides.
-- **C** has plain sides and cubes a third larger, 6 by 6 columns to a screen. It is the easiest to read. The cost: only three levels fit above the ground at the back of the screen, where there are four now, so a hill of four is cut off at the top. Five tides, each a level higher, do not fit as the picture stands. The drawing code would have to be made again for the new size.
+- **C** has plain sides and cubes a third larger, 6 by 6 columns to a screen. It is the easiest to read, and the one chosen. In this picture only three levels fit above the ground at the back of the screen, where there are four now, so a hill of four is cut off at the top.
 
 A wall hides the ground just behind it, in all three. Reclaimed land has to be at least two columns deep to be seen, or you turn the view.
 
-## What to try first
+## The first test
 
-One island, a few tides, earth and stone only, and one goat. If holding back the sea is no fun, stop there.
+Michael chose C on 2026-12-22, and the first test was built the same day, in [`tide-test/`](tide-test/README.md). **[Play it](https://cut-and-fill.retroverse.studio/play-tide.html).** It is one piece of coast, three tides, earth, stone and one goat. If holding back the sea is no fun, stop there.
+
+These are its rules, all built:
+
+- The sea comes in from the two outer edges, to 2, then 3, then 4 cubes high. It goes anywhere lower that it can reach.
+- Low tide has no clock. LET SEA IN is one of the things to have in hand, and fire does it.
+- As the sea goes out it takes the top cube off bare earth it was level with. Grass holds earth, stone does not wash away, and earth a cube higher is safe.
+- The holes dug in the shore are filled again, so there is more earth after each tide.
+- Grass the sea has covered dies. Then grass spreads one square, over dry earth.
+- The goat stays on grass while the sea is out. While the sea comes in it climbs if it can.
+- You lose if the goat is caught by the sea, or if fewer than 4 squares are green after a tide. With nothing built, the 15 at the start go to 17, 8 and 0. A plain wall of earth round the high ground ends with 12.
+- There are no caves or roofs. A column is a height, which makes the drawing simpler and the land easier to read.
+
+The picture now leaves out the lowest cube's walls, so four levels fit at the back and not three.
 
 ## Open
 
-1. Which way of drawing: A, B or C?
-2. How many tides, and does each have to be a whole level higher?
-3. Does low tide end after a time, or when you say you are ready?
+1. Is it fun? Is it too easy, with earth so plentiful?
+2. Should low tide have a clock?
+3. What next: wood and driftwood, more goats, or a second island?

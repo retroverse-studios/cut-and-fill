@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The tide test: Cut &amp;amp; Fill on the Atari 2600</title>
+<meta name="description" content="Dig at low tide, hold at high tide. A first playable test of a game about keeping the sea off a goat's grass, on the Atari 2600.">
+<meta property="og:title" content="Cut &amp;amp; Fill: the tide test">
+<meta property="og:description" content="Dig at low tide, hold at high tide. A first playable test of a game about keeping the sea off a goat's grass, on the Atari 2600.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://cut-and-fill.retroverse.studio/assets/tide-high.png">
+<meta property="og:url" content="https://cut-and-fill.retroverse.studio/play-tide.html">
+<link rel="canonical" href="https://cut-and-fill.retroverse.studio/play-tide.html">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Tektur:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+<style>.cover { background-image: url(assets/tide-high.png); }</style>
+</head>
+<body>
+
+<main>
+<div class="wrap">
+
+<section id="play">
+  <h1>The tide test</h1>
+  <p>Dig at low tide, hold at high tide. The sea comes in three times, and each time it is a cube higher. Keep at least four squares green, and keep the goat dry.</p>
+  <div class="screen" id="screen" tabindex="0" aria-label="The game screen. Click it, then use the arrow keys and Space.">
+    <canvas id="tv"></canvas>
+    <div class="cover" id="cover">
+      <button class="btn go" id="power" type="button">Switch on</button>
+      <span class="small" id="status">Click the screen to use the keys.</span>
+    </div>
+  </div>
+  <div class="switches" role="group" aria-label="Console switches">
+    <button class="btn" id="select" type="button" disabled>SELECT</button>
+    <button class="btn" id="reset" type="button" disabled>RESET</button>
+    <button class="btn" id="colour" type="button" disabled>Black and white</button>
+    <button class="btn" id="steady" type="button" disabled>Steady picture</button>
+    <button class="btn" id="sound" type="button">Sound on</button>
+  </div>
+  <dl class="keys">
+    <div><dt>Arrows</dt><dd>Move the cursor.</dd></div>
+    <div><dt>Space</dt><dd>Dig, or put a cube down.</dd></div>
+    <div><dt>Space + ← →</dt><dd>Choose: PICK, EARTH, STONE, or LET SEA IN.</dd></div>
+    <div><dt>Space + ↑ ↓</dt><dd>Turn the view a quarter. SELECT does the same.</dd></div>
+    <div><dt>LET SEA IN</dt><dd>Press Space when you are ready. There is no clock.</dd></div>
+  </dl>
+  <p class="small"><a href="tide-test.bin" download>Download the ROM</a> (32K, cartridge type 3E) to play in Stella.</p>
+</section>
+
+<section>
+  <h2>What the sea does</h2>
+  <p>The line of text says how high the ground is under the cursor, and how high the sea will come. Ground as high as the sea stays dry. So does lower ground, if a wall keeps the sea from it.</p>
+  <p>When the sea goes out it takes the top cube off bare earth it was level with. Grass holds earth together, stone does not wash away, and earth a cube higher is safe. The holes you dug in the shore are filled with new earth.</p>
+  <p>After each tide the grass spreads one square over dry earth. The goat stays on the grass while the sea is out, and climbs if the water comes near.</p>
+  <img class="px shot" src="assets/tide-high.png" width="576" height="560" alt="Green land and a hill of stone behind an earth wall, with the sea in front" loading="lazy">
+</section>
+
+<section>
+  <h2>What this is</h2>
+  <p>It is a first test of a new direction for <a href="./">Cut &amp; Fill</a>. It is one piece of coast, to find out if holding back the sea is fun. <a href="tides.html">The plan</a> says what may come after it. It is made with the help of generative AI models, under the direction of Michael Borck: <a href="ai-use.html">what they did</a>.</p>
+</section>
+
+</div>
+<footer><div class="wrap">
+  <p>Cut &amp; Fill is a <a href="https://2600.retroverse.studio/">RetroVerse Studios</a> game for the Atari 2600, and a sister to <a href="https://lot-and-block.retroverse.studio/">Lot &amp; Block</a>.
+  See also <a href="https://worlds.retroverse.studio/">Cartridge Worlds</a> and the book <a href="https://michael-borck.github.io/design-the-game-direct-ai/"><em>Design the Game, Direct the AI</em></a>.
+  Atari, Atari 2600, Minecraft, Q*bert and Save Mary are trademarks of their owners, which have no part in this.</p>
+</div></footer>
+</main>
+
+<script src="player/player.js"></script>
+<script>
+(function () {
+  'use strict';
+  var screen = document.getElementById('screen');
+  var cover = document.getElementById('cover');
+  var power = document.getElementById('power');
+  var note = document.getElementById('status');
+  var select = document.getElementById('select');
+  var reset = document.getElementById('reset');
+  var colour = document.getElementById('colour');
+  var sound = document.getElementById('sound');
+  var steady = document.getElementById('steady');
+  if (!window.CutFillPlayer) {           // the player's script did not arrive
+    power.disabled = true;
+    note.textContent = 'The player did not load. Reload the page to try again.';
+    return;
+  }
+  var player = window.CutFillPlayer.mount({
+    canvas: document.getElementById('tv'),
+    rom: 'tide-test.bin',
+    worker: 'player/worker.js',
+    keys: screen
+  });
+  power.addEventListener('click', function () {
+    power.disabled = true;
+    note.textContent = 'Loading...';
+    player.start().then(function () {
+      cover.hidden = true;
+      select.disabled = reset.disabled = colour.disabled = steady.disabled = false;
+      screen.focus();
+    }).catch(function (e) {
+      power.disabled = false;
+      note.textContent = 'The emulator could not start: ' + e.message;
+    });
+  });
+  // SELECT and RESET are held while the button is down, as on the console,
+  // and for a tenth of a second at least: the game reads them once a frame.
+  function hold(button, press) {
+    var since = 0, isDown = false;
+    function down(e) { e.preventDefault(); if (!isDown) { isDown = true; since = Date.now(); press(true); } }
+    function up() {
+      if (!isDown) return;
+      isDown = false;
+      setTimeout(function () { press(false); }, Math.max(0, 100 - (Date.now() - since)));
+      screen.focus();
+    }
+    button.addEventListener('pointerdown', down);
+    button.addEventListener('pointerup', up);
+    button.addEventListener('pointerleave', up);
+    button.addEventListener('keydown', function (e) { if (e.key === ' ' || e.key === 'Enter') down(e); });
+    button.addEventListener('keyup', up);
+  }
+  hold(select, function (on) { player.select(on); });
+  hold(reset, function (on) { player.reset(on); });
+  // The TV type switch: green and gold, or white.
+  var flipped = false;
+  colour.addEventListener('click', function () {
+    flipped = !flipped;
+    player.colour(flipped);
+    colour.textContent = flipped ? 'Colour' : 'Black and white';
+    screen.focus();
+  });
+  // The left difficulty switch: solid with a flicker, or steady with dark lines.
+  var isSteady = false;
+  steady.addEventListener('click', function () {
+    isSteady = !isSteady;
+    player.steady(isSteady);
+    steady.textContent = isSteady ? 'Solid picture' : 'Steady picture';
+    screen.focus();
+  });
+  var soundOn = true;
+  sound.addEventListener('click', function () {
+    soundOn = !soundOn;
+    player.sound(soundOn);
+    sound.textContent = soundOn ? 'Sound on' : 'Sound off';
+    screen.focus();
+  });
+  // The arrow keys and Space must not scroll the page while the game has them.
+  screen.addEventListener('keydown', function (e) {
+    if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', ' '].indexOf(e.key) !== -1) e.preventDefault();
+  });
+  window.addEventListener('resize', function () { player.resize(); });
+  // ?on switches on without a click, for checking the page.
+  if (/[?&]on\b/.test(location.search)) power.click();
+})();
+</script>
+</body>
+</html>

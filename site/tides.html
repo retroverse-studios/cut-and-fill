@@ -33,9 +33,9 @@
 </div></header>
 
 <main class="wrap doc-wrap has-toc">
-  <nav class="toc" aria-label="Contents"><ol><li class="l2"><a href="#why-change">Why change</a></li><li class="l2"><a href="#one-round">One round</a></li><li class="l2"><a href="#the-rules">The rules</a></li><li class="l2"><a href="#the-world">The world</a></li><li class="l2"><a href="#telling-the-blocks-apart">Telling the blocks apart</a></li><li class="l2"><a href="#what-to-try-first">What to try first</a></li><li class="l2"><a href="#open">Open</a></li></ol></nav>
+  <nav class="toc" aria-label="Contents"><ol><li class="l2"><a href="#why-change">Why change</a></li><li class="l2"><a href="#one-round">One round</a></li><li class="l2"><a href="#the-rules">The rules</a></li><li class="l2"><a href="#the-world">The world</a></li><li class="l2"><a href="#telling-the-blocks-apart">Telling the blocks apart</a></li><li class="l2"><a href="#the-first-test">The first test</a></li><li class="l2"><a href="#open">Open</a></li></ol></nav>
   <article class="doc">
-<p>A new direction for Cut &amp; Fill, talked through on 2026-12-22. <strong>None of it is in the cartridge.</strong> The goatherd game in <a href="spec.html"><code>SPEC.md</code></a> is what the look test plays, and it stays as it is until this has been tried.</p>
+<p>A new direction for Cut &amp; Fill, talked through on 2026-12-22. A <a href="#the-first-test">first test of it</a> can be played. The goatherd game in <a href="spec.html"><code>SPEC.md</code></a> is what the look test plays, and it stays as it is.</p>
 <p><strong>Dig at low tide, hold at high tide, and win land back from the sea for your goats.</strong></p>
 <p>Michael chose the rising sea from several ideas, and said yes to tides that go in and out. The details below are proposals, and the numbers are guesses.</p>
 <h2 id="why-change">Why change</h2>
@@ -89,16 +89,28 @@
 <ul>
 <li><strong>A</strong> is the look test's own drawing. Bare sea floor turns to noise, as its tops and its walls look alike.</li>
 <li><strong>B</strong> has the same size of cube with plain sides.</li>
-<li><strong>C</strong> has plain sides and cubes a third larger, 6 by 6 columns to a screen. It is the easiest to read. The cost: only three levels fit above the ground at the back of the screen, where there are four now, so a hill of four is cut off at the top. Five tides, each a level higher, do not fit as the picture stands. The drawing code would have to be made again for the new size.</li>
+<li><strong>C</strong> has plain sides and cubes a third larger, 6 by 6 columns to a screen. It is the easiest to read, and the one chosen. In this picture only three levels fit above the ground at the back of the screen, where there are four now, so a hill of four is cut off at the top.</li>
 </ul>
 <p>A wall hides the ground just behind it, in all three. Reclaimed land has to be at least two columns deep to be seen, or you turn the view.</p>
-<h2 id="what-to-try-first">What to try first</h2>
-<p>One island, a few tides, earth and stone only, and one goat. If holding back the sea is no fun, stop there.</p>
+<h2 id="the-first-test">The first test</h2>
+<p>Michael chose C on 2026-12-22, and the first test was built the same day, in <a href="tide-test.html"><code>tide-test/</code></a>. <strong><a href="https://cut-and-fill.retroverse.studio/play-tide.html">Play it</a>.</strong> It is one piece of coast, three tides, earth, stone and one goat. If holding back the sea is no fun, stop there.</p>
+<p>These are its rules, all built:</p>
+<ul>
+<li>The sea comes in from the two outer edges, to 2, then 3, then 4 cubes high. It goes anywhere lower that it can reach.</li>
+<li>Low tide has no clock. LET SEA IN is one of the things to have in hand, and fire does it.</li>
+<li>As the sea goes out it takes the top cube off bare earth it was level with. Grass holds earth, stone does not wash away, and earth a cube higher is safe.</li>
+<li>The holes dug in the shore are filled again, so there is more earth after each tide.</li>
+<li>Grass the sea has covered dies. Then grass spreads one square, over dry earth.</li>
+<li>The goat stays on grass while the sea is out. While the sea comes in it climbs if it can.</li>
+<li>You lose if the goat is caught by the sea, or if fewer than 4 squares are green after a tide. With nothing built, the 15 at the start go to 17, 8 and 0. A plain wall of earth round the high ground ends with 12.</li>
+<li>There are no caves or roofs. A column is a height, which makes the drawing simpler and the land easier to read.</li>
+</ul>
+<p>The picture now leaves out the lowest cube's walls, so four levels fit at the back and not three.</p>
 <h2 id="open">Open</h2>
 <ol type="1">
-<li>Which way of drawing: A, B or C?</li>
-<li>How many tides, and does each have to be a whole level higher?</li>
-<li>Does low tide end after a time, or when you say you are ready?</li>
+<li>Is it fun? Is it too easy, with earth so plentiful?</li>
+<li>Should low tide have a clock?</li>
+<li>What next: wood and driftwood, more goats, or a second island?</li>
 </ol>
 
   </article>

@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The tide test · Cut &amp; Fill</title>
+<meta name="description" content="How to play and build the tide test, and how it draws larger cubes.">
+<meta property="og:title" content="The tide test · Cut &amp; Fill">
+<meta property="og:type" content="article">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Tektur:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="page-tide-test">
+
+<div class="top"><div class="wrap">
+  <a class="brand" href="./">Cut &amp; Fill</a>
+  <nav>
+    <a href="./#play">Play</a>
+    <a href="look-test.html">Guide</a>
+    <a href="spec.html">The plan</a>
+    <a href="brief.html">Brief</a>
+    <a href="journal.html">Journal</a>
+  </nav>
+</div></div>
+
+<header class="doc-head"><div class="wrap">
+  <h1>The tide test</h1>
+  
+</div></header>
+
+<main class="wrap doc-wrap">
+  
+  <article class="doc">
+<p>A small cartridge that asks one question: is it fun to hold back the sea? One piece of coast, three tides, earth, stone and one goat. The rules are in <a href="tides.html#the-first-test"><code>../TIDES.md</code></a>.</p>
+<p><img src="assets/pages/tide-test-shots-low.png" alt="Low tide: the shore is bare" /> <img src="assets/pages/tide-test-shots-high.png" alt="High tide, with an earth wall round the high ground" /></p>
+<h2 id="play-it">Play it</h2>
+<p><a href="https://cut-and-fill.retroverse.studio/play-tide.html">In the browser</a>, or <code>make run</code> here for Stella.</p>
+<table>
+<tbody>
+<tr>
+<td>Stick</td>
+<td>Moves the cursor</td>
+</tr>
+<tr>
+<td>Fire</td>
+<td>Digs, or puts down what is in hand</td>
+</tr>
+<tr>
+<td>Fire held, left and right</td>
+<td>Chooses: PICK, EARTH, STONE, LET SEA IN</td>
+</tr>
+<tr>
+<td>Fire held, up and down</td>
+<td>Turns the view a quarter, as SELECT does (F1 in Stella)</td>
+</tr>
+<tr>
+<td>RESET (F2)</td>
+<td>Starts again. So does fire, when a game is over</td>
+</tr>
+<tr>
+<td>Left difficulty</td>
+<td>B a solid picture that flickers, A a steady one with dark lines</td>
+</tr>
+</tbody>
+</table>
+<p>The line of text says how high the ground is under the cursor, and how high the sea will come next.</p>
+<h2 id="how-the-drawing-works">How the drawing works</h2>
+<p>A cube is 16 dots wide, so the picture falls into 12 strips of 8 dots. That is one byte of the picture, so nothing has to be shifted, as it does in the look test. In a strip there is a triangle every 4 rows, and each shows half of one face of one cube. The program follows the line of sight down through the land for each, and keeps a note of what each triangle shows. When the sea moves, only those that change are drawn.</p>
+<p><code>make -j8 test</code> plays it beside the model in <code>tools/tide.py</code>: every rule, count and dot.</p>
+
+  </article>
+</main>
+
+<footer><div class="wrap">
+  <p>Cut &amp; Fill is a <a href="https://2600.retroverse.studio/">RetroVerse Studios</a> game for the Atari 2600, made with the help of generative AI models: <a href="ai-use.html">how</a>.
+  This page is made from <code>tide-test/README.md</code> in the <a href="https://github.com/retroverse-studios/cut-and-fill">repository</a>.
+  Atari and Atari 2600 are trademarks of their owner, which has no part in this.</p>
+</div></footer>
+</body>
+</html>

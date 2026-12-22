@@ -262,3 +262,22 @@ From Michael's goats the model worked out a whole game, in `BRIEF.md`: a herd th
 **Found.** Bigger cubes are much easier to read, but leave room for only three levels above the ground at the back. Five tides, each a level higher, do not fit.
 
 **Open.** Which drawing, how many tides, and what ends low tide. The plan is in `TIDES.md`.
+
+## 2026-12-22, session 1 continued: the tide test
+
+**Asked.** "Let's try C."
+
+**Came back.** A second cartridge, beside the look test: one piece of coast, three tides, earth and stone, one goat. It can be won and lost, the first that can.
+
+**How it got there.**
+
+- The rules were written in Python first, and tried. With nothing built the green squares go from 15 to 17, 8 and 0. A plain earth wall round the high ground ends with 12.
+- A cube 16 dots wide makes a strip of the picture exactly a byte wide. That did away with most of the look test's drawing code, so the program was written afresh and not changed over.
+- Leaving out the lowest cube's walls gave back the level that the larger cubes had cost.
+- The sea leaves grassed earth alone and takes the top off bare earth. So a new wall holds for one tide, and for longer if grass has had time to grow on it.
+
+**Mistakes, found by the tests.** Some frames were too long, as the time set aside for a triangle was less than the slowest needs. After a turn of the view the goat could be left undrawn, where the ground under it looked as it had before.
+
+**Changed on the way.** The goat walked down to the beach while a wall was being built, and drowned outside it. There is no calling it in this test. Now a goat on grass stays on grass while the sea is out.
+
+**Open.** Is it fun? Is there too much earth? Should low tide have a clock?
