@@ -248,3 +248,17 @@ From Michael's goats the model worked out a whole game, in `BRIEF.md`: a herd th
 - The model of the picture put a row of the goat above the top edge. The cartridge was right.
 
 **Open.** Is it a good start, with nothing in hand? Is the menu quick enough, and does it stay away when you only tap?
+
+## 2026-12-22, session 1 continued: the sea comes in
+
+**Asked.** A review of where the game stands, and then other ideas. It is early, and Michael is open to change. The blocks are hard to tell apart, turning the view helps a little, and there could be fewer screens.
+
+**Came back.** The review said it is a sound prototype with nothing to win or lose. Five ideas: a smaller goatherd game, leading goats home, matching a shape, free building, and a rising sea. Michael chose the sea: "we get the Minecraft mechanic, but something different." An open world is cool, but with nothing to do it will be boring. He asked if land could be reclaimed, what there is to manage, how you keep building up as the water rises, or whether you climb a mountain.
+
+**Came back again.** The sea goes out as well as in, each tide a level higher. Low tide is for digging and high tide for holding. Each tide brings sand and driftwood, so you do not run out. A wall that holds wins land. "Tides work."
+
+**Tried.** Still pictures of one island at low and high tide, drawn three ways. The first try was poor: bare sea floor was noise, and the wall hid all the land behind it. Bright tops, dim left walls and black right walls fixed the first. Deeper land behind the wall helped the second.
+
+**Found.** Bigger cubes are much easier to read, but leave room for only three levels above the ground at the back. Five tides, each a level higher, do not fit.
+
+**Open.** Which drawing, how many tides, and what ends low tide. The plan is in `TIDES.md`.

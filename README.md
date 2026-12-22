@@ -22,6 +22,7 @@ The page is in [`site/`](site/) and is published when `main` is pushed. `sh tool
 | File | What |
 | --- | --- |
 | [`SPEC.md`](SPEC.md) | The game, rule by rule: what is built, what is proposed, and in what order |
+| [`TIDES.md`](TIDES.md) | A new direction, being thought through: hold back the sea. Not built |
 | [`BRIEF.md`](BRIEF.md) | The idea, what the look test found, the name, and the open questions |
 | [`look-test/README.md`](look-test/README.md) | How to build and play it, what to look at, and how the drawing works |
 | [`PRIOR-ART.md`](PRIOR-ART.md) | The games this one learns from, and their makers |

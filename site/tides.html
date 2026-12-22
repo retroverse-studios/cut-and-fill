@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The tide game · Cut &amp; Fill</title>
+<meta name="description" content="A new direction for Cut &amp; Fill: dig at low tide, hold at high tide. Not built yet.">
+<meta property="og:title" content="The tide game · Cut &amp; Fill">
+<meta property="og:type" content="article">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Tektur:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="page-tides">
+
+<div class="top"><div class="wrap">
+  <a class="brand" href="./">Cut &amp; Fill</a>
+  <nav>
+    <a href="./#play">Play</a>
+    <a href="look-test.html">Guide</a>
+    <a href="spec.html">The plan</a>
+    <a href="brief.html">Brief</a>
+    <a href="journal.html">Journal</a>
+  </nav>
+</div></div>
+
+<header class="doc-head"><div class="wrap">
+  <h1>The tide game</h1>
+  
+</div></header>
+
+<main class="wrap doc-wrap has-toc">
+  <nav class="toc" aria-label="Contents"><ol><li class="l2"><a href="#why-change">Why change</a></li><li class="l2"><a href="#one-round">One round</a></li><li class="l2"><a href="#the-rules">The rules</a></li><li class="l2"><a href="#the-world">The world</a></li><li class="l2"><a href="#telling-the-blocks-apart">Telling the blocks apart</a></li><li class="l2"><a href="#what-to-try-first">What to try first</a></li><li class="l2"><a href="#open">Open</a></li></ol></nav>
+  <article class="doc">
+<p>A new direction for Cut &amp; Fill, talked through on 2026-12-22. <strong>None of it is in the cartridge.</strong> The goatherd game in <a href="spec.html"><code>SPEC.md</code></a> is what the look test plays, and it stays as it is until this has been tried.</p>
+<p><strong>Dig at low tide, hold at high tide, and win land back from the sea for your goats.</strong></p>
+<p>Michael chose the rising sea from several ideas, and said yes to tides that go in and out. The details below are proposals, and the numbers are guesses.</p>
+<h2 id="why-change">Why change</h2>
+<p>The goatherd game has a world to walk through and, so far, nothing you must do in it. The blocks are also hard to tell apart. A sea that comes up gives a reason to build from the first minute, and its edge shows how high everything is.</p>
+<h2 id="one-round">One round</h2>
+<ol type="1">
+<li><strong>Low tide.</strong> The sea floor is bare. Dig it, build, and pick up what washed in.</li>
+<li><strong>Warning.</strong> The strip above the picture shows how high the next tide will come.</li>
+<li><strong>High tide.</strong> The sea comes in from the edges to that level, and goes anywhere it can reach. A gap in a wall lets it in.</li>
+<li><strong>The sea goes out.</strong> Mend and build higher. The next tide is a level higher.</li>
+</ol>
+<p>An island is about five tides. Hold through the last and it is saved.</p>
+<h2 id="the-rules">The rules</h2>
+<ul>
+<li><strong>Digging moves ground, and makes none.</strong> New sand and driftwood come in with each tide, so you do not run out.</li>
+<li><strong>Land can be won back.</strong> Wall off some sea floor at low tide. If the wall holds, the ground behind it stays dry and turns to grass.</li>
+<li><strong>The hill is the last resort.</strong> It is safe, but bare rock with nothing to eat.</li>
+<li><strong>Goats are the score.</strong> They need grass, and more grass feeds more of them.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Where it comes from</th>
+<th>What it is for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Earth</td>
+<td>Digging, and the shore after a tide</td>
+<td>Raising land and growing grass. A wall of it facing the sea loses cubes each tide</td>
+</tr>
+<tr>
+<td>Stone</td>
+<td>Inside the hill, and there is only so much</td>
+<td>Walls the sea cannot wash away. Digging it takes away your safe hill</td>
+</tr>
+<tr>
+<td>Wood</td>
+<td>Driftwood, and a few trees</td>
+<td>Fences and bridges</td>
+</tr>
+</tbody>
+</table>
+<h2 id="the-world">The world</h2>
+<p>A chain of about eight islands, in place of 64 screens. A saved island stays green on the map, and some of its goats go with you to the next. The world's second side is set aside for now. It could come back: dig right through, and the water drains out below.</p>
+<h2 id="telling-the-blocks-apart">Telling the blocks apart</h2>
+<p><img src="assets/pages/look-test-shots-mock-tide.png" alt="One island at low and high tide, drawn three ways" /></p>
+<p>Still pictures from <a href="https://github.com/retroverse-studios/cut-and-fill/blob/main/look-test/tools/mock_tide.py"><code>look-test/tools/mock_tide.py</code></a>, not from a cartridge. In B and C the tops are bright, the left walls dim, and the right walls black except for a corner line, whatever a cube is made of. The top tells what it is.</p>
+<ul>
+<li><strong>A</strong> is the look test's own drawing. Bare sea floor turns to noise, as its tops and its walls look alike.</li>
+<li><strong>B</strong> has the same size of cube with plain sides.</li>
+<li><strong>C</strong> has plain sides and cubes a third larger, 6 by 6 columns to a screen. It is the easiest to read. The cost: only three levels fit above the ground at the back of the screen, where there are four now, so a hill of four is cut off at the top. Five tides, each a level higher, do not fit as the picture stands. The drawing code would have to be made again for the new size.</li>
+</ul>
+<p>A wall hides the ground just behind it, in all three. Reclaimed land has to be at least two columns deep to be seen, or you turn the view.</p>
+<h2 id="what-to-try-first">What to try first</h2>
+<p>One island, a few tides, earth and stone only, and one goat. If holding back the sea is no fun, stop there.</p>
+<h2 id="open">Open</h2>
+<ol type="1">
+<li>Which way of drawing: A, B or C?</li>
+<li>How many tides, and does each have to be a whole level higher?</li>
+<li>Does low tide end after a time, or when you say you are ready?</li>
+</ol>
+
+  </article>
+</main>
+
+<footer><div class="wrap">
+  <p>Cut &amp; Fill is a <a href="https://2600.retroverse.studio/">RetroVerse Studios</a> game for the Atari 2600, made with the help of generative AI models: <a href="ai-use.html">how</a>.
+  This page is made from <code>TIDES.md</code> in the <a href="https://github.com/retroverse-studios/cut-and-fill">repository</a>.
+  Atari and Atari 2600 are trademarks of their owner, which has no part in this.</p>
+</div></footer>
+</body>
+</html>

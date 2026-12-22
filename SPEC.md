@@ -8,6 +8,8 @@ What the game is, rule by rule. Each rule says whether it is **built** (it is in
 
 You look after a herd of goats in a world made of cubes. Goats eat the grass bare and must move on. You can call the goat or tell it to stay, but it goes only where the land lets it, and you shape the land. **The goal is to fill the world with goats**: make each screen a place where goats can live, leave some there, and take the rest on. When winter comes to one side of the world, it is summer on the other, and you have to find or dig a way through.
 
+On 2026-12-22 another direction was agreed to try, in [`TIDES.md`](TIDES.md). This page is still what the look test plays.
+
 ## The big picture
 
 This is how the manual could put it. Much of it is not built yet; the tables further down say what is.
@@ -168,7 +170,7 @@ This is Michael's list of 2026-12-21 worked into rules. He agreed to the main on
 **A goat will settle on a screen that has water it can reach, and grass it cannot.** Agreed.
 
 - **The fence is for the grass.** Grass grows only from grass close by. If the goat eats the last of it, the screen stays bare. So you fence some off, and it keeps seeding the rest. For that it must spread two columns, as the fence is in the first. Counted on a level screen, one column of grass in a corner needs two wood and seeds three columns outside; in the middle it needs four and seeds eight. Grass on a mound two high needs no fence, and spreads from there already.
-- **What you put down, you dug up.** A tree gives one or two wood and one leaves. The line of text shows how many you have of what is in your hand, and the sheet lists them all. There is no other display.
+- **What you put down, you dug up.** A tree gives one or two wood and one leaves. The menu shows how many you have of each.
 - **Cutting grass gives hay**, and leaves dirt. Hay is food, and it has seed in it. Put down with water within two columns, it turns to grass after a while. With no water near, it stays hay until a goat eats it. So new hay needs a fence too.
 - **Water runs into a hole dug beside water**, at its level or lower. So a ditch brings it from a pond to a pen. A pond does not run dry. Water sinks into sand, so a ditch through sand has to be dug down to something else, or lined.
 - **Water runs on over the edge of a screen** if the ditch goes on there. It moves only on the screen you are on, so it crosses when you do.
